@@ -73,15 +73,6 @@ blur, uppercase headings, tilted marks.
   rules), a post's reading column beside its contents rail.
 - No cast-block wall.
 
-### At most two light areas, and never two of a kind
-
-- No two light areas in view at once as areas.
-- No two of the same kind on one page: one gold band (a whole section) and
-  one light block outside a `.card-block` may share a page; two bands may
-  not.
-- Judged per screen, not per document: `/career` has a slab, a block and a
-  band, and at 1280 by 900 no two share a screen as areas.
-
 ### Where brutalism and accessibility pull apart
 
 | Tension                             | Resolution                                                                                                                                                                                      |
