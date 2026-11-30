@@ -15,7 +15,7 @@
 
   /* Below the label, its ring inside the frame: outside, it would touch the gold label. */
   .prose .code-block > pre {
-    @apply mt-2 border-0 bg-transparent;
+    @apply mt-2 border-0 bg-code-fill;
 
     &:focus-visible {
       outline-offset: var(--focus-offset-inset);
