@@ -423,7 +423,7 @@ test.describe('the hero field on /', () => {
 });
 
 /**
- * Moving means a duration above 1ms (the reduce block sets 0.01ms), an infinite
+ * Moving means a duration above 1ms (the reduce block sets 0.01ms animations), an infinite
  * iteration count, which `!important` can leave at any duration, or smooth scrolling.
  */
 const movingElements = (page: Page) =>
