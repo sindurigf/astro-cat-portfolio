@@ -126,8 +126,7 @@ const pressCenter = async (page: Page, control: string) => {
   await expect
     .poll(() => el.evaluate((node) => node.matches(':active')))
     .toBe(true);
-  // Reduced motion gives every property a 0.01ms transition, and a read in the
-  // press's frame can see the start value.
+  // A read in the press's frame can see the value before the press.
   await page.evaluate(
     () =>
       new Promise((done) =>

@@ -74,7 +74,7 @@ const fallTime = (): number => {
   return parseFloat(time) * (time.endsWith('ms') ? 1 : MS_PER_S);
 };
 
-/* reduced-motion.css gives every property a 0.01ms transition, which reads as the old value until it ends: end it before measuring. */
+/* A running transition reads as a value short of its end: end it before measuring. */
 const settleNow = (el: Element): void => {
   for (const animation of el.getAnimations()) {
     if (animation instanceof CSSTransition) animation.finish();
