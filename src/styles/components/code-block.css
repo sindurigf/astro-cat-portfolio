@@ -15,10 +15,15 @@
 
   /* Below the label, its ring inside the frame: outside, it would touch the gold label. */
   .prose .code-block > pre {
-    @apply mt-2 border-0 bg-code-fill;
+    @apply mt-2 border-0 bg-transparent;
 
     &:focus-visible {
       outline-offset: var(--focus-offset-inset);
+    }
+
+    /* A tab stop needs a fill or edge of its own there. */
+    @media (forced-colors: active) {
+      @apply bg-code-fill;
     }
   }
 
