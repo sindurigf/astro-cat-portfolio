@@ -65,7 +65,7 @@
   }
 
   /* A path or URL in running text has no break opportunity; it would push the page sideways (SC 1.4.10). */
-  .prose :is(p, li) code {
+  .prose :is(p, li) {
     @apply wrap-anywhere;
   }
 
