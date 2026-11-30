@@ -255,7 +255,12 @@
         @apply mb-1 block text-label font-black text-subtle;
       }
 
-      /* A long identifier may break anywhere; words never do. */
+      /* A word breaks only when it is wider than its cell (SC 1.4.10). */
+      & :is(th, td) {
+        overflow-wrap: break-word;
+      }
+
+      /* A long identifier may break anywhere. */
       & :is(th, td) code {
         overflow-wrap: anywhere;
       }
