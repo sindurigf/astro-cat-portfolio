@@ -1,6 +1,6 @@
 /*
  * Wraps a post table in a named tab stop that scrolls sideways (SC 1.4.10
- * allows it for data tables), so cells never break words. `group`, not
+ * allows it for data tables), so from 40rem cells never break words. `group`, not
  * `region`, as in code-block.mjs.
  */
 

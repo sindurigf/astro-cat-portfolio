@@ -20,6 +20,11 @@
     &:focus-visible {
       outline-offset: var(--focus-offset-inset);
     }
+
+    /* A tab stop needs a fill or edge of its own there. */
+    @media (forced-colors: active) {
+      @apply bg-code-fill;
+    }
   }
 
   /* Room for the Copy button, which only a script draws (`js` from the head script). */
