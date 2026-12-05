@@ -155,15 +155,17 @@ const closeRow = await closeRowLinks({
   </PageHero>
 
   <Section title="Summary" panel>
-    <p slot="lead" class="lead max-w-3xl">
-      I am the archaeologist of the Straw Hat Pirates. I read the Poneglyphs,
-      stones carved in a script that few people alive can read, and I study the
-      Void Century, the hundred years the World Government forbids anyone to
-      research.
-    </p>
-    <p class="max-w-measure text-body text-text text-pretty">
-      I started young: I passed the archaeology exam at eight, on Ohara.
-    </p>
+    <div class="grid gap-grid lg:grid-cols-12">
+      <p class="lead mt-0 mb-0 max-w-none lg:col-span-7">
+        I am the archaeologist of the Straw Hat Pirates. I read the Poneglyphs,
+        stones carved in a script that few people alive can read, and I study
+        the Void Century, the hundred years the World Government forbids anyone
+        to research.
+      </p>
+      <p class="max-w-measure text-body text-text text-pretty lg:col-span-5">
+        I started young: I passed the archaeology exam at eight, on Ohara.
+      </p>
+    </div>
   </Section>
 
   <Section title="Work Experience" brick>
