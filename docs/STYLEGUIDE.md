@@ -1232,21 +1232,21 @@ by `tests/reading-tab.spec.ts`.
 
 ### Footer layout
 
-| Width       | Layout                                                                                                                                  |
-| ----------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| below 48rem | one centered column in source order; the stickers a 4-column grid, the fifth onward offset by `--spacing(8)`; the motto one word a line |
-| from 48rem  | three columns, stickers, Site, About This Site, `column-gap` `--spacing(8)`; copyright and AI label left; the motto on one line         |
-| from 64rem  | inset `--spacing(8)` either side; stickers `--size-sticker-lg`                                                                          |
+| Width       | Layout                                                                                                                                                                            |
+| ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| below 48rem | one centered column in source order; the stickers a 4-column grid, the fifth onward offset by `--spacing(8)`; the motto one word a line                                           |
+| from 48rem  | three columns, stickers, Site, About This Site, `column-gap` `--spacing(8)`; Let It Fall, copyright and AI label under the stickers, beside the link lists; the motto on one line |
+| from 64rem  | inset `--spacing(8)` either side; stickers `--size-sticker-lg`                                                                                                                    |
 
 ### Footer spacing
 
-| Relationship                   | Value                                                                     |
-| ------------------------------ | ------------------------------------------------------------------------- |
-| Last section to footer         | that section's `--spacing-section`, then the footer's `--spacing(12)` top |
-| Between the nav groups (phone) | `--spacing(8)`                                                            |
-| Stickers to copyright          | `--spacing(8)` at every width                                             |
-| Between stickers               | `--spacing(6)`; `--spacing(4)` at 48rem; `--spacing(6)` at 64rem          |
-| AI label to the motto band     | `--size-footer-mascot`, room for the mascot standing on the band          |
+| Relationship                   | Value                                                                                                                                 |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------- |
+| Last section to footer         | that section's `--spacing-section`, then the footer's `--spacing(12)` top                                                             |
+| Between the nav groups (phone) | `--spacing(8)`                                                                                                                        |
+| Stickers to copyright          | `--spacing(8)` at every width                                                                                                         |
+| Between stickers               | `--spacing(6)`; `--spacing(4)` at 48rem; `--spacing(6)` at 64rem                                                                      |
+| AI label to the motto band     | `--size-footer-mascot`, room for the mascot standing on the band; from 48rem it is the grid's bottom padding, under the taller column |
 
 No rule or divider joins the footer to the page.
 
