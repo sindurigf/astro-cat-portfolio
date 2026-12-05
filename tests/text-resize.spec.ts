@@ -43,7 +43,6 @@ const ROUNDING_TOLERANCE = 0.01;
 const PLAIN_ZOOM_TOKENS = [
   '--text-h1',
   '--text-reading-h1',
-  '--text-hero-h1',
   '--text-h2',
   '--text-h3',
   '--text-post-title',
@@ -129,14 +128,20 @@ for (const { width, height } of WINDOWS) {
 /* Safari stops at 300%, short of what these tokens need at each width. */
 const WEBKIT_SHORTFALL: Record<(typeof WINDOWS)[number]['width'], string[]> = {
   390: [],
-  1000: ['--text-quote-mark', '--text-menu'],
+  1000: ['--text-hero-h1', '--text-quote-mark', '--text-menu'],
   1280: [
+    '--text-hero-h1',
     '--text-quote-mark',
     '--text-display',
     '--text-standfirst',
     '--text-menu',
   ],
-  1920: ['--text-quote-mark', '--text-display', '--text-standfirst'],
+  1920: [
+    '--text-hero-h1',
+    '--text-quote-mark',
+    '--text-display',
+    '--text-standfirst',
+  ],
 };
 
 /** Tokens that never reach 2x by the engine's highest page zoom; the full report goes in an annotation. */

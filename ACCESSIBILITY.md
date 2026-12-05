@@ -131,7 +131,7 @@ Not in scope: third-party sites linked from the footer, and forks.
   short window (320x256, 667x375, 683x384) the photo viewer draws each photo
   no smaller than its thumbnail, whole in a window of 20rem or taller, and
   scrolls to its buttons (`tests/photo-viewer.spec.ts`).
-- **Text resize.** Headings reach 2x at 200% zoom; other text reaches 2x by
+- **Text resize.** Headings other than the homepage name reach 2x at 200% zoom; it and other text reach 2x by
   page zoom in Chromium and Firefox ([Text resize](#text-resize-sc-144)).
 - **Text size control.** Smaller, Larger and Reset step the reading text
   (lead, standfirst, post teaser, body, label) from 75 to 200 percent. From
@@ -217,10 +217,13 @@ Passing axe is not conformance.
 "it should still be possible to get 200% text enlargement in some way
 compared to the default 100% zoom".
 
-- **Headings:** page, reading, hero, section (h2 and h3), post and card
+- **Headings:** page, reading, section (h2 and h3), post and card
   titles are fixed sizes, so they reach 2x at 200% zoom at every width, in every browser and
   with text-only zoom. `tests/text-resize.spec.ts` asserts it at 390, 1000,
   1280 and 1920px.
+- **The homepage name:** 36px to 88px with the window. It reaches 2x at 200%
+  at 390px and at 500% at 1000, 1280 and 1920px; Safari's 300% does not reach
+  2x from 1000px up.
 - **Other text:** tokens with a `vw` or `svh` term grow less than the zoom
   factor, so 2x comes at a higher page zoom, up to 500% in Chromium and
   Firefox. The spec finds the lowest zoom that reaches 2x for each and fails

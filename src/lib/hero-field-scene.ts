@@ -131,7 +131,7 @@ export const BANDS = {
 /** Clump centers at the reference width. */
 export const CLUMP_COUNT = 16;
 /** Share of stems placed anywhere, not in a clump. */
-export const STRAY_ODDS = 0.26;
+export const STRAY_ODDS = 0.4;
 /** Reference units. */
 export const CLUMP_SPREAD = 140;
 /** The near band covers the left of the field only; reference units. */
@@ -229,7 +229,7 @@ export const STALK_WIDTH = { min: 0.55, bySize: 1.7 } as const;
 /** Device pixels: thinner, a stalk antialiases under 7:1 on a 1x screen (measured). */
 export const STALK_MIN_DEVICE_PX = 1.5;
 /** Share of its traced width a stalk is drawn at, never under either minimum. */
-export const STALK_WIDTH_SHARE = 0.5;
+export const STALK_WIDTH_SHARE = 0.34;
 /** Line width in CSS pixels of the outline around a filled bud. */
 export const FILL_OUTLINE = 1;
 export const STEM_ALPHA = { base: 0.09, byScale: 0.5 } as const;
@@ -240,7 +240,7 @@ export const BUD_START = 0.55;
 export const PHONE_MAX_WIDTH = 640;
 /** On a phone: share of stems sown, and stem height over the desktop's. */
 export const PHONE_FIELD = { sow: 0.62, lift: 1.4 } as const;
-export const BUD_SIZE = { min: 0.4, bySize: 2.6 } as const;
+export const BUD_SIZE = { min: 0.34, bySize: 1.9 } as const;
 
 /* Horizon grass: too small for buds. Reference units. */
 export const BUD_MIN_HEIGHT = 13;
