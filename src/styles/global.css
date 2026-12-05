@@ -267,10 +267,12 @@
   --text-h1: 3rem;
   --text-h1--line-height: 0.94;
   /*
-   * The homepage h1 only. A ten-letter family name must stay one line in the
-   * window's 241px at 305px, and a third line breaks the layout.
+   * The homepage h1 only. 36px floor: a ten-letter family name must stay one
+   * line in the window's 241px at 305px, and a third line breaks the layout.
+   * 88px cap: 36px at 500% zoom is still 2x of it (SC 1.4.4), and past 99px the
+   * two lines' boxes cross the column rule. `20svh - 2.25rem` holds 36px at 360px tall.
    */
-  --text-hero-h1: 2.25rem;
+  --text-hero-h1: clamp(2.25rem, min(7.5vw, 20svh - 2.25rem), 5.5rem);
   --text-hero-h1--line-height: 0.94;
   /*
    * Ink offsets inside the name's 0.94 line boxes, as fractions of font size,
