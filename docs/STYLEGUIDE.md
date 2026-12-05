@@ -706,6 +706,8 @@ Kept by review: no spec compares instances across pages.
 - **Text section** (heading and short paragraphs): a panel, heading inside at
   `text-h2`, including "Summary" on `/career` and the message on
   `/contact/sent`.
+- **The Career summary:** from `lg` its lead and body share the panel on a 7/5
+  split; below that they stack.
 - **Panel heading:** `text-h2` on every page. A page with panels opens on the
   full slab.
 - **Cross-links between two sections:** a chip.
