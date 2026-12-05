@@ -286,12 +286,35 @@
    * kept small so the row fits at the md breakpoint.
    */
   @media (width >= 48rem) {
-    .footer-top {
+    /*
+     * One grid: the notes stand under the stickers, beside the link lists.
+     * The bottom padding is the mascot's room above the band.
+     */
+    .footer-inner {
+      display: grid;
       grid-template-columns: repeat(3, auto);
       justify-content: space-between;
       justify-items: start;
       align-items: start;
       column-gap: --spacing(8);
+      padding-bottom: var(--size-footer-mascot);
+    }
+
+    .footer-top {
+      display: contents;
+    }
+
+    .footer-pages,
+    .footer-policies {
+      grid-row: 1 / span 2;
+    }
+
+    .footer-pages {
+      grid-column: 2;
+    }
+
+    .footer-policies {
+      grid-column: 3;
     }
 
     .footer-pages,
@@ -318,8 +341,9 @@
     }
 
     .footer-notes {
+      grid-column: 1;
       align-items: flex-start;
-      margin-inline: 0;
+      margin: --spacing(8) 0 0;
     }
 
     .footer-copyright {
