@@ -102,7 +102,7 @@ const titleClass =
       'page-hero band relative isolate',
       'surface-gold gold-column',
       image && 'page-hero-photo',
-      slab === 'full' && 'py-section',
+      slab === 'full' && (image ? 'py-section' : 'pt-head pb-section'),
       slab === 'thin' && 'page-hero-thin',
     ]}
   >
