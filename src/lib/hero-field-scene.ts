@@ -78,7 +78,7 @@ export const BOTTOM_DEPTH = GROUND_SPAN / (1 - HORIZON_RATIO);
 
 /*
  * Floor on the aspect factor scaling the projection for narrow frames: lower
- * leaves a phone's sky empty, higher fills the screen with the field. Also the
+ * leaves a tablet's sky empty, higher fills the screen with the field. Also the
  * nearest stem depth, since `z = projection / span`.
  */
 export const FIELD_OF_VIEW_FLOOR = 0.68;
@@ -238,8 +238,8 @@ export const BUD_ALPHA = { lift: 0.16, max: 0.82 } as const;
 export const BUD_START = 0.55;
 /** CSS pixels: the `sm` breakpoint, under which the phone field applies. */
 export const PHONE_MAX_WIDTH = 640;
-/** On a phone: share of stems sown, and stem height over the desktop's. */
-export const PHONE_FIELD = { sow: 0.62, lift: 1.4 } as const;
+/** Aspect factor on a phone: over 1 moves the camera closer to the desktop meadow. */
+export const PHONE_VIEW = 1.2;
 export const BUD_SIZE = { min: 0.55, bySize: 3.3 } as const;
 
 /* Horizon grass: too small for buds. Reference units. */
