@@ -230,6 +230,12 @@
   }
 
   /* While its hopping copy climbs the heap in its place. */
+  /* On a post, below its feet until the band shows (src/scripts/post-end-mascot.ts). */
+  .footer-mascot[data-tucked] {
+    translate: 0 100%;
+    clip-path: inset(0 0 100% 0);
+  }
+
   .footer-mascot[data-away] {
     visibility: hidden;
   }

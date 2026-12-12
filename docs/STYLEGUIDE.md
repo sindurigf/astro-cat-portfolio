@@ -1465,6 +1465,11 @@ Enforced by `tests/nav-current.spec.ts`, `tests/mobile-menu.spec.ts`,
   face and 16.43:1 on the light (SC 1.4.11). One glyph is far below the general
   flash area and makes one rise and fall a cycle (SC 2.3.1). The pause control
   freezes it; under reduced motion the script stays unlit.
+- On a post, the footer mascot (`src/scripts/post-end-mascot.ts`) waits
+  below its feet line until the name band is 60% on screen, then pops up
+  (600ms) and tilts twice (1.2s), once per page view. Without JavaScript or
+  under reduced motion it stands where it always does; Let It Fall puts it
+  back at once.
 
 ## Focus
 
