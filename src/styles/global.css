@@ -551,6 +551,10 @@
   --size-sticker: 48px;
   --size-sticker-lg: 56px;
   --size-sticker-icon: 22px;
+  /* The corner a footer tile curls on hover and focus, and its time each way. */
+  --size-sticker-peel: 26px;
+  --peel-in-time: 250ms;
+  --peel-out-time: 200ms;
   --border-width-sticker: 4px;
   /* The post code frame, and light mode's edge on post modules and code labels: the full edge reads too heavy on white. */
   --border-width-thin: 2px;

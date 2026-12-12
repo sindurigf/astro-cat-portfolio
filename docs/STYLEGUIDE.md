@@ -1265,6 +1265,10 @@ No rule or divider joins the footer to the page.
   a `--border-width-sticker` 4px transparent edge (drawn only in forced
   colors), so the throw meets the fill; 3deg tilt, 4px red shadow with
   `lift-control`. They straighten on hover and focus.
+- On hover and focus the top right corner curls: a `--size-sticker-peel`
+  (26px) flap in `::after` over a cut in `::before`, `--peel-in-time` 250ms
+  in, `--peel-out-time` 200ms out, at once under reduced motion. Never
+  `clip-path` on the tile itself: it clips the focus ring.
 - One colorway, the `.badge` inversion: `text` fill, `background` glyph
   (15.28). Not cycled by `nth-child`.
 - Sizes are `@theme` tokens: `--size-sticker`, `--size-sticker-lg`,
