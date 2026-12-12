@@ -283,7 +283,7 @@
 
   /*
    * Source order is stickers, pages, policies, and reads the same row-major. `space-between` equalizes the gaps; the column gap is a floor,
-   * kept small so the row fits at the md breakpoint.
+   * kept small so the row fits at the md breakpoint without breaking a link mid-word.
    */
   @media (width >= 48rem) {
     /*
@@ -296,7 +296,7 @@
       justify-content: space-between;
       justify-items: start;
       align-items: start;
-      column-gap: --spacing(8);
+      column-gap: --spacing(4);
       padding-bottom: var(--size-footer-mascot);
     }
 
