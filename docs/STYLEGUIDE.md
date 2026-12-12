@@ -1240,7 +1240,7 @@ by `tests/reading-tab.spec.ts`.
 | Width       | Layout                                                                                                                                                                            |
 | ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | below 48rem | one centered column in source order; the stickers a 4-column grid, the fifth onward offset by `--spacing(8)`; the motto one word a line                                           |
-| from 48rem  | three columns, stickers, Site, About This Site, `column-gap` `--spacing(8)`; Let It Fall, copyright and AI label under the stickers, beside the link lists; the motto on one line |
+| from 48rem  | three columns, stickers, Site, About This Site, `column-gap` `--spacing(4)`; Let It Fall, copyright and AI label under the stickers, beside the link lists; the motto on one line |
 | from 64rem  | inset `--spacing(8)` either side; stickers `--size-sticker-lg`                                                                                                                    |
 
 ### Footer spacing
