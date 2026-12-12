@@ -175,14 +175,14 @@ const closeRow = await closeRowLinks({
     </p>
 
     <nav aria-label="On This Page" class="mt-8">
-      <ul role="list" class="flex flex-wrap gap-6">
+      <ul role="list" class="flex flex-wrap gap-3 lg:gap-6">
         {JUMP_LINKS.map((section) => (
           <li>
             <a href={`#${section.id}`} class="chip">
               {section.id === 'motto' ? (
-                <>
+                <span>
                   Why <span lang={MOTTO.lang}>{MOTTO.text}</span>
-                </>
+                </span>
               ) : (
                 section.title
               )}
