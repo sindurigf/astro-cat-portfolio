@@ -761,7 +761,8 @@ test.describe('/brand', () => {
         theme: document.documentElement.dataset.theme,
         checked: all.map(
           (menu) =>
-            menu.querySelector<HTMLInputElement>('input:checked')?.value,
+            menu.querySelector<HTMLInputElement>('input[type="radio"]:checked')
+              ?.value,
         ),
       }));
     for (const [which, label, value] of [

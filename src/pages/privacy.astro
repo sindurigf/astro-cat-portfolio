@@ -10,6 +10,7 @@ import { formatPostDate } from '../lib/post-date';
 import { ANALYTICS_ON } from '../lib/analytics-site';
 import { SITE_NAME } from '../lib/site';
 import { THEME_STORAGE_KEY } from '../lib/theme';
+import { SURPRISE_KEY } from '../lib/keyboard-surprises';
 import { TEXT_SCALE_KEY } from '../lib/text-scale';
 import {
   D1_RESTORE_WINDOW_DAYS,
@@ -82,14 +83,17 @@ const description = ANALYTICS_ON
             and nothing reads one.
           </li>
           <li>
-            <strong>Two browser settings.</strong> When you choose Light or Dark
-            in the Theme menu, your choice is kept in <dfn>local storage</dfn>,
-            a small store of settings in your browser. It is kept under the name{' '}
-            <code>{THEME_STORAGE_KEY}</code>. The next page then opens the same
-            way. Choosing System deletes it. When you press Smaller or Larger in
-            the Text Size controls, the text size is kept the same way, under
-            the name <code>{TEXT_SCALE_KEY}</code>. Reset deletes it. Both stay
-            in your browser. Nothing else is stored in your browser.{' '}
+            <strong>Three browser settings.</strong> When you choose Light or
+            Dark in the Theme menu, your choice is kept in{' '}
+            <dfn>local storage</dfn>, a small store of settings in your browser.
+            It is kept under the name <code>{THEME_STORAGE_KEY}</code>. The next
+            page then opens the same way. Choosing System deletes it. When you
+            press Smaller or Larger in the Text Size controls, the text size is
+            kept the same way, under the name <code>{TEXT_SCALE_KEY}</code>.
+            Reset deletes it. When you switch off Keyboard Surprises in the
+            Theme menu, that is kept under the name <code>{SURPRISE_KEY}</code>;
+            switching it back on deletes it. All three stay in your browser.
+            Nothing else is stored in your browser.{' '}
             {ANALYTICS_ON && (
               <Fragment>
                 The <dfn>analytics script</dfn>, the code that counts visits,
