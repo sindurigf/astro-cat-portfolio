@@ -12,10 +12,11 @@ import { ANALYTICS_ON } from '../src/lib/analytics-site';
  * so it is checked with Lighthouse on the live site (docs/DEPLOYMENT.md).
  */
 
-/* Decoded script bytes. `/` carries Vue, `/about` the cats. */
+/* Decoded script bytes. `/` carries Vue, `/about` the cats; `/brand` is one page with every part's script. */
 const ROUTE_SCRIPT_BUDGETS: Readonly<Record<string, number>> = {
   '/': 97_000,
   '/about': 125_000,
+  '/brand': 15_000,
 };
 const PAGE_SCRIPT_BUDGET = 14_000;
 /* On every route once `analytics` is set: the Plausible tracker and the click tracker. */
