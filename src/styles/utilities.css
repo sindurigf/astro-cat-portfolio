@@ -67,7 +67,7 @@
     color: var(--color-text);
   }
 
-  /* The logo mascot's copy on its hop to the theme button (src/scripts/theme-hop-run.ts). */
+  /* The logo mascot's copy on its hop to the theme pull cord (src/scripts/theme-hop-run.ts). */
   .theme-hop {
     @apply pointer-events-none fixed z-50;
 
