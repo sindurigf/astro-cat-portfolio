@@ -89,45 +89,38 @@
   }
 
   /*
-   * The corner peel: ::before cuts the corner to the footer ground, ::after is
-   * the flap. Pseudo-elements, because clip-path on the tile clips its focus ring.
+   * The corner peel in ::before alone: ::after is the press lift's hit strip.
+   * Top right half is the footer ground (the cut), bottom left the flap. Not
+   * clip-path on the tile: it clips the focus ring.
    */
-  .footer-sticker::before,
-  .footer-sticker::after {
+  .footer-sticker::before {
     content: '';
     position: absolute;
     top: calc(-1 * var(--block-edge));
     right: calc(-1 * var(--block-edge));
     width: var(--size-sticker-peel);
     height: var(--size-sticker-peel);
+    border-bottom: var(--border-width-thin) solid var(--color-background);
+    border-left: var(--border-width-thin) solid var(--color-background);
+    background: linear-gradient(
+      to bottom left,
+      var(--color-background) 50%,
+      var(--color-text) 50%
+    );
     transform-origin: 100% 0;
     scale: 0;
     transition: scale var(--peel-out-time) ease-in;
     pointer-events: none;
   }
 
-  .footer-sticker::before {
-    background-color: var(--color-background);
-    clip-path: polygon(0 0, 100% 0, 100% 100%);
-  }
-
-  .footer-sticker::after {
-    border-bottom: var(--border-width-thin) solid var(--color-background);
-    border-left: var(--border-width-thin) solid var(--color-background);
-    background-color: var(--color-text);
-    clip-path: polygon(0 0, 0 100%, 100% 100%);
-  }
-
-  .footer-sticker:is(:hover, :focus-visible)::before,
-  .footer-sticker:is(:hover, :focus-visible)::after {
+  .footer-sticker:is(:hover, :focus-visible)::before {
     scale: 1;
     transition: scale var(--peel-in-time) ease-out;
   }
 
-  /* Forced colors repaint both pieces as Canvas, which would erase the tile's drawn edge. */
+  /* Forced colors repaint the peel as Canvas, which would erase the tile's drawn edge. */
   @media (forced-colors: active) {
-    .footer-sticker::before,
-    .footer-sticker::after {
+    .footer-sticker::before {
       display: none;
     }
   }
