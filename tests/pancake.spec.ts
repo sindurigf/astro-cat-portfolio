@@ -54,8 +54,9 @@ test.describe('pancake', () => {
     page,
   }) => {
     await page.emulateMedia({ reducedMotion: 'no-preference' });
-    await page.route('**/contact/send/', (route) =>
-      route.fulfill({ status: 303, headers: { location: SENT } }),
+    /* WebKit cannot fulfill a redirect status, so the stub answers with the sent page itself. */
+    await page.route('**/contact/send/', async (route) =>
+      route.fulfill({ response: await page.request.get(SENT) }),
     );
     await page.goto('/contact/');
     await page.getByLabel('Name').fill('Test');
