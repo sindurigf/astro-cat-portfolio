@@ -52,12 +52,14 @@ const TRACKER = join(
 const ownHost = (): string => new URL(configuredSite()).host;
 
 // The three writes /privacy discloses: the color choice (BaseLayout.astro reads it, theme-switch.ts writes it), the text size (BaseLayout.astro reads it, text-size.ts writes it) and Keyboard Surprises (keyboard-surprises.ts).
-const DISCLOSED_STORAGE: Readonly<Record<string, string>> = {
-  [join('src', 'layouts', 'BaseLayout.astro')]: 'localStorage',
-  [join('src', 'scripts', 'theme-switch.ts')]: 'localStorage',
-  [join('src', 'scripts', 'text-size.ts')]: 'localStorage',
-  [join('src', 'scripts', 'keyboard-surprises.ts')]: 'localStorage',
-  [join('src', 'scripts', 'painted-tunnel.ts')]: 'sessionStorage',
+const DISCLOSED_STORAGE = {
+  files: [
+    join('src', 'layouts', 'BaseLayout.astro'),
+    join('src', 'scripts', 'theme-switch.ts'),
+    join('src', 'scripts', 'text-size.ts'),
+    join('src', 'scripts', 'keyboard-surprises.ts'),
+  ],
+  api: 'localStorage',
 };
 
 const STORAGE_APIS = [
@@ -183,7 +185,9 @@ test.describe('the privacy policy is true', NODE, () => {
     for (const file of sourceFiles(SRC_DIR)) {
       const code = withoutComments(readFileSync(file, 'utf8'));
       for (const api of STORAGE_APIS) {
-        const disclosed = DISCLOSED_STORAGE[file] === api;
+        const disclosed =
+          DISCLOSED_STORAGE.files.includes(file) &&
+          api === DISCLOSED_STORAGE.api;
         if (code.includes(api) && !disclosed) offenders.push(`${file}: ${api}`);
       }
     }

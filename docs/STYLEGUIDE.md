@@ -1485,8 +1485,7 @@ Enforced by `tests/nav-current.spec.ts`, `tests/mobile-menu.spec.ts`,
   on text. Keyboard Surprises in the Theme menu turns the word off (SC 2.1.4),
   remembered in local storage; under reduced motion nothing starts
   (`tests/keyboard-surprises.spec.ts`).
-- Painted Tunnel (`src/scripts/painted-tunnel.ts`): once a visit (session
-  storage), when the footer's name band is first fully on screen, a copy of
+- Painted Tunnel (`src/scripts/painted-tunnel.ts`): once a page view, when the footer's name band is first fully on screen, a copy of
   the logo cat paints an arch in the band's free end past the motto, backs
   up, sprints, goes flat against it and slides off the bottom; the arch fades
   (4.5s). Never over the motto; skipped where the free end is too narrow and

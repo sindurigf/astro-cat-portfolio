@@ -1,11 +1,9 @@
 /*
- * Painted Tunnel: once a visit, when the footer's name band is first fully on
+ * Painted Tunnel: once a page view, when the footer's name band is first fully on
  * screen, a copy of the logo cat paints a tunnel in the band's free end,
  * runs at it, goes flat against it and slides off. Decoration: aria-hidden,
  * no pointer, gone when done. Loaded by src/scripts/on-demand.ts.
  */
-import { PAINTED_TUNNEL_KEY } from '../lib/painted-tunnel';
-
 const REDUCED_MOTION = matchMedia('(prefers-reduced-motion: reduce)');
 const TOTAL_MS = 4500;
 /* ms from the start: when each beat ends. */
@@ -55,17 +53,7 @@ const HOP_STEPS = 8;
 type Frame = Keyframe & { at: number };
 type Pair = readonly [number, number];
 
-let playing = false;
-
-const playedBefore = (): boolean => {
-  try {
-    if (sessionStorage.getItem(PAINTED_TUNNEL_KEY)) return true;
-    sessionStorage.setItem(PAINTED_TUNNEL_KEY, '1');
-  } catch {
-    /* Storage is unavailable; `playing` still stops a second run on this page. */
-  }
-  return false;
-};
+let played = false;
 
 const keyframes = (frames: Frame[]): Keyframe[] =>
   frames.map(({ at, ...frame }) => ({ ...frame, offset: at / TOTAL_MS }));
@@ -111,7 +99,7 @@ const play = (band: HTMLElement): void => {
   const logo = document.querySelector<HTMLImageElement>('.logo-tile img');
   if (
     !logo?.naturalHeight ||
-    playing ||
+    played ||
     REDUCED_MOTION.matches ||
     document.querySelector('[data-fall-block]')
   )
@@ -136,8 +124,8 @@ const play = (band: HTMLElement): void => {
   const stageRight = document.documentElement.clientWidth - box.left;
   const paintX = archLeft + archW + catW * 0.2;
   const crouchX = stageRight - (catW * CROUCH[0]) / 2;
-  if (crouchX - paintX < catW * MIN_RUN_UP || playedBefore()) return;
-  playing = true;
+  if (crouchX - paintX < catW * MIN_RUN_UP) return;
+  played = true;
 
   const layer = element('div', {
     position: 'absolute',
@@ -306,7 +294,6 @@ const play = (band: HTMLElement): void => {
   };
   const end = (): void => {
     layer.remove();
-    playing = false;
     REDUCED_MOTION.removeEventListener('change', stop);
   };
   REDUCED_MOTION.addEventListener('change', stop);

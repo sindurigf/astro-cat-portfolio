@@ -39,17 +39,18 @@ test.describe('painted tunnel', () => {
     );
   });
 
-  test('plays once a visit', async ({ page }) => {
+  test('plays once a page view', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     await page.goto(ROUTE);
     await showBand(page);
     await expect(gag(page)).toHaveCount(1);
-    await page.goto(ROUTE);
+    await expect(gag(page)).toHaveCount(0, { timeout: RUN_MS });
+    await page.evaluate(() => scrollTo(0, 0));
     await showBand(page);
     await page.waitForTimeout(START_MS);
     await expect(
       gag(page),
-      'A second page in the same visit plays nothing.',
+      'Showing the band again on the same page plays nothing.',
     ).toHaveCount(0);
   });
 
