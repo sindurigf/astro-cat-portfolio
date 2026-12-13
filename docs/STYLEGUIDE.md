@@ -54,6 +54,7 @@ blur, uppercase headings, tilted marks.
 | 9   | Edges in dark mode: `border` on fields, controls, chips, rules and the outer edge of a gold area                                                 | every route                             |
 | 10  | The header bar: its `block-gold` fill in dark mode under ink bricks (11.32), and the current page's 4px underline on its ink brick in both modes | every route                             |
 | 11  | The footer motto band: the motto in ink on a `block-gold` band at every page's end, the mascot standing on it                                    | every route                             |
+| 12  | The theme pull cord's knob, a gold dot on a `text` cord, only while the mascot pulls it after a theme pick                                       | every route, after a pick               |
 
 - 9 is the edge because the only two colors are ink and gold: an ink edge
   vanishes on the dark page and a light one adds a third color. Gold reads as
@@ -61,6 +62,8 @@ blur, uppercase headings, tilted marks.
   is ink.
 - 11 closes every page the way the header (10) opens it: the site's own
   motto in ink on gold.
+- 12 belongs to the theme switch it hangs from and the mascot that pulls
+  it (3); it shows for about 2.5 seconds after a pick.
 
 - A use with a replacement takes it: a `/career` date is `subtle`; the
   homepage stat numbers are ink on a wall of light blocks (gold on gold is
@@ -1469,10 +1472,12 @@ Enforced by `tests/nav-current.spec.ts`, `tests/mobile-menu.spec.ts`,
   face and 16.43:1 on the light (SC 1.4.11). One glyph is far below the general
   flash area and makes one rise and fall a cycle (SC 2.3.1). The pause control
   freezes it; under reduced motion the script stays unlit.
-- A theme pick sends a copy of the logo mascot onto the theme button and back
-  (`src/scripts/theme-hop-run.ts`, loaded on the first pick, about two
-  seconds). The theme changes first; the copy is `aria-hidden`, takes no
-  pointer, and never starts under reduced motion (`tests/theme-hop.spec.ts`).
+- A theme pick drops a pull cord from under the theme button; a copy of the
+  logo mascot hops over, pulls it and hops home, and the cord goes back up and
+  is removed (`src/scripts/theme-hop-run.ts`, loaded on the first pick, about
+  2.5 seconds). The theme changes first and the cord exists only after a pick.
+  Cord and copy are `aria-hidden`, take no pointer, and never start under
+  reduced motion (`tests/theme-hop.spec.ts`).
 - Typing "kitty" outside a form field, with no modifier key, sends three
   copies of the logo cat hopping along the window's bottom edge and off the
   far side (`src/scripts/keyboard-surprises-run.ts`, loaded on the first word,
