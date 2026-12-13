@@ -1474,8 +1474,12 @@ Enforced by `tests/nav-current.spec.ts`, `tests/mobile-menu.spec.ts`,
   freezes it; under reduced motion the script stays unlit.
 - A theme pick drops a pull cord from under the theme button; a copy of the
   logo mascot hops over, pulls it and hops home, and the cord goes back up and
-  is removed (`src/scripts/theme-hop-run.ts`, loaded on the first pick, about
-  2.5 seconds). The theme changes first and the cord exists only after a pick.
+  is removed (`src/scripts/theme-hop-run.ts`, loaded when the menu opens,
+  about 2.5 seconds). The radio and stored choice change at once; the page
+  keeps its old theme until the pull bottoms out, held by an inline script in
+  `BaseLayout.astro` even while the hop loads, at most 2 seconds. Reduced
+  motion, no room, a pick mid-hop, a hidden page or a failed load shows the
+  theme at once. The cord exists only after a pick.
   Cord and copy are `aria-hidden`, take no pointer, and never start under
   reduced motion (`tests/theme-hop.spec.ts`).
 - The pancake (`src/scripts/pancake-run.ts`): once on load of `/contact/sent/`,

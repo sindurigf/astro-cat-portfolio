@@ -2,7 +2,7 @@
 import '../styles/global.css';
 import { OG_LOCALE, SITE_LANGUAGE } from '../lib/site-language';
 import { themeColor } from '../lib/theme-color';
-import { THEME_STORAGE_KEY } from '../lib/theme';
+import { THEME_HOLD_LIMIT_MS, THEME_STORAGE_KEY } from '../lib/theme';
 import {
   PERCENT,
   TEXT_SCALE_DEFAULT,
@@ -110,11 +110,14 @@ const articleData = article && {
       Blocked storage throws; the empty catches keep the system theme and default size.
       A back-forward cache restore rereads the theme.
       `.light` follows data-theme for light-mode.css, whoever sets it (theme-switch.ts, the OS listener).
+      A theme pick holds `.light` until theme-hop-run.ts says the cord is pulled, even while that file loads;
+      it says so at once under reduced motion. holdLimit caps the wait for the hop to start.
     */}
     <script
       is:inline
       define:vars={{
         key: THEME_STORAGE_KEY,
+        holdLimit: THEME_HOLD_LIMIT_MS,
         scaleKey: TEXT_SCALE_KEY,
         scaleProperty: TEXT_SCALE_PROPERTY,
         scaleSteps: TEXT_SCALE_STEPS,
@@ -135,12 +138,58 @@ const articleData = article && {
             ? 'light'
             : 'dark';
       };
-      new MutationObserver(() =>
+      let themeHeld = false;
+      let holdTimer = 0;
+      let pickSeen = false;
+      let hopBeforePick = false;
+      const showTheme = () =>
         document.documentElement.classList.toggle(
           'light',
           document.documentElement.dataset.theme === 'light',
-        ),
-      ).observe(document.documentElement, { attributeFilter: ['data-theme'] });
+        );
+      const releaseTheme = () => {
+        clearTimeout(holdTimer);
+        themeHeld = false;
+        showTheme();
+      };
+      new MutationObserver(() => themeHeld || showTheme()).observe(
+        document.documentElement,
+        { attributeFilter: ['data-theme'] },
+      );
+      const isPick = (event) =>
+        event.target.closest?.('.theme-menu fieldset[data-on-demand]');
+      addEventListener(
+        'click',
+        (event) => {
+          if (pickSeen || !isPick(event)) return;
+          pickSeen = true;
+          setTimeout(() => (pickSeen = false));
+          hopBeforePick = !!document.querySelector('.theme-cord');
+        },
+        true,
+      );
+      addEventListener(
+        'change',
+        (event) => {
+          if (!isPick(event)) return;
+          releaseTheme();
+          if (hopBeforePick || document.hidden) return;
+          themeHeld = true;
+          /* A pointer pick has started its hop by now; a keyboard pick or a loading hop has not. */
+          if (!document.querySelector('.theme-cord'))
+            holdTimer = setTimeout(releaseTheme, holdLimit);
+        },
+        true,
+      );
+      document.addEventListener('theme-cord-pulled', releaseTheme);
+      document.addEventListener('theme-hop-start', () =>
+        clearTimeout(holdTimer),
+      );
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) releaseTheme();
+      });
+      /* on-demand.ts reports a failed load with reportError, which fires this. */
+      addEventListener('error', releaseTheme);
       applyTheme();
       addEventListener('pageshow', (event) => {
         if (event.persisted) applyTheme();

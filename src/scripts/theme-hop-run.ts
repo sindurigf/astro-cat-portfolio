@@ -1,7 +1,8 @@
 /*
  * On a theme pick, a pull cord drops from under the theme button; a copy of the
  * logo mascot hops over, pulls it and hops home, and the cord goes back up.
- * The theme has already changed; this is decoration.
+ * The picked theme shows once the pull bottoms out; a hop that ends early or
+ * cannot start shows it in the next task, after the pick's change event.
  */
 const REDUCED_MOTION = matchMedia('(prefers-reduced-motion: reduce)');
 const CORD_DROP_MS = 250;
@@ -33,6 +34,11 @@ const ARC_STEPS = 24;
 type Point = { x: number; y: number };
 
 let hopping = false;
+
+/* BaseLayout.astro holds the picked theme until this. */
+const cordPulled = (): void => {
+  document.dispatchEvent(new Event('theme-cord-pulled'));
+};
 
 const visible = (element: Element): boolean =>
   element.getClientRects().length > 0;
@@ -102,6 +108,8 @@ const hop = async (button: HTMLElement): Promise<void> => {
   const logo = document.querySelector<HTMLImageElement>('.logo-tile img');
   if (!logo || hopping || REDUCED_MOTION.matches || !visible(logo)) return;
   hopping = true;
+  /* From here the hop itself ends the hold, on the pull or in its finally. */
+  document.dispatchEvent(new Event('theme-hop-start'));
   const from = logo.getBoundingClientRect();
   const to = button.getBoundingClientRect();
   const cord = dropCord(to);
@@ -164,6 +172,7 @@ const hop = async (button: HTMLElement): Promise<void> => {
       ),
       cord.animate([scaleY(1), scaleY(stretched)], pull).finished,
     ]);
+    cordPulled();
     if (REDUCED_MOTION.matches) return;
     await Promise.all([
       move(
@@ -210,7 +219,9 @@ document.querySelectorAll('.theme-menu fieldset').forEach((fieldset) => {
         `.theme-switch[popovertarget="${menu.id}"]`,
       ),
     ].find(visible);
-    if (button) void hop(button);
+    void (button ? hop(button) : Promise.resolve()).finally(() =>
+      setTimeout(cordPulled),
+    );
   });
 });
 

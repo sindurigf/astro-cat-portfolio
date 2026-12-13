@@ -359,8 +359,9 @@ it stays out of the per-page script budgets (`tests/performance.spec.ts`).
 - `[data-on-view="<feature file URL>"]` loads its file and dispatches
   `on-demand` once, the first time the element is fully on screen: the
   footer's name band for Painted Tunnel.
-- The theme fieldset is a trigger for the theme hop; it works without the
-  file, so it is not shipped hidden.
+- The theme fieldset and theme button are triggers for the theme hop; they
+  work without the file, so they are not shipped hidden. The button loads it
+  before the first pick, so that pick waits for the cord pull too.
 - First click imports the file, then dispatches an `on-demand` event on the
   trigger; later clicks only dispatch. A failed import is reported with
   `reportError` and retried on the next click.
