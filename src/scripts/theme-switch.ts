@@ -38,8 +38,10 @@ const currentChoice = (): ThemeChoice => storedChoice() ?? pageChoice;
 const resolve = (choice: ThemeChoice): Theme =>
   choice === 'system' ? (systemLight.matches ? 'light' : 'dark') : choice;
 
-/* Every menu's radios; a menu holds nothing else. */
-const radios = document.querySelectorAll<HTMLInputElement>('.theme-menu input');
+/* Every menu's theme radios. */
+const radios = document.querySelectorAll<HTMLInputElement>(
+  '.theme-menu input[type="radio"]',
+);
 
 /* Every menu reads the one choice, so two on a page never disagree. */
 const apply = (choice: ThemeChoice): void => {
@@ -102,7 +104,9 @@ const setUp = (button: HTMLButtonElement): void => {
   /* Focus goes to the chosen radio, so the arrow keys move the choice at once. */
   menu.addEventListener('toggle', (event) => {
     if ((event as ToggleEvent).newState !== 'open') return;
-    menu.querySelector<HTMLInputElement>('input:checked')?.focus();
+    menu
+      .querySelector<HTMLInputElement>('input[type="radio"]:checked')
+      ?.focus();
   });
   /* Left open behind the next control, it would cover it (SC 2.4.11). */
   menu.addEventListener('focusout', (event) => {
@@ -121,7 +125,7 @@ const setUp = (button: HTMLButtonElement): void => {
   };
   /* Arrow keys click the next radio too, with `detail` 0: they move the choice and keep the menu open. */
   menu.addEventListener('click', (event) => {
-    if (event.detail && (event.target as Element).closest('label'))
+    if (event.detail && (event.target as Element).closest('fieldset label'))
       closeToButton();
   });
   /*
@@ -137,8 +141,9 @@ const setUp = (button: HTMLButtonElement): void => {
     closeToButton();
   });
   menu.addEventListener('change', (event) => {
+    const input = event.target as HTMLInputElement;
     /* Only the radios' own values, from THEME_CHOICES, reach here. */
-    choose((event.target as HTMLInputElement).value as ThemeChoice);
+    if (input.type === 'radio') choose(input.value as ThemeChoice);
   });
   for (const type of ['scroll', 'resize']) addEventListener(type, follow);
 };

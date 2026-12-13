@@ -273,6 +273,10 @@
       text-text;
   }
 
+  .keyboard-surprises {
+    @apply mt-2;
+  }
+
   .theme-option input {
     @apply m-0 size-5 shrink-0 cursor-pointer;
 
