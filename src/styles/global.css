@@ -616,6 +616,9 @@
   --spacing-menu-bar: 3px;
   --spacing-menu-bar-mid: 7px;
   --spacing-menu-bar-end: 14px;
+  /* A keyboard surprise confetti piece (src/scripts/keyboard-surprises-run.ts). */
+  --spacing-confetti-w: 8px;
+  --spacing-confetti-h: 12px;
 }
 
 @import './base.css';

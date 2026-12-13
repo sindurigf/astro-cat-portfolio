@@ -6,15 +6,17 @@ import { SURPRISE_WORD } from '../src/lib/keyboard-surprises';
 const ROUTE = '/';
 const FORM_ROUTE = '/contact';
 const SWITCH_NAME = 'Keyboard Surprises';
-/* ms: longer than the cats' run, so a run that started would have shown. */
-const SETTLE_MS = 600;
+/* ms: longer than the latest launch delay, so a fountain that started would have shown. */
+const SETTLE_MS = 1_200;
+/* The fountain's 12 cats and 24 confetti pieces (src/scripts/keyboard-surprises-run.ts). */
+const FOUNTAIN_PIECES = 36;
 
 const openMenu = async (page: Page) => {
   await page.locator('.theme-switch[popovertarget="theme-menu"]').click();
   await expect(page.locator('#theme-menu')).toBeVisible();
 };
 
-const cats = (page: Page) => page.locator('.keyboard-surprise-cat');
+const cats = (page: Page) => page.locator('.keyboard-surprise');
 
 test.describe('keyboard surprises', () => {
   test.use({ viewport: DESKTOP_VIEWPORT, colorScheme: 'dark' });
@@ -54,7 +56,7 @@ test.describe('keyboard surprises', () => {
     ).not.toBeChecked();
   });
 
-  test('typing kitty sends cats hidden from assistive technology that take no pointer', async ({
+  test('typing kitty sends a fountain hidden from assistive technology that take no pointer', async ({
     page,
   }) => {
     await page.goto(ROUTE);
@@ -66,8 +68,22 @@ test.describe('keyboard surprises', () => {
     }
     await expect(
       cats(page),
-      'The cats must leave once the run ends.',
+      'Every piece must leave once the fountain ends.',
     ).toHaveCount(0, { timeout: 5_000 });
+  });
+
+  test('typing kitty again mid-fountain starts no second one', async ({
+    page,
+  }) => {
+    await page.goto(ROUTE);
+    await page.keyboard.type(SURPRISE_WORD);
+    await expect(cats(page)).toHaveCount(FOUNTAIN_PIECES);
+    await page.keyboard.type(SURPRISE_WORD);
+    await expect(
+      cats(page),
+      'A second word during a fountain must not add pieces.',
+    ).toHaveCount(FOUNTAIN_PIECES);
+    await expect(cats(page)).toHaveCount(0, { timeout: 5_000 });
   });
 
   test('with the switch off, typing kitty sends nothing', async ({ page }) => {
@@ -106,7 +122,7 @@ test.describe('keyboard surprises', () => {
     await page.waitForTimeout(SETTLE_MS);
     await expect(
       cats(page),
-      'Reduced motion must not start the cats.',
+      'Reduced motion must not start the fountain.',
     ).toHaveCount(0);
   });
 });

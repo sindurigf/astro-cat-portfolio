@@ -1473,10 +1473,12 @@ Enforced by `tests/nav-current.spec.ts`, `tests/mobile-menu.spec.ts`,
   (`src/scripts/theme-hop-run.ts`, loaded on the first pick, about two
   seconds). The theme changes first; the copy is `aria-hidden`, takes no
   pointer, and never starts under reduced motion (`tests/theme-hop.spec.ts`).
-- Typing "kitty" outside a form field, with no modifier key, sends three
-  copies of the logo cat hopping along the window's bottom edge and off the
-  far side (`src/scripts/keyboard-surprises-run.ts`, loaded on the first word,
-  about 2.6 seconds). They are `aria-hidden`, take no pointer and never stop
+- Typing "kitty" outside a form field, with no modifier key, sends a fountain
+  of 12 logo cats and 24 confetti pieces (`gold`, `red`, `text`) up from the
+  bottom centre of the window; they arc, spin and fall back off the bottom
+  (`src/scripts/keyboard-surprises-run.ts`, loaded on the first word, about
+  3 seconds). They are `aria-hidden`, take no pointer, never start twice at
+  once and never stop
   on text. Keyboard Surprises in the Theme menu turns the word off (SC 2.1.4),
   remembered in local storage; under reduced motion nothing starts
   (`tests/keyboard-surprises.spec.ts`).
