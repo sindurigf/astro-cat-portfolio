@@ -1485,6 +1485,13 @@ Enforced by `tests/nav-current.spec.ts`, `tests/mobile-menu.spec.ts`,
   on text. Keyboard Surprises in the Theme menu turns the word off (SC 2.1.4),
   remembered in local storage; under reduced motion nothing starts
   (`tests/keyboard-surprises.spec.ts`).
+- On the 404 page a burrow opens on the first card's top edge, right of its
+  sticker; a copy of the logo mascot pops out, looks both ways, reads a map,
+  does a double take, shrugs and sinks back, and the hole closes
+  (`src/scripts/wrong-page.ts`, its own file, once per load, about 4.2
+  seconds). It is `aria-hidden`, takes no pointer, never covers text, skips
+  when the gap is too small and never starts under reduced motion
+  (`tests/wrong-page.spec.ts`).
 - On a post, the footer mascot (`src/scripts/post-end-mascot.ts`) waits
   below its feet line until the name band is 60% on screen, then pops up
   (600ms) and tilts twice (1.2s), once per page view. Without JavaScript or
