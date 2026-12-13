@@ -4,8 +4,9 @@ import { expect, test, type Page } from './test';
 /** The hop on a theme pick (src/scripts/theme-hop-run.ts): decoration only. */
 const ROUTE = '/';
 const DESKTOP = { width: 1280, height: 800 };
-/* px between the mascot's top and the cord's end while it holds the knob. */
-const KNOB_TOLERANCE = 4;
+/* px of cord at the bottom of the pull: CORD_LENGTH plus PULL_DEPTH in theme-hop-run.ts. */
+const PULLED_CORD = 70;
+const CORD_TOLERANCE = 1;
 
 const pickLight = async (page: Page) => {
   await page.locator('.theme-switch[popovertarget="theme-menu"]').click();
@@ -21,27 +22,18 @@ test.describe('theme hop', () => {
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     await page.goto(ROUTE);
     await page.evaluate(() => {
-      /* theme-switch.ts paints the pick and the hop puts the old theme back in the same task; the last swap is the one shown. */
-      const observer = new MutationObserver((records) => {
-        if (
-          document.documentElement.dataset.theme !== 'light' ||
-          records.at(-1)?.oldValue === 'light'
-        )
-          return;
-        const mascot = document.querySelector('.theme-hop');
+      const frames: { cord: number; theme?: string }[] = [];
+      (window as unknown as { cordFrames: typeof frames }).cordFrames = frames;
+      const sample = () => {
         const cord = document.querySelector('.theme-cord');
-        (window as unknown as { gapAtSwap: number | null }).gapAtSwap =
-          mascot && cord
-            ? Math.abs(
-                mascot.getBoundingClientRect().top -
-                  cord.getBoundingClientRect().bottom,
-              )
-            : null;
-      });
-      observer.observe(document.documentElement, {
-        attributeFilter: ['data-theme'],
-        attributeOldValue: true,
-      });
+        if (cord)
+          frames.push({
+            cord: cord.getBoundingClientRect().height,
+            theme: document.documentElement.dataset.theme,
+          });
+        requestAnimationFrame(sample);
+      };
+      requestAnimationFrame(sample);
     });
     const cord = page.locator('.theme-cord');
     await page.locator('.theme-switch[popovertarget="theme-menu"]').click();
@@ -65,14 +57,30 @@ test.describe('theme hop', () => {
       'The old theme must hold until the cord is pulled.',
     ).toHaveAttribute('data-theme', 'dark');
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
-    const gapAtSwap = await page.evaluate(
-      () => (window as unknown as { gapAtSwap: number | null }).gapAtSwap,
+    const frames = await page.evaluate(
+      () =>
+        (
+          window as unknown as {
+            cordFrames: { cord: number; theme?: string }[];
+          }
+        ).cordFrames,
     );
+    const atBottom = ({ cord }: { cord: number }) =>
+      cord >= PULLED_CORD - CORD_TOLERANCE;
+    const bottom = frames.findIndex(atBottom);
+    expect(bottom, 'The cord must reach its lowest point.').toBeGreaterThan(0);
+    const release =
+      bottom + frames.slice(bottom).findIndex((f) => !atBottom(f));
     expect(
-      gapAtSwap,
-      'The theme must change while the mascot holds the cord knob.',
-    ).not.toBeNull();
-    expect(gapAtSwap!).toBeLessThanOrEqual(KNOB_TOLERANCE);
+      frames.slice(0, bottom + 1).every(({ theme }) => theme === 'dark'),
+      'The old theme must hold until the pull bottoms out.',
+    ).toBe(true);
+    expect(
+      frames
+        .slice(release, release + 2)
+        .every(({ theme }) => theme === 'light'),
+      'The new theme must show right after the pull bottoms out.',
+    ).toBe(true);
     await expect(cord).toHaveAttribute('aria-hidden', 'true');
     await expect(cord).toHaveCSS('pointer-events', 'none');
     const copy = page.locator('.theme-hop');
@@ -84,6 +92,31 @@ test.describe('theme hop', () => {
     );
     await expect(cord, 'The cord must leave once the hop ends.').toHaveCount(0);
     await expect(page.locator('.logo-tile img')).toBeVisible();
+  });
+
+  test('a pick while the hop script loads keeps the old theme until the pull', async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    let release = () => {};
+    const loaded = new Promise<void>((done) => (release = done));
+    await page.route('**/theme-hop-run*', async (route) => {
+      await loaded;
+      await route.continue();
+    });
+    await page.goto(ROUTE);
+    await pickLight(page);
+    await expect(
+      page.locator('html'),
+      'A pick must wait for the loading hop.',
+    ).toHaveAttribute('data-theme', 'dark');
+    await expect(
+      page.locator('.theme-cord'),
+      'The hop must not run before its script loads.',
+    ).toHaveCount(0);
+    release();
+    await expect(page.locator('.theme-cord')).toHaveCount(1);
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
   });
 
   test('a second pick during the wait applies its theme at once', async ({

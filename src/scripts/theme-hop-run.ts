@@ -1,8 +1,8 @@
 /*
  * On a theme pick, a pull cord drops from under the theme button; a copy of the
  * logo mascot hops over, pulls it and hops home, and the cord goes back up.
- * theme-switch.ts paints a pick at once; this puts the old theme back until the
- * pull. Without the hop (reduced motion, no room, a pick mid-hop) it stays.
+ * The picked theme shows once the pull bottoms out; a hop that ends early or
+ * cannot start shows it in the next task, after the pick's change event.
  */
 const REDUCED_MOTION = matchMedia('(prefers-reduced-motion: reduce)');
 const CORD_DROP_MS = 250;
@@ -33,34 +33,12 @@ const ARC_STEPS = 24;
 
 type Point = { x: number; y: number };
 
-/* Longest a pick is held back should the hop stall; past the time to the pull. */
-const HOLD_LIMIT_MS = 2000;
-
-const root = document.documentElement;
 let hopping = false;
-let themeBeforePick: string | undefined;
-let hopBeforePick = false;
-let pickSeen = false;
-let hopCalledForPick = false;
-let holdLimit = 0;
 
-/* Resolves `system` as theme-switch.ts `resolve` does. */
-const showPick = (): void => {
-  clearTimeout(holdLimit);
-  const choice = document.querySelector<HTMLInputElement>(
-    '.theme-menu input[type="radio"]:checked',
-  )?.value;
-  if (!choice) return;
-  root.dataset.theme =
-    choice !== 'system'
-      ? choice
-      : matchMedia('(prefers-color-scheme: light)').matches
-        ? 'light'
-        : 'dark';
+/* BaseLayout.astro holds the picked theme until this. */
+const cordPulled = (): void => {
+  document.dispatchEvent(new Event('theme-cord-pulled'));
 };
-
-const inThemeChoices = (event: Event): boolean =>
-  (event.target as Element).closest('.theme-menu fieldset') !== null;
 
 const visible = (element: Element): boolean =>
   element.getClientRects().length > 0;
@@ -184,7 +162,6 @@ const hop = async (button: HTMLElement): Promise<void> => {
       easing: 'ease-in-out',
       fill: 'forwards',
     } as const;
-    showPick();
     await Promise.all([
       move(
         [{ translate: at(knob) }, { translate: at(pulled) }],
@@ -193,6 +170,7 @@ const hop = async (button: HTMLElement): Promise<void> => {
       ),
       cord.animate([scaleY(1), scaleY(stretched)], pull).finished,
     ]);
+    cordPulled();
     if (REDUCED_MOTION.matches) return;
     await Promise.all([
       move(
@@ -239,46 +217,10 @@ document.querySelectorAll('.theme-menu fieldset').forEach((fieldset) => {
         `.theme-switch[popovertarget="${menu.id}"]`,
       ),
     ].find(visible);
-    hopCalledForPick = true;
-    /* A hop that ends early, fails or cannot start still shows the pick. */
-    void (button ? hop(button) : Promise.resolve()).finally(showPick);
+    void (button ? hop(button) : Promise.resolve()).finally(() =>
+      setTimeout(cordPulled),
+    );
   });
-});
-
-/* A label click and the radio click it forwards are one pick; the first one counts. */
-document.addEventListener(
-  'click',
-  (event) => {
-    if (pickSeen || !inThemeChoices(event)) return;
-    pickSeen = true;
-    setTimeout(() => (pickSeen = false));
-    themeBeforePick = root.dataset.theme;
-    hopBeforePick = hopping;
-    hopCalledForPick = false;
-  },
-  true,
-);
-
-/*
- * Bubbles to the document after theme-switch.ts has painted the pick. A pointer
- * pick has called the hop by now, a keyboard pick has not; one already over keeps the pick.
- */
-document.addEventListener('change', (event) => {
-  if (
-    !inThemeChoices(event) ||
-    hopBeforePick ||
-    (hopCalledForPick && !hopping) ||
-    REDUCED_MOTION.matches ||
-    document.hidden ||
-    !themeBeforePick
-  )
-    return;
-  root.dataset.theme = themeBeforePick;
-  holdLimit = window.setTimeout(showPick, HOLD_LIMIT_MS);
-});
-
-document.addEventListener('visibilitychange', () => {
-  if (document.hidden) showPick();
 });
 
 /* Reduced motion switched on mid-hop ends it at once. */

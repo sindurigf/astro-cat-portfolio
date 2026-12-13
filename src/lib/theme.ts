@@ -1,6 +1,9 @@
 /** "light" or "dark"; absent while the visitor follows the system. */
 export const THEME_STORAGE_KEY = 'theme';
 
+/** Longest a theme pick waits for the cord pull (theme-hop-run.ts, about 1.5 s in) and the hop script's load. */
+export const THEME_HOLD_LIMIT_MS = 2000;
+
 export const THEME_CHOICES = [
   { value: 'system', label: 'System' },
   { value: 'light', label: 'Light' },

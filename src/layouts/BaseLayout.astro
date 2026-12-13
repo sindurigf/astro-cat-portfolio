@@ -2,7 +2,7 @@
 import '../styles/global.css';
 import { OG_LOCALE, SITE_LANGUAGE } from '../lib/site-language';
 import { themeColor } from '../lib/theme-color';
-import { THEME_STORAGE_KEY } from '../lib/theme';
+import { THEME_HOLD_LIMIT_MS, THEME_STORAGE_KEY } from '../lib/theme';
 import {
   PERCENT,
   TEXT_SCALE_DEFAULT,
@@ -168,6 +168,61 @@ const articleData = article && {
         });
       } else if (scale < scaleDefault && scaleSteps.includes(scale))
         setScale(scale);
+    </script>
+    {/*
+      Holds a theme pick on the old theme until theme-hop-run.ts says the cord is pulled, even while that file loads.
+      Inline, as it must run before the first pick; window listeners wrap theme-switch.ts's change handler.
+    */}
+    <script is:inline define:vars={{ holdLimit: THEME_HOLD_LIMIT_MS }}>
+      const themeRoot = document.documentElement;
+      let held = null;
+      let pickSeen = false;
+      let hopBeforePick = false;
+      let holdTimer = 0;
+      const isPick = (event) =>
+        event.target.closest?.('.theme-menu fieldset[data-on-demand]');
+      const release = () => {
+        clearTimeout(holdTimer);
+        if (held?.next) themeRoot.dataset.theme = held.next;
+        held = null;
+      };
+      addEventListener(
+        'click',
+        (event) => {
+          if (pickSeen || !isPick(event)) return;
+          pickSeen = true;
+          setTimeout(() => (pickSeen = false));
+          hopBeforePick = !!document.querySelector('.theme-cord');
+        },
+        true,
+      );
+      addEventListener(
+        'change',
+        (event) => {
+          if (!isPick(event)) return;
+          release();
+          if (
+            hopBeforePick ||
+            document.hidden ||
+            matchMedia('(prefers-reduced-motion: reduce)').matches
+          )
+            return;
+          held = { old: themeRoot.dataset.theme };
+          holdTimer = setTimeout(release, holdLimit);
+        },
+        true,
+      );
+      addEventListener('change', (event) => {
+        if (!held || !isPick(event)) return;
+        held.next = themeRoot.dataset.theme;
+        themeRoot.dataset.theme = held.old;
+      });
+      document.addEventListener('theme-cord-pulled', release);
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) release();
+      });
+      /* on-demand.ts reports a failed load with reportError, which fires this. */
+      addEventListener('error', release);
     </script>
     <title>{documentTitle}</title>
     <meta name="description" content={description} />
