@@ -5,28 +5,56 @@
  */
 const REDUCED_MOTION = matchMedia('(prefers-reduced-motion: reduce)');
 const CORD_DROP_MS = 250;
-const HOP_OUT_MS = 850;
+const CROUCH_MS = 150;
+const ARC_MS = 650;
+const HANG_MS = 120;
 const PULL_MS = 300;
+const DROP_MS = 200;
 const SPRING_MS = 250;
-const HOP_HOME_MS = 850;
+const LAND_MS = 150;
 const CORD_RETRACT_MS = 250;
-/* px of cord below the button, and how far the mascot pulls it past that. */
+/* px of cord below the button, how far the mascot pulls it past that, and how far it falls on release. */
 const CORD_LENGTH = 48;
 const PULL_DEPTH = 22;
+const DROP_DEPTH = 16;
 const KNOB_SIZE = 'calc(var(--spacing) * 3)';
 const KNOB_OFFSET = 'calc(var(--spacing) * -2.5)';
 /* Cord scale at the short end of its spring back, as a share of its rest length. */
 const SPRING_SHORT = 0.85;
-/* px above the straight line between tile and knob at the top of the arc. */
+/* Width and height scale of the mascot squashed on a crouch or landing. */
+const SQUASH = '1.15 0.8';
+/* px above the higher end of an arc at its top. */
 const ARC_HEIGHT = 110;
-const TILT_DEG = 15;
 /* px kept between the top of the arc and the top of the window, so the mascot stays on screen. */
 const TOP_EDGE = 8;
+/* Keyframes sampled along each arc; enough that the linear steps read as a curve. */
+const ARC_STEPS = 24;
+
+type Point = { x: number; y: number };
 
 let hopping = false;
 
 const visible = (element: Element): boolean =>
   element.getClientRects().length > 0;
+
+const at = ({ x, y }: Point): string => `${x}px ${y}px`;
+
+/* A parabola from start to end: x moves linearly, y peaks at apexY (window offset from the tile, negative is up). */
+const arc = (start: Point, end: Point, apexY: number): Keyframe[] => {
+  const rise = apexY - start.y;
+  const fall = end.y - start.y;
+  const b = 2 * rise - 2 * Math.sqrt(rise * (rise - fall));
+  const a = fall - b;
+  return Array.from({ length: ARC_STEPS + 1 }, (_, step) => {
+    const t = step / ARC_STEPS;
+    return {
+      translate: at({
+        x: start.x + (end.x - start.x) * t,
+        y: start.y + a * t * t + b * t,
+      }),
+    };
+  });
+};
 
 const dropCord = (button: DOMRect): HTMLElement => {
   const cord = document.createElement('div');
@@ -63,6 +91,13 @@ const dropCord = (button: DOMRect): HTMLElement => {
 
 const scaleY = (scale: number): Keyframe => ({ transform: `scaleY(${scale})` });
 
+const squash = (body: HTMLElement, from: string, to: string, ms: number) =>
+  body.animate([{ scale: from }, { scale: to }], {
+    duration: ms,
+    easing: 'ease-out',
+    fill: 'forwards',
+  }).finished;
+
 const hop = async (button: HTMLElement): Promise<void> => {
   const logo = document.querySelector<HTMLImageElement>('.logo-tile img');
   if (!logo || hopping || REDUCED_MOTION.matches || !visible(logo)) return;
@@ -70,66 +105,94 @@ const hop = async (button: HTMLElement): Promise<void> => {
   const from = logo.getBoundingClientRect();
   const to = button.getBoundingClientRect();
   const cord = dropCord(to);
-  const copy = logo.cloneNode() as HTMLImageElement;
+  const copy = document.createElement('div');
   copy.className = 'theme-hop';
   copy.setAttribute('aria-hidden', 'true');
   copy.style.left = `${from.left}px`;
   copy.style.top = `${from.top}px`;
-  copy.style.height = `${from.height}px`;
+  const body = logo.cloneNode() as HTMLImageElement;
+  body.removeAttribute('class');
+  Object.assign(body.style, {
+    display: 'block',
+    height: `${from.height}px`,
+    width: 'auto',
+    maxWidth: 'none',
+    transformOrigin: '50% 100%',
+  });
+  copy.append(body);
 
-  const dx = to.left + to.width / 2 - (from.left + from.width / 2);
-  const dy = to.bottom + CORD_LENGTH - from.top;
-  const rise = Math.max(Math.min(dy, 0) - ARC_HEIGHT, TOP_EDGE - from.top);
-  const peak = `${dx / 2}px ${rise}px`;
-  const landed = `${dx}px ${dy}px`;
-  const pulled = `${dx}px ${dy + PULL_DEPTH}px`;
+  const home = { x: 0, y: 0 };
+  const knob = {
+    x: to.left + to.width / 2 - (from.left + from.width / 2),
+    y: to.bottom + CORD_LENGTH - from.top,
+  };
+  const pulled = { x: knob.x, y: knob.y + PULL_DEPTH };
+  const dropped = { x: knob.x, y: pulled.y + DROP_DEPTH };
+  const higher = Math.min(knob.y, 0);
+  const apexY = Math.min(
+    Math.max(higher - ARC_HEIGHT, TOP_EDGE - from.top),
+    higher,
+  );
   const stretched = 1 + PULL_DEPTH / CORD_LENGTH;
+  const move = (frames: Keyframe[], duration: number, easing = 'linear') =>
+    copy.animate(frames, { duration, easing, fill: 'forwards' }).finished;
   try {
     await cord.animate([scaleY(0), scaleY(1)], {
       duration: CORD_DROP_MS,
       easing: 'ease-out',
       fill: 'forwards',
     }).finished;
+    if (REDUCED_MOTION.matches) return;
     document.body.append(copy);
     logo.style.visibility = 'hidden';
-    await copy.animate(
-      [
-        { translate: '0 0', rotate: '0deg' },
-        { translate: peak, rotate: `-${TILT_DEG}deg`, offset: 0.5 },
-        { translate: landed, rotate: '0deg' },
-      ],
-      { duration: HOP_OUT_MS, easing: 'ease-in-out', fill: 'forwards' },
-    ).finished;
+    await squash(body, '1 1', SQUASH, CROUCH_MS);
+    if (REDUCED_MOTION.matches) return;
+    void squash(body, SQUASH, '1 1', CROUCH_MS);
+    await move(arc(home, knob, apexY), ARC_MS);
+    if (REDUCED_MOTION.matches) return;
+    await new Promise((resolve) => setTimeout(resolve, HANG_MS));
     const pull = {
       duration: PULL_MS,
-      easing: 'ease-in',
+      easing: 'ease-in-out',
       fill: 'forwards',
     } as const;
     await Promise.all([
-      copy.animate([{ translate: landed }, { translate: pulled }], pull)
-        .finished,
+      move(
+        [{ translate: at(knob) }, { translate: at(pulled) }],
+        PULL_MS,
+        'ease-in-out',
+      ),
       cord.animate([scaleY(1), scaleY(stretched)], pull).finished,
     ]);
-    await cord.animate(
-      [scaleY(stretched), { ...scaleY(SPRING_SHORT), offset: 0.6 }, scaleY(1)],
-      { duration: SPRING_MS, easing: 'ease-out', fill: 'forwards' },
-    ).finished;
+    if (REDUCED_MOTION.matches) return;
     await Promise.all([
-      copy.animate(
+      move(
+        [{ translate: at(pulled) }, { translate: at(dropped) }],
+        DROP_MS,
+        'ease-in',
+      ),
+      cord.animate(
         [
-          { translate: pulled },
-          { translate: peak, rotate: `${TILT_DEG}deg`, offset: 0.5 },
-          { translate: '0 0', rotate: '0deg' },
+          scaleY(stretched),
+          { ...scaleY(SPRING_SHORT), offset: 0.6 },
+          scaleY(1),
         ],
-        { duration: HOP_HOME_MS, easing: 'ease-in-out', fill: 'forwards' },
+        { duration: SPRING_MS, easing: 'ease-out', fill: 'forwards' },
       ).finished,
+    ]);
+    if (REDUCED_MOTION.matches) return;
+    await Promise.all([
+      move(arc(dropped, home, apexY), ARC_MS),
       cord.animate([scaleY(1), scaleY(0)], {
         duration: CORD_RETRACT_MS,
-        delay: HOP_HOME_MS - CORD_RETRACT_MS,
+        delay: ARC_MS - CORD_RETRACT_MS,
         easing: 'ease-in',
         fill: 'forwards',
       }).finished,
     ]);
+    if (REDUCED_MOTION.matches) return;
+    await squash(body, '1 1', SQUASH, LAND_MS / 2);
+    await squash(body, SQUASH, '1 1', LAND_MS / 2);
   } finally {
     copy.remove();
     cord.remove();
@@ -155,6 +218,8 @@ document.querySelectorAll('.theme-menu fieldset').forEach((fieldset) => {
 REDUCED_MOTION.addEventListener('change', () => {
   if (REDUCED_MOTION.matches)
     document.querySelectorAll('.theme-hop, .theme-cord').forEach((part) => {
-      part.getAnimations().forEach((animation) => animation.finish());
+      part
+        .getAnimations({ subtree: true })
+        .forEach((animation) => animation.finish());
     });
 });
