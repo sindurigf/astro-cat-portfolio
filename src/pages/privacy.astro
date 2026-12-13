@@ -12,6 +12,7 @@ import { SITE_NAME } from '../lib/site';
 import { THEME_STORAGE_KEY } from '../lib/theme';
 import { SURPRISE_KEY } from '../lib/keyboard-surprises';
 import { TEXT_SCALE_KEY } from '../lib/text-scale';
+import { PAINTED_TUNNEL_KEY } from '../lib/painted-tunnel';
 import {
   D1_RESTORE_WINDOW_DAYS,
   PLAUSIBLE_RETENTION_YEARS,
@@ -93,7 +94,10 @@ const description = ANALYTICS_ON
             Reset deletes it. When you switch off Keyboard Surprises in the
             Theme menu, that is kept under the name <code>{SURPRISE_KEY}</code>;
             switching it back on deletes it. All three stay in your browser.
-            Nothing else is stored in your browser.{' '}
+            Nothing else is kept in local storage. <dfn>Session storage</dfn>,
+            which your browser empties when you close the tab, holds one mark,{' '}
+            <code>{PAINTED_TUNNEL_KEY}</code>, so the cat at the foot of the
+            page paints its tunnel once a visit.{' '}
             {ANALYTICS_ON && (
               <Fragment>
                 The <dfn>analytics script</dfn>, the code that counts visits,
