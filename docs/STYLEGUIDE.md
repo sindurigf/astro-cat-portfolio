@@ -1265,6 +1265,10 @@ No rule or divider joins the footer to the page.
   a `--border-width-sticker` 4px transparent edge (drawn only in forced
   colors), so the throw meets the fill; 3deg tilt, 4px red shadow with
   `lift-control`. They straighten on hover and focus.
+- On hover and focus the top right corner curls: a `--size-sticker-peel`
+  (26px) flap in `::after` over a cut in `::before`, `--peel-in-time` 250ms
+  in, `--peel-out-time` 200ms out, at once under reduced motion. Never
+  `clip-path` on the tile itself: it clips the focus ring.
 - One colorway, the `.badge` inversion: `text` fill, `background` glyph
   (15.28). Not cycled by `nth-child`.
 - Sizes are `@theme` tokens: `--size-sticker`, `--size-sticker-lg`,
@@ -1465,6 +1469,10 @@ Enforced by `tests/nav-current.spec.ts`, `tests/mobile-menu.spec.ts`,
   face and 16.43:1 on the light (SC 1.4.11). One glyph is far below the general
   flash area and makes one rise and fall a cycle (SC 2.3.1). The pause control
   freezes it; under reduced motion the script stays unlit.
+- A theme pick sends a copy of the logo mascot onto the theme button and back
+  (`src/scripts/theme-hop-run.ts`, loaded on the first pick, about two
+  seconds). The theme changes first; the copy is `aria-hidden`, takes no
+  pointer, and never starts under reduced motion (`tests/theme-hop.spec.ts`).
 - Typing "kitty" outside a form field, with no modifier key, sends three
   copies of the logo cat hopping along the window's bottom edge and off the
   far side (`src/scripts/keyboard-surprises-run.ts`, loaded on the first word,
