@@ -6,6 +6,8 @@ import { HEADER_LINKS } from '../lib/nav';
 import { CONTACT_PATH } from '../lib/paths';
 import '../styles/components/not-found.css';
 import { sitePages } from '../lib/site-pages';
+/* `?worker&url`: its own file, so the gag stays out of the page bundle. */
+import wrongPage from '../scripts/wrong-page.ts?worker&url';
 
 /*
  * Served with status 404 via `not_found_handling: "404-page"` in wrangler.jsonc.
@@ -114,6 +116,7 @@ const pagesJson = JSON.stringify(
     id="site-pages"
     set:html={pagesJson}
   />
+  <script is:inline type="module" src={wrongPage}></script>
 </BaseLayout>
 
 <script>
