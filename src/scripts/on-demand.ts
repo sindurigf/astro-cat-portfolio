@@ -24,6 +24,8 @@ addEventListener('click', (event) => {
 });
 
 /* A trigger fully on screen for the first time: `[data-on-view]`. */
+/* Not 1: WebKit can report a fully shown element at a subpixel ratio such as 0.997. */
+const FULLY_SHOWN = 0.99;
 const viewed = new IntersectionObserver(
   (entries) => {
     for (const { isIntersecting, target } of entries) {
@@ -32,7 +34,7 @@ const viewed = new IntersectionObserver(
       run(target as HTMLElement, (target as HTMLElement).dataset.onView);
     }
   },
-  { threshold: 1 },
+  { threshold: FULLY_SHOWN },
 );
 document
   .querySelectorAll('[data-on-view]')
