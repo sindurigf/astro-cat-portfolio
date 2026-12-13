@@ -58,6 +58,15 @@
     color: var(--color-text);
   }
 
+  /* The logo mascot's copy on its hop to the theme button (src/scripts/theme-hop-run.ts). */
+  .theme-hop {
+    @apply pointer-events-none fixed z-50;
+
+    width: auto;
+    max-width: none;
+    transform-origin: 50% 100%;
+  }
+
   /*
    * A logo tile's throw follows the cat's outline: the art's own file as a mask
    * on a mark layer behind it, not a filter layer, which stalled Playwright
