@@ -14,12 +14,13 @@ interface Props {
 const { id = 'theme-menu', textSize = false } = Astro.props;
 ---
 
-{/* Shows the theme in use; hidden without JavaScript or popovers. */}
+{/* Shows the theme in use; hidden without JavaScript or popovers. data-on-demand loads the hop before the first pick. */}
 <button
   type="button"
   class="theme-switch"
   popovertarget={id}
   aria-expanded="false"
+  data-on-demand={themeHop}
 >
   {/* Names the size group only where the popover shows it, from `md` until the edge tab (SC 2.4.6). */}
   <span class="sr-only">
