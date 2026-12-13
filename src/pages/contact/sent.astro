@@ -5,6 +5,8 @@ import PageHero from '../../components/PageHero.astro';
 import { CONTACT_EMAIL, CONTACT_MAILTO } from '../../lib/contact';
 import { RETENTION_DAYS } from '../../lib/contact-form';
 import { closeRowLinks } from '../../lib/blog';
+/* `?worker&url` with an inline module script: kept out of the page bundle, loaded by src under Trusted Types. */
+import pancake from '../../scripts/pancake-run.ts?worker&url';
 
 /*
  * Prerendered, so success is a static asset with public/_headers applied.
@@ -44,4 +46,5 @@ const closeRow = await closeRowLinks({
   </section>
 
   <CloseRow {...closeRow} />
+  <script is:inline type="module" src={pancake}></script>
 </BaseLayout>
