@@ -1478,11 +1478,15 @@ Enforced by `tests/nav-current.spec.ts`, `tests/mobile-menu.spec.ts`,
   2.5 seconds). The theme changes first and the cord exists only after a pick.
   Cord and copy are `aria-hidden`, take no pointer, and never start under
   reduced motion (`tests/theme-hop.spec.ts`).
-- Typing "kitty" outside a form field, with no modifier key, sends three
-  copies of the logo cat hopping along the window's bottom edge and off the
-  far side (`src/scripts/keyboard-surprises-run.ts`, loaded on the first word,
-  about 2.6 seconds). They are `aria-hidden`, take no pointer and never stop
-  on text. Keyboard Surprises in the Theme menu turns the word off (SC 2.1.4),
+- Typing "kitty" outside a form field, with no modifier key, plays Look Down
+  (`src/scripts/keyboard-surprises-run.ts`, loaded on the first word, about 4
+  seconds). A `block-gold` block with a `fill-edge` border and hard shadow
+  slides in near the bottom; a copy of the logo cat trots off its end, hangs
+  still for 0.8 seconds, tilts to look down, flips to face out, then drops
+  off the bottom, and the block slides away. Styles are set in the script,
+  so no page CSS grows. Both pieces are `aria-hidden`, take no pointer, never
+  start twice at once and are removed at the end. Keyboard Surprises in the
+  Theme menu turns the word off (SC 2.1.4),
   remembered in local storage; under reduced motion nothing starts
   (`tests/keyboard-surprises.spec.ts`).
 - On the 404 page a burrow opens on the first card's top edge, right of its
@@ -1492,6 +1496,13 @@ Enforced by `tests/nav-current.spec.ts`, `tests/mobile-menu.spec.ts`,
   seconds). It is `aria-hidden`, takes no pointer, never covers text, skips
   when the gap is too small and never starts under reduced motion
   (`tests/wrong-page.spec.ts`).
+- Painted Tunnel (`src/scripts/painted-tunnel.ts`): once a page view, when the footer's name band is first fully on screen, a copy of
+  the logo cat paints an arch in the band's free end past the motto, backs
+  up, sprints, goes flat against it and slides off the bottom; the arch fades
+  (4.5s). Never over the motto; skipped where the free end is too narrow and
+  on posts (the mascot below). `aria-hidden`, no pointer, removed after,
+  never under reduced motion, stopped if it switches on
+  (`tests/painted-tunnel.spec.ts`).
 - On a post, the footer mascot (`src/scripts/post-end-mascot.ts`) waits
   below its feet line until the name band is 60% on screen, then pops up
   (600ms) and tilts twice (1.2s), once per page view. Without JavaScript or

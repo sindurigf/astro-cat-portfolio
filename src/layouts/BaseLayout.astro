@@ -45,6 +45,8 @@ interface Props {
   feed?: { title: string; href: string };
   /* /about/ only: the page is the Person's profile. */
   profile?: boolean;
+  /* False where the page plays its own toy on the footer's name band. */
+  footerBandToy?: boolean;
 }
 
 const {
@@ -58,6 +60,7 @@ const {
   markdownSource,
   feed,
   profile,
+  footerBandToy = true,
 } = Astro.props;
 
 const documentTitle = titleSuffix ? `${title} | ${SITE_NAME}` : title;
@@ -263,7 +266,7 @@ const articleData = article && {
     <main id="main-content" tabindex="-1" class="page-gutter flex-1">
       <slot />
     </main>
-    <Footer />
+    <Footer bandToy={footerBandToy} />
     {/* Its own module: a blocked or failing tracker leaves the others running. */}
     {ANALYTICS_ON && <script>
       import '../scripts/analytics';

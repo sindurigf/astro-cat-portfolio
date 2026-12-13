@@ -6,7 +6,7 @@ import { SURPRISE_WORD } from '../src/lib/keyboard-surprises';
 const ROUTE = '/';
 const FORM_ROUTE = '/contact';
 const SWITCH_NAME = 'Keyboard Surprises';
-/* ms: longer than the cats' run, so a run that started would have shown. */
+/* ms: long enough for the on-demand script to load and start a run. */
 const SETTLE_MS = 600;
 
 const openMenu = async (page: Page) => {
@@ -14,7 +14,7 @@ const openMenu = async (page: Page) => {
   await expect(page.locator('#theme-menu')).toBeVisible();
 };
 
-const cats = (page: Page) => page.locator('.keyboard-surprise-cat');
+const cats = (page: Page) => page.locator('.keyboard-surprise');
 
 test.describe('keyboard surprises', () => {
   test.use({ viewport: DESKTOP_VIEWPORT, colorScheme: 'dark' });
@@ -54,7 +54,7 @@ test.describe('keyboard surprises', () => {
     ).not.toBeChecked();
   });
 
-  test('typing kitty sends cats hidden from assistive technology that take no pointer', async ({
+  test('typing kitty sends a cat and block hidden from assistive technology that take no pointer', async ({
     page,
   }) => {
     await page.goto(ROUTE);
@@ -66,8 +66,8 @@ test.describe('keyboard surprises', () => {
     }
     await expect(
       cats(page),
-      'The cats must leave once the run ends.',
-    ).toHaveCount(0, { timeout: 5_000 });
+      'Every piece must leave once the gag ends.',
+    ).toHaveCount(0, { timeout: 6_000 });
   });
 
   test('with the switch off, typing kitty sends nothing', async ({ page }) => {
