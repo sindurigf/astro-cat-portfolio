@@ -108,6 +108,8 @@ const hop = async (button: HTMLElement): Promise<void> => {
   const logo = document.querySelector<HTMLImageElement>('.logo-tile img');
   if (!logo || hopping || REDUCED_MOTION.matches || !visible(logo)) return;
   hopping = true;
+  /* From here the hop itself ends the hold, on the pull or in its finally. */
+  document.dispatchEvent(new Event('theme-hop-start'));
   const from = logo.getBoundingClientRect();
   const to = button.getBoundingClientRect();
   const cord = dropCord(to);

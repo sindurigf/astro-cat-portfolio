@@ -6,6 +6,8 @@ const ROUTE = '/';
 const DESKTOP = { width: 1280, height: 800 };
 /* px of cord at the bottom of the pull: CORD_LENGTH plus PULL_DEPTH in theme-hop-run.ts. */
 const PULLED_CORD = 70;
+/* light-mode.css keys on `.light`, which the hold keeps back; data-theme changes at once. */
+const LIGHT = /\blight\b/;
 const CORD_TOLERANCE = 1;
 
 const pickLight = async (page: Page) => {
@@ -22,18 +24,26 @@ test.describe('theme hop', () => {
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     await page.goto(ROUTE);
     await page.evaluate(() => {
-      const frames: { cord: number; theme?: string }[] = [];
-      (window as unknown as { cordFrames: typeof frames }).cordFrames = frames;
+      const root = document.documentElement;
+      const record = {
+        frames: [] as boolean[],
+        swap: null as { cord: number; frame: number } | null,
+      };
+      (window as unknown as { pullRecord: typeof record }).pullRecord = record;
       const sample = () => {
-        const cord = document.querySelector('.theme-cord');
-        if (cord)
-          frames.push({
-            cord: cord.getBoundingClientRect().height,
-            theme: document.documentElement.dataset.theme,
-          });
+        if (document.querySelector('.theme-cord'))
+          record.frames.push(root.classList.contains('light'));
         requestAnimationFrame(sample);
       };
       requestAnimationFrame(sample);
+      new MutationObserver(() => {
+        const cord = document.querySelector('.theme-cord');
+        if (record.swap || !cord || !root.classList.contains('light')) return;
+        record.swap = {
+          cord: cord.getBoundingClientRect().height,
+          frame: record.frames.length,
+        };
+      }).observe(root, { attributeFilter: ['class'] });
     });
     const cord = page.locator('.theme-cord');
     await page.locator('.theme-switch[popovertarget="theme-menu"]').click();
@@ -55,31 +65,34 @@ test.describe('theme hop', () => {
     await expect(
       page.locator('html'),
       'The old theme must hold until the cord is pulled.',
-    ).toHaveAttribute('data-theme', 'dark');
-    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
-    const frames = await page.evaluate(
+    ).not.toHaveClass(LIGHT);
+    await expect(page.locator('html')).toHaveClass(LIGHT);
+    const { frames, swap } = await page.evaluate(
       () =>
         (
           window as unknown as {
-            cordFrames: { cord: number; theme?: string }[];
+            pullRecord: {
+              frames: boolean[];
+              swap: { cord: number; frame: number } | null;
+            };
           }
-        ).cordFrames,
+        ).pullRecord,
     );
-    const atBottom = ({ cord }: { cord: number }) =>
-      cord >= PULLED_CORD - CORD_TOLERANCE;
-    const bottom = frames.findIndex(atBottom);
-    expect(bottom, 'The cord must reach its lowest point.').toBeGreaterThan(0);
-    const release =
-      bottom + frames.slice(bottom).findIndex((f) => !atBottom(f));
     expect(
-      frames.slice(0, bottom + 1).every(({ theme }) => theme === 'dark'),
+      swap,
+      'The theme must change while the cord is down.',
+    ).not.toBeNull();
+    expect(
+      swap!.cord,
+      'The theme must change only once the pull bottoms out.',
+    ).toBeGreaterThanOrEqual(PULLED_CORD - CORD_TOLERANCE);
+    expect(
+      frames.slice(0, swap!.frame).every((light) => !light),
       'The old theme must hold until the pull bottoms out.',
     ).toBe(true);
     expect(
-      frames
-        .slice(release, release + 2)
-        .every(({ theme }) => theme === 'light'),
-      'The new theme must show right after the pull bottoms out.',
+      frames.slice(swap!.frame).every((light) => light),
+      'The new theme must show from the pull onward.',
     ).toBe(true);
     await expect(cord).toHaveAttribute('aria-hidden', 'true');
     await expect(cord).toHaveCSS('pointer-events', 'none');
@@ -109,14 +122,14 @@ test.describe('theme hop', () => {
     await expect(
       page.locator('html'),
       'A pick must wait for the loading hop.',
-    ).toHaveAttribute('data-theme', 'dark');
+    ).not.toHaveClass(LIGHT);
     await expect(
       page.locator('.theme-cord'),
       'The hop must not run before its script loads.',
     ).toHaveCount(0);
     release();
     await expect(page.locator('.theme-cord')).toHaveCount(1);
-    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+    await expect(page.locator('html')).toHaveClass(LIGHT);
   });
 
   test('a second pick during the wait applies its theme at once', async ({
@@ -130,7 +143,7 @@ test.describe('theme hop', () => {
     await expect(
       page.locator('html'),
       'A second pick must not wait for the cord.',
-    ).toHaveAttribute('data-theme', 'dark', { timeout: 500 });
+    ).not.toHaveClass(LIGHT, { timeout: 500 });
   });
 
   test('reduced motion changes the theme at once with no hop', async ({
@@ -143,6 +156,10 @@ test.describe('theme hop', () => {
       await page.locator('html').getAttribute('data-theme'),
       'Reduced motion must apply the theme at once.',
     ).toBe('light');
+    await expect(
+      page.locator('html'),
+      'Reduced motion must not hold the theme for a hop.',
+    ).toHaveClass(LIGHT, { timeout: 500 });
     await expect(
       page.locator('.theme-hop'),
       'Reduced motion must not start a hop.',
