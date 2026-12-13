@@ -1478,6 +1478,12 @@ Enforced by `tests/nav-current.spec.ts`, `tests/mobile-menu.spec.ts`,
   2.5 seconds). The theme changes first and the cord exists only after a pick.
   Cord and copy are `aria-hidden`, take no pointer, and never start under
   reduced motion (`tests/theme-hop.spec.ts`).
+- The pancake (`src/scripts/pancake-run.ts`): once on load of `/contact/sent/`,
+  a copy of the logo mascot drops onto a copy of the Send button in the empty
+  side of the card, is pressed flat as the button presses into its shadow,
+  springs back and pops away (2.6s). Both copies are removed after. Without room
+  beside the card text, or with the card below the fold, nothing plays. Under
+  reduced motion nothing happens (`tests/pancake.spec.ts`).
 - Typing "kitty" outside a form field, with no modifier key, plays Look Down
   (`src/scripts/keyboard-surprises-run.ts`, loaded on the first word, about 4
   seconds). A `block-gold` block with a `fill-edge` border and hard shadow
