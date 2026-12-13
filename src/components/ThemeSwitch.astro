@@ -1,6 +1,7 @@
 ---
 import { THEME_CHOICES } from '../lib/theme';
 import TextSizeGroup from './TextSizeGroup.astro';
+import themeHop from '../scripts/theme-hop-run.ts?worker&url';
 
 interface Props {
   /** The popover's id and the radios' name: unique per page. */
@@ -51,7 +52,7 @@ const { id = 'theme-menu', textSize = false } = Astro.props;
   </svg>
 </button>
 <div id={id} class="theme-menu" popover tabindex="-1">
-  <fieldset>
+  <fieldset data-on-demand={themeHop}>
     <legend class="label">Theme</legend>
     {THEME_CHOICES.map((choice) => (
       <label class="theme-option">

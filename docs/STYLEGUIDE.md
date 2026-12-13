@@ -1465,6 +1465,10 @@ Enforced by `tests/nav-current.spec.ts`, `tests/mobile-menu.spec.ts`,
   face and 16.43:1 on the light (SC 1.4.11). One glyph is far below the general
   flash area and makes one rise and fall a cycle (SC 2.3.1). The pause control
   freezes it; under reduced motion the script stays unlit.
+- A theme pick sends a copy of the logo mascot onto the theme button and back
+  (`src/scripts/theme-hop-run.ts`, loaded on the first pick, about two
+  seconds). The theme changes first; the copy is `aria-hidden`, takes no
+  pointer, and never starts under reduced motion (`tests/theme-hop.spec.ts`).
 - On a post, the footer mascot (`src/scripts/post-end-mascot.ts`) waits
   below its feet line until the name band is 60% on screen, then pops up
   (600ms) and tilts twice (1.2s), once per page view. Without JavaScript or
