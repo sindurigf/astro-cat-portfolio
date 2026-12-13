@@ -4,7 +4,8 @@ import type { Crumb } from '../lib/breadcrumbs';
 /*
  * Separators are aria-hidden spans: CSS generated-content alt text is not
  * honored in every engine. Each link's own box is 44px tall (SC 2.5.5, 2.5.8),
- * and a row gap keeps wrapped rows from touching.
+ * and a row gap keeps wrapped rows from touching. Each separator trails its
+ * item, so a wrapped row starts with a link.
  */
 interface Props {
   crumbs: readonly Crumb[];
@@ -28,10 +29,10 @@ const TONE_CLASS = { page: 'text-subtle', gold: 'text-gold-muted' } as const;
   >
     {crumbs.map((crumb, index) => (
       <li class="flex items-center gap-x-2">
-        {index > 0 && <span aria-hidden="true">/</span>}
         <a href={crumb.href} class="link inline-flex min-h-target items-center">
           {crumb.label}
         </a>
+        {index < crumbs.length - 1 && <span aria-hidden="true">/</span>}
       </li>
     ))}
   </ol>

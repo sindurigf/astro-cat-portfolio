@@ -10,6 +10,7 @@ import {
 } from './routes';
 import { NODE } from './tags';
 import { LD_JSON } from './html';
+import { gotoSettled } from './settle';
 
 /*
  * The JSON-LD BreadcrumbList (src/lib/structured-data.ts) must be the visible
@@ -138,4 +139,40 @@ test.describe('breadcrumbs', NODE, () => {
       expect(breadcrumbList(html), `${route} has a BreadcrumbList`).toBeNull();
     }
   });
+});
+
+/* SC 1.4.10: a narrow screen wraps the trail, and every row must open on a link. */
+test.describe('breadcrumbs at 390px', () => {
+  test.use({ viewport: { width: 390, height: 844 } });
+
+  for (const route of POST_ROUTES) {
+    test(`${route}: no wrapped row starts with a separator`, async ({
+      page,
+    }) => {
+      await gotoSettled(page, route);
+      const rowStarts = await page.evaluate(() => {
+        const parts = [
+          ...document.querySelectorAll(
+            'nav[aria-label="Breadcrumb"] li > a, nav[aria-label="Breadcrumb"] li > span',
+          ),
+        ];
+        const starts: string[] = [];
+        let rowBottom = -Infinity;
+        for (const part of parts) {
+          const box = part.getBoundingClientRect();
+          if (box.top >= rowBottom) starts.push(part.tagName);
+          rowBottom = Math.max(rowBottom, box.bottom);
+        }
+        return starts;
+      });
+      expect(
+        rowStarts.length,
+        `${route} has no breadcrumb trail`,
+      ).toBeGreaterThan(0);
+      expect(
+        rowStarts.every((tag) => tag === 'A'),
+        `${route}: a breadcrumb row starts with a separator, not a link`,
+      ).toBe(true);
+    });
+  }
 });
