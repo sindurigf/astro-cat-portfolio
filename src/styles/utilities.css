@@ -45,19 +45,6 @@
     background-clip: border-box;
   }
 
-  /* The cat and confetti fountain, launched from just below the window (src/scripts/keyboard-surprises-run.ts). */
-  .keyboard-surprise {
-    @apply pointer-events-none fixed top-full left-1/2 z-50;
-
-    width: auto;
-    max-width: none;
-  }
-
-  .keyboard-surprise-confetti {
-    width: var(--spacing-confetti-w);
-    height: var(--spacing-confetti-h);
-  }
-
   /* On the ink hero the sticker's edge is the text color, not its fill. */
   :root:not(.light)
     .v-column
@@ -71,7 +58,7 @@
     color: var(--color-text);
   }
 
-  /* The logo mascot's copy on its hop to the theme button (src/scripts/theme-hop-run.ts). */
+  /* The logo mascot's copy on its hop to the theme pull cord (src/scripts/theme-hop-run.ts). */
   .theme-hop {
     @apply pointer-events-none fixed z-50;
 

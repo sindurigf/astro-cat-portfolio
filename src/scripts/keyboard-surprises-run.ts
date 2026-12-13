@@ -1,116 +1,164 @@
 /*
- * A fountain of logo cats and confetti bursts up from the bottom centre of
- * the window, arcs, spins and falls back off the bottom. Decoration:
- * aria-hidden, no pointer, every piece removed when done.
+ * Look Down: a gold block slides in near the bottom of the window, a copy of
+ * the logo cat trots off its end, hangs in midair, looks down, looks out,
+ * then drops off the bottom. Decoration: aria-hidden, no pointer, gone when
+ * done. Styles are set here so the toy adds no CSS to any page.
  */
 import { SURPRISE_EVENT } from '../lib/keyboard-surprises';
 
 const REDUCED_MOTION = matchMedia('(prefers-reduced-motion: reduce)');
-const CATS = 12;
-const CONFETTI = 24;
-/* Tokens from src/styles/global.css; the pieces sit on <body>, so both themes get the root values. */
-const CONFETTI_COLORS = ['gold', 'red', 'text'] as const;
-/* ms: each piece's flight, and the window its starts spread over; all end by 3s. */
-const FLIGHT_MS = 2000;
-const LAUNCH_SPREAD_MS = 1000;
-/* Share of the flight spent rising, matching the mockup's 45% apex. */
-const APEX_AT = 0.45;
-/* px: cat height. */
+const PIECE_CLASS = 'keyboard-surprise';
+/* ms: the whole gag; every moment below is a share of it. */
+const TOTAL_MS = 4000;
+const BLOCK_IN_END = 0.125;
+const TROT_END = 0.475;
+const HANG_END = 0.675;
+const LOOK_DOWN_END = 0.75;
+const LOOK_OUT_END = 0.825;
+const DROP_END = 0.95;
+const BLOCK_OUT_START = 0.85;
+const TROT_HOPS = 6;
+/* px: cat and block heights, the trot bob, and how far past the end the cat hangs. */
 const CAT_HEIGHT = 48;
-/* Ranges as shares of the window: apex height, and sideways drift either way. */
-const APEX_MIN = 0.45;
-const APEX_MAX = 0.85;
-const DRIFT_MAX = 0.45;
-const TURNS_MAX = 2;
-const FULL_TURN_DEG = 360;
+const BLOCK_HEIGHT = 24;
+const BOB = 6;
+const OVERHANG = 28;
+const LOOK_DOWN_DEG = 18;
+/* Shares of the window: block length, and its top edge above the bottom. */
+const BLOCK_WIDTH_SHARE = 0.55;
+const BLOCK_BOTTOM_SHARE = 0.15;
+const DROP_EASING = 'cubic-bezier(.55,0,1,.45)';
 
 let running = false;
 
-const between = (min: number, max: number): number =>
-  min + Math.random() * (max - min);
-
-const markDecoration = (piece: HTMLElement): void => {
-  piece.classList.add('keyboard-surprise');
+const decorate = (piece: HTMLElement, bottom: number): void => {
+  piece.className = PIECE_CLASS;
   piece.setAttribute('aria-hidden', 'true');
+  Object.assign(piece.style, {
+    position: 'fixed',
+    left: '0',
+    bottom: `${bottom}px`,
+    zIndex: '50',
+    pointerEvents: 'none',
+  });
 };
 
-const makeCat = (logo: HTMLImageElement): HTMLElement => {
+const makeBlock = (width: number, bottom: number): HTMLElement => {
+  const block = document.createElement('div');
+  decorate(block, bottom);
+  Object.assign(block.style, {
+    width: `${width}px`,
+    height: `${BLOCK_HEIGHT}px`,
+    boxSizing: 'border-box',
+    background: 'var(--color-block-gold)',
+    border: 'var(--border-width-thin) solid var(--color-fill-edge)',
+    boxShadow: 'var(--hard-throw) var(--hard-throw) 0 var(--color-fill-edge)',
+  });
+  return block;
+};
+
+const makeCat = (logo: HTMLImageElement, bottom: number): HTMLElement => {
   const cat = logo.cloneNode() as HTMLImageElement;
-  cat.className = '';
   cat.alt = '';
   cat.removeAttribute('id');
-  cat.style.height = `${CAT_HEIGHT}px`;
-  markDecoration(cat);
+  decorate(cat, bottom);
+  Object.assign(cat.style, {
+    height: `${CAT_HEIGHT}px`,
+    width: 'auto',
+    maxWidth: 'none',
+    transformOrigin: '50% 100%',
+  });
   return cat;
 };
 
-const makeConfetti = (index: number): HTMLElement => {
-  const piece = document.createElement('span');
-  markDecoration(piece);
-  piece.classList.add('keyboard-surprise-confetti');
-  piece.style.background = `var(--color-${CONFETTI_COLORS[index % CONFETTI_COLORS.length]})`;
-  return piece;
+const blockFrames = (width: number): Keyframe[] => [
+  { offset: 0, translate: `-${width}px 0`, easing: 'ease-out' },
+  { offset: BLOCK_IN_END, translate: '0 0' },
+  { offset: BLOCK_OUT_START, translate: '0 0', easing: 'ease-in' },
+  { offset: 1, translate: `-${width}px 0` },
+];
+
+const trotFrames = (start: number, end: number): Keyframe[] =>
+  Array.from({ length: TROT_HOPS * 2 + 1 }, (_, step) => {
+    const at = step / (TROT_HOPS * 2);
+    return {
+      offset: BLOCK_IN_END + (TROT_END - BLOCK_IN_END) * at,
+      translate: `${start + (end - start) * at}px ${step % 2 ? -BOB : 0}px`,
+    };
+  });
+
+const catFrames = (width: number, hangAt: number, fall: number): Keyframe[] => {
+  const still = `${hangAt}px 0`;
+  return [
+    {
+      offset: 0,
+      translate: `-${width}px 0`,
+      rotate: '0deg',
+      scale: '1 1',
+      easing: 'ease-out',
+    },
+    ...trotFrames(0, hangAt),
+    { offset: HANG_END, translate: still, rotate: '0deg', scale: '1 1' },
+    {
+      offset: LOOK_DOWN_END,
+      translate: still,
+      rotate: `${LOOK_DOWN_DEG}deg`,
+      scale: '1 1',
+    },
+    {
+      offset: LOOK_OUT_END,
+      translate: still,
+      rotate: '0deg',
+      scale: '-1 1',
+      easing: DROP_EASING,
+    },
+    {
+      offset: DROP_END,
+      translate: `${hangAt}px ${fall}px`,
+      rotate: '0deg',
+      scale: '-1 1',
+    },
+    {
+      offset: 1,
+      translate: `${hangAt}px ${fall}px`,
+      rotate: '0deg',
+      scale: '-1 1',
+    },
+  ];
 };
 
-const fly = (piece: HTMLElement, delay: number): Promise<unknown> => {
-  const { clientWidth, clientHeight } = document.documentElement;
-  const apex = between(APEX_MIN, APEX_MAX) * clientHeight;
-  const drift = between(-DRIFT_MAX, DRIFT_MAX) * clientWidth;
-  const turns =
-    Math.round(between(-TURNS_MAX, TURNS_MAX)) * FULL_TURN_DEG || FULL_TURN_DEG;
-  const fall = piece.offsetHeight * 2;
-  const timing = { duration: FLIGHT_MS, delay, fill: 'both' } as const;
-  const rise = piece.animate(
-    [
-      { translate: '0 0', easing: 'cubic-bezier(.2,.6,.4,1)' },
-      { offset: APEX_AT, translate: `0 -${apex}px`, easing: 'ease-in' },
-      { translate: `0 ${fall}px` },
-    ],
-    timing,
-  );
-  const spin = piece.animate(
-    [
-      { transform: 'translateX(-50%) rotate(0deg) scaleY(1)' },
-      {
-        offset: APEX_AT,
-        transform: `translateX(calc(-50% + ${drift * APEX_AT}px)) rotate(${turns / 2}deg) scaleY(-1)`,
-      },
-      {
-        transform: `translateX(calc(-50% + ${drift}px)) rotate(${turns}deg) scaleY(1)`,
-      },
-    ],
-    { ...timing, easing: 'linear' },
-  );
-  return Promise.all([rise.finished, spin.finished]);
-};
-
-const burst = async (): Promise<void> => {
+const lookDown = async (): Promise<void> => {
   const logo = document.querySelector<HTMLImageElement>('.logo-tile img');
   if (!logo || running || REDUCED_MOTION.matches) return;
   running = true;
-  const pieces = [
-    ...Array.from({ length: CATS }, () => makeCat(logo)),
-    ...Array.from({ length: CONFETTI }, (_, index) => makeConfetti(index)),
-  ];
-  document.body.append(...pieces);
+  const { clientWidth, clientHeight } = document.documentElement;
+  const width = Math.round(clientWidth * BLOCK_WIDTH_SHARE);
+  const blockBottom = Math.round(clientHeight * BLOCK_BOTTOM_SHARE);
+  const block = makeBlock(width, blockBottom);
+  const cat = makeCat(logo, blockBottom + BLOCK_HEIGHT);
+  document.body.append(block, cat);
+  const timing = { duration: TOTAL_MS, fill: 'both' } as const;
   try {
-    await Promise.all(
-      pieces.map((piece) => fly(piece, Math.random() * LAUNCH_SPREAD_MS)),
-    );
+    await Promise.all([
+      block.animate(blockFrames(width), timing).finished,
+      cat.animate(catFrames(width, width + OVERHANG, clientHeight), timing)
+        .finished,
+    ]);
   } finally {
-    for (const piece of pieces) piece.remove();
+    block.remove();
+    cat.remove();
     running = false;
   }
 };
 
 addEventListener(SURPRISE_EVENT, () => {
-  burst().catch(reportError);
+  lookDown().catch(reportError);
 });
 
 /* Reduced motion switched on mid-run ends it at once. */
 REDUCED_MOTION.addEventListener('change', () => {
   if (REDUCED_MOTION.matches)
-    document.querySelectorAll('.keyboard-surprise').forEach((piece) => {
+    document.querySelectorAll(`.${PIECE_CLASS}`).forEach((piece) => {
       piece.getAnimations().forEach((animation) => animation.finish());
     });
 });
