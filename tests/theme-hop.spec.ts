@@ -107,6 +107,35 @@ test.describe('theme hop', () => {
     await expect(page.locator('.logo-tile img')).toBeVisible();
   });
 
+  test('a pick on the label text holds the theme until the cord is pulled', async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await page.goto(ROUTE);
+    await page.evaluate(() => {
+      const root = document.documentElement;
+      new MutationObserver(() => {
+        if (!root.classList.contains('light')) return;
+        const cord = document.querySelector('.theme-cord');
+        (window as unknown as { swapCord: number }).swapCord = cord
+          ? cord.getBoundingClientRect().height
+          : -1;
+      }).observe(root, { attributeFilter: ['class'] });
+    });
+    await page.locator('.theme-switch[popovertarget="theme-menu"]').click();
+    await page
+      .locator('#theme-menu label')
+      .filter({ hasText: 'Light' })
+      .click();
+    await expect(page.locator('html')).toHaveClass(LIGHT);
+    expect(
+      await page.evaluate(
+        () => (window as unknown as { swapCord: number }).swapCord,
+      ),
+      'A label click must not show the theme before the pull bottoms out.',
+    ).toBeGreaterThanOrEqual(PULLED_CORD - CORD_TOLERANCE);
+  });
+
   test('a pick while the hop script loads keeps the old theme until the pull', async ({
     page,
   }) => {
