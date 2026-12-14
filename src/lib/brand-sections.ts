@@ -84,10 +84,10 @@ export const BRAND_SECTIONS: readonly BrandSection[] = [
     anchor: 'type',
     title: 'Type',
     group: 'Foundations',
-    lead: 'Lexend, at two weights: 400 for reading, 900 for headings, labels and buttons.',
-    rule: 'Lexend at 400 and 900.',
+    lead: 'Lexend at 400 for reading and 700 for headings, labels and buttons; 900 for the homepage name and the footer name.',
+    rule: 'Lexend at 400, 700 and 900.',
     description:
-      'The type scale: Lexend at 400 for reading and 900 for headings, labels and buttons, with the size of every step.',
+      'The type scale: Lexend at 400 for reading, 700 for headings, labels and buttons, and 900 for the homepage name and the footer name, with the size of every step.',
     parts: [{ id: 'type-scale', name: 'Type Scale' }],
   },
   {

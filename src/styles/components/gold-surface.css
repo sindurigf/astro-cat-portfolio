@@ -89,13 +89,13 @@
    */
   :is(.surface-gold, .card) .btn-gold-primary {
     @apply inline-block border-4 border-gold-text bg-gold-text
-      px-8 py-4 text-button font-black uppercase
+      px-8 py-4 text-button font-bold uppercase
       tracking-label text-gold-btn-label shadow-hard-mark-4 lift-control;
   }
 
   .surface-gold .btn-gold-secondary {
     @apply inline-block border-4 border-gold-text bg-transparent
-      px-8 py-4 text-button font-black uppercase
+      px-8 py-4 text-button font-bold uppercase
       tracking-label text-gold-text;
   }
 

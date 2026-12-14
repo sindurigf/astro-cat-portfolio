@@ -112,7 +112,9 @@ const article = placeholder
         </div>
         {/* PageHero's photo layout: text in the left half, the cover beside it. */}
         <div class="lg:col-span-6 lg:row-start-2 lg:self-center">
-          <h1 class="text-post-title post-title text-gold-text">{title}</h1>
+          <h1 class="text-post-title post-title text-gold-text sm:text-post-title-wide">
+            {title}
+          </h1>
           <div class="mt-6">
             <p class="text-post-teaser font-normal text-pretty">{teaser}</p>
             <p class="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-label text-gold-muted">

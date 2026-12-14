@@ -53,7 +53,7 @@ const current = (href: string) => ariaCurrent(currentPath, href);
   <div class="report-band-row flex min-h-target items-center justify-end py-2">
     <a
       href={reportHref}
-      class="link relative inline-flex min-h-target items-center text-label font-black"
+      class="link relative inline-flex min-h-target items-center text-label font-bold"
     >
       {REPORT_LINK_LABEL}
     </a>
@@ -91,7 +91,7 @@ const current = (href: string) => ariaCurrent(currentPath, href);
         Untracked below xs; under SC 1.4.12 spacing it breaks after the dot.
       */}
       {/* prettier-ignore */}
-      <span class="label min-w-0 text-gold-text max-xs:tracking-normal max-md:sr-only">{wordmarkHead}{wordmarkTail !== undefined && <Fragment><wbr />{wordmarkTail}</Fragment>}</span>
+      <span class="meta min-w-0 text-gold-text max-xs:tracking-normal max-md:sr-only">{wordmarkHead}{wordmarkTail !== undefined && <Fragment><wbr />{wordmarkTail}</Fragment>}</span>
     </a>
 
     {/* Bricks are the 44px target (SC 2.5.5); styles in buttons-nav.css. */}

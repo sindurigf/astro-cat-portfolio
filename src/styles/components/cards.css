@@ -130,7 +130,7 @@
    * One size for every card title, so a card is never louder than its section.
    */
   .card-title {
-    @apply text-h3 font-black text-text;
+    @apply text-h3 font-bold text-text;
   }
 
   /* Keeps its written case; uppercase makes a sentence loud. */
@@ -204,7 +204,7 @@
   .post-contents-summary {
     @apply flex min-h-target cursor-pointer list-none items-center
       justify-between gap-4 edge border-card-edge px-card-tight py-4
-      text-label font-black uppercase tracking-label text-text;
+      text-label font-bold tracking-meta text-text;
 
     &::-webkit-details-marker {
       display: none;
@@ -226,7 +226,7 @@
   }
 
   .post-contents-marker::before {
-    @apply text-display leading-none font-black;
+    @apply text-display leading-none font-bold;
 
     content: '+';
   }

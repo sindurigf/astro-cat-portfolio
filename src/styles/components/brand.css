@@ -5,7 +5,7 @@
   /* The light half's copy holds no headings (mirror.ts); its divs keep their look. */
   [data-heading] {
     text-transform: uppercase;
-    font-weight: var(--font-weight-black);
+    font-weight: var(--font-weight-bold);
     letter-spacing: var(--tracking-heading);
   }
 }
@@ -61,7 +61,7 @@
   }
 
   .brand-menu-group {
-    @apply block pb-2 pt-6 text-label font-black uppercase tracking-label
+    @apply block pb-2 pt-6 text-label font-bold uppercase tracking-label
       text-subtle;
   }
 
@@ -121,7 +121,7 @@
     main:has(#accessibility:target) [href='#accessibility'],
     main:has(#use:target) [href='#use']
   ).brand-menu-link {
-    @apply bg-block-gold font-black text-block-ink;
+    @apply bg-block-gold font-bold text-block-ink;
 
     outline-color: var(--color-block-ink);
 
@@ -156,7 +156,7 @@
   }
 
   .copy-button {
-    @apply inline-flex min-h-target min-w-target items-center justify-center gap-2 border-4 border-border bg-surface px-2 text-label font-black uppercase tracking-label text-text;
+    @apply inline-flex min-h-target min-w-target items-center justify-center gap-2 border-4 border-border bg-surface px-2 text-label font-bold uppercase tracking-label text-text;
 
     flex-direction: row-reverse;
 
@@ -188,7 +188,7 @@
 
   /* Above the button and touching it, so the pointer can move onto the tip (SC 1.4.13). */
   .copy-tip {
-    @apply absolute right-0 hidden border-4 border-border bg-surface px-3 py-1 text-label font-black uppercase tracking-label whitespace-nowrap text-text;
+    @apply absolute right-0 hidden border-4 border-border bg-surface px-3 py-1 text-label font-bold uppercase tracking-label whitespace-nowrap text-text;
 
     bottom: 100%;
   }
@@ -307,7 +307,7 @@
   }
 
   .role-swatch-glyph {
-    @apply bg-background text-body font-black;
+    @apply bg-background text-body font-bold;
   }
 
   .role-list {
@@ -331,7 +331,7 @@
   }
 
   .role-verdict {
-    @apply font-black text-text;
+    @apply font-bold text-text;
   }
 
   /* An example whose control only works with a script is replaced by a note, like the header's menu trigger. */
