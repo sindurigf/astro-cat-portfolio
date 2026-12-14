@@ -29,7 +29,7 @@ A sunburn shows within hours. The damage that can lead to skin cancer builds up 
 
 I follow the [American Academy of Dermatology](https://www.aad.org/public/everyday-care/sun-protection/shade-clothing-sunscreen/how-to-apply-sunscreen):
 
-- **Sunscreen:** broad spectrum, water resistant, SPF 30 or higher.
+- **Sunscreen:** broad spectrum, water resistant, <abbr title="sun protection factor">SPF</abbr> 30 or higher.
 - **Amount:** about one ounce for the body, which is roughly a shot glass.
 - **Timing:** fifteen minutes before going outside, so it has time to work.
 - **Reapplying:** every two hours, and straight after swimming or sweating.
