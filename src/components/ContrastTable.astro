@@ -73,7 +73,7 @@ const sampleOf = (row: Row): string[] | null => {
     );
   }
   return row.job === TEXT_JOB
-    ? [fill, ink, 'text-label font-black']
+    ? [fill, ink, 'text-label font-bold']
     : [fill, ink, 'border-4'];
 };
 ---

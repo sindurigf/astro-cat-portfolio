@@ -696,7 +696,7 @@ const WRAPPING_LABELS = [
   {
     name: "a post card's category and date",
     built: /class="card-link"/,
-    selector: 'article:has(.card-link) .label',
+    selector: 'article:has(.card-link) .meta',
   },
 ] as const;
 

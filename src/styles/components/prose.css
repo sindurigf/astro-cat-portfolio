@@ -53,7 +53,7 @@
   }
 
   .prose strong {
-    @apply font-black text-text;
+    @apply font-bold text-text;
   }
 
   /*
@@ -100,7 +100,7 @@
    * italic: Lexend ships none, so it would be synthesized.
    */
   .prose blockquote p {
-    @apply font-black text-text;
+    @apply font-bold text-text;
   }
 
   .prose blockquote > :first-child {
@@ -205,7 +205,7 @@
 
   /* Not uppercased: it would widen the narrowest columns on the page. */
   .prose th {
-    @apply font-black text-text;
+    @apply font-bold text-text;
   }
 
   /* A row header names its row; only the column headers are bold. */
@@ -244,7 +244,7 @@
       }
 
       & tbody tr > :first-child {
-        @apply font-black;
+        @apply font-bold;
       }
 
       & tbody tr > * + * {
@@ -252,7 +252,7 @@
       }
 
       & .table-label {
-        @apply mb-1 block text-label font-black text-subtle;
+        @apply mb-1 block text-label font-bold text-subtle;
       }
 
       /* A word breaks only when it is wider than its cell (SC 1.4.10). */

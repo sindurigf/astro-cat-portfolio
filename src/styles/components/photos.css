@@ -161,7 +161,7 @@
   /* 44px square (SC 2.5.5). */
   .strip-button {
     @apply grid size-11 place-items-center border-4 border-border bg-surface
-      font-black text-text;
+      font-bold text-text;
   }
 
   .strip-button:not([aria-disabled='true']):hover {

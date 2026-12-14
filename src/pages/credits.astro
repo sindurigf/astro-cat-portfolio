@@ -238,7 +238,7 @@ const TOOLS_WALL = wallClasses({ lg: [[0, 1], [2], [3]] }, 4);
         <dl class={NAMED_LIST}>
           {GUIDES.map((guide) => (
             <div class:list={[NAMED_ENTRY, GUIDE_ROW]}>
-              <dt class="min-w-0 text-body font-black lg:col-span-3">
+              <dt class="min-w-0 text-body font-bold lg:col-span-3">
                 <a href={guide.href} class={LINK_ITEM}>
                   {guide.name}
                 </a>
@@ -327,7 +327,7 @@ const TOOLS_WALL = wallClasses({ lg: [[0, 1], [2], [3]] }, 4);
         <dl class={NAMED_LIST}>
           {DESIGNED_WITH.map((tool) => (
             <div class={NAMED_ENTRY}>
-              <dt class="text-body font-black">
+              <dt class="text-body font-bold">
                 <a href={tool.href} class={LINK_ITEM}>
                   {tool.name}
                 </a>
@@ -336,7 +336,7 @@ const TOOLS_WALL = wallClasses({ lg: [[0, 1], [2], [3]] }, 4);
             </div>
           ))}
           <div class={NAMED_ENTRY}>
-            <dt class="text-body font-black text-text">Claude (Anthropic)</dt>
+            <dt class="text-body font-bold text-text">Claude (Anthropic)</dt>
             <dd class="mt-1 text-body text-text">
               Drew the logo mark and set the About cat in motion
             </dd>
@@ -404,7 +404,7 @@ const TOOLS_WALL = wallClasses({ lg: [[0, 1], [2], [3]] }, 4);
             </li>
           ))}
         </ul>
-        <p class="mt-8 mb-paragraph text-post-h2 leading-paragraph font-black text-text uppercase text-balance">
+        <p class="mt-8 mb-paragraph text-post-h2 leading-paragraph font-bold text-text uppercase text-balance">
           Thank you to all the artists whose designs AI models are built on and
           ripped off from.
         </p>

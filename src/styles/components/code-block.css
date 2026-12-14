@@ -41,7 +41,7 @@
   }
 
   .copy-word-button {
-    @apply inline-flex min-h-target min-w-target items-center gap-2 px-3 text-label font-black uppercase tracking-label text-text;
+    @apply inline-flex min-h-target min-w-target items-center gap-2 px-3 text-label font-bold uppercase tracking-label text-text;
 
     & svg {
       @apply size-5 shrink-0;
