@@ -21,19 +21,24 @@ const FULL_ROUTES = [
   '/about',
   '/career',
   '/contact',
-  '/blog',
   '/credits',
   '/brand',
 ] as const;
+const COMPACT_ROUTES = ['/blog'];
 const THIN_ROUTES = ['/contact/sent'];
 const PLAIN_ROUTES = HERO_ROUTES.filter(
   (route) =>
     !(FULL_ROUTES as readonly string[]).includes(route) &&
-    !(THIN_ROUTES as readonly string[]).includes(route),
+    !COMPACT_ROUTES.includes(route) &&
+    !THIN_ROUTES.includes(route),
 );
 
-/** Every route whose opening is a gold slab, thin or full. */
-const GOLD_ROUTES = [...FULL_ROUTES, ...THIN_ROUTES];
+/** Every route whose opening is a gold slab: full, compact or thin. */
+const GOLD_ROUTES = [...FULL_ROUTES, ...COMPACT_ROUTES, ...THIN_ROUTES];
+
+/** The opening hero's classes: /brand's Heroes section shows each tier again as an example. */
+const openingHeroClass = (html: string) =>
+  /class="([^"]*\bpage-hero\b[^"]*)"/.exec(html)?.[1] ?? '';
 
 /** A gold slab with a photo has no roundel: /about, and every post, which opens on its cover. */
 const PHOTO_ROUTES: readonly string[] = ['/about'];
@@ -46,10 +51,7 @@ test('the slab census matches the build', NODE, () => {
     .filter(
       ([route, html]) =>
         (HERO_ROUTES as readonly string[]).includes(route) &&
-        /* The opening hero only: /brand's Heroes section shows each tier again as an example. */
-        /\bpage-hero-plain\b/.test(
-          /class="([^"]*\bpage-hero\b[^"]*)"/.exec(html)?.[1] ?? '',
-        ),
+        /\bpage-hero-plain\b/.test(openingHeroClass(html)),
     )
     .map(([route]) => route)
     .sort();
@@ -57,6 +59,17 @@ test('the slab census matches the build', NODE, () => {
     plainFromBuild,
     'a route changed slab tier without updating this file',
   ).toEqual([...PLAIN_ROUTES].sort());
+});
+
+test('the compact slab census matches the build', NODE, () => {
+  const compactFromBuild = [...builtHtml()]
+    .filter(([, html]) => /\bpage-hero-compact\b/.test(openingHeroClass(html)))
+    .map(([route]) => route)
+    .sort();
+  expect(
+    compactFromBuild,
+    'a route moved to or from the compact slab without updating this file',
+  ).toEqual([...COMPACT_ROUTES].sort());
 });
 
 test('the roundel census matches the build', NODE, () => {
