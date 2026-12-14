@@ -213,6 +213,8 @@ const hop = async (button: HTMLElement): Promise<void> => {
 /* src/scripts/on-demand.ts loads this file on the first click in a theme fieldset, then dispatches on-demand on every click; the cord drops from the button that opened the menu. */
 document.querySelectorAll('.theme-menu fieldset').forEach((fieldset) => {
   fieldset.addEventListener('on-demand', () => {
+    /* A label click also clicks its radio; the running hop already holds the theme. */
+    if (hopping) return;
     const menu = fieldset.closest('.theme-menu')!;
     const button = [
       ...document.querySelectorAll<HTMLElement>(
