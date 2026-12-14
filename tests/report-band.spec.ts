@@ -1,6 +1,7 @@
+import { existsSync } from 'node:fs';
 import { expect, test } from './test';
 import { builtHtml, SAMPLED_ROUTES } from './routes';
-import { REPORT_LINK } from '../src/lib/nav';
+import { REPORT_LINK_LABEL } from '../src/lib/nav';
 import { ACCESSIBILITY_PATH, REPORT_BARRIER_ID } from '../src/lib/paths';
 import {
   PERCENT,
@@ -15,6 +16,26 @@ import { reportBand } from './report-band';
 /* The band above the header: one report link, the same place on every page (SC 3.2.6). */
 
 const MAIN_CONTENT_HREF = '#main-content';
+
+const ISSUE_FORM_DIR = '.github/ISSUE_TEMPLATE';
+
+/** The form field (`id: page`) the report link fills with the page's address. */
+const PAGE_FIELD = 'page';
+
+const decodeEntities = (href: string): string => href.replaceAll('&amp;', '&');
+
+const canonicalOf = (html: string): string | undefined =>
+  /<link rel="canonical" href="([^"]+)"/.exec(html)?.[1];
+
+const canonicalBase = (html: string): string => {
+  const canonical = canonicalOf(html);
+  if (canonical === undefined)
+    throw new Error('the page has no canonical URL.');
+  return canonical;
+};
+
+const withoutTrailingSlash = (path: string): string =>
+  path.length > 1 ? path.replace(/\/$/, '') : path;
 
 /** A phone held upright at the narrowest width measured. */
 const NARROW_HEIGHT = 640;
@@ -38,16 +59,55 @@ test.describe('the report band', () => {
         expect(
           stopsBeforeHeader(html),
           `${route}: the skip link and the report link must be the only stops before the header, in that order (SC 2.4.1, 3.2.6).`,
-        ).toEqual([MAIN_CONTENT_HREF, REPORT_LINK.href]);
+        ).toHaveLength(2);
+        expect(
+          stopsBeforeHeader(html)[0],
+          `${route}: the skip link is not the first stop (SC 2.4.1).`,
+        ).toBe(MAIN_CONTENT_HREF);
         expect(
           html,
-          `${route}: the report link text is not "${REPORT_LINK.label}".`,
-        ).toContain(`>${REPORT_LINK.label}</a>`);
+          `${route}: the report link text is not "${REPORT_LINK_LABEL}".`,
+        ).toContain(`>${REPORT_LINK_LABEL}</a>`);
       }
     },
   );
 
-  test('the report link leads to the Report a Barrier heading', NODE, () => {
+  test(
+    'on every built page the report link opens the GitHub issue form with the page address filled in',
+    NODE,
+    () => {
+      for (const [route, html] of builtHtml()) {
+        const href = decodeEntities(stopsBeforeHeader(html)[1] ?? '');
+        const form = new URL(href);
+        expect(
+          `${form.origin}${form.pathname}`,
+          `${route}: the report link does not open a new GitHub issue.`,
+        ).toMatch(/^https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/issues\/new$/);
+        const template = form.searchParams.get('template') ?? '';
+        expect(
+          existsSync(`${ISSUE_FORM_DIR}/${template}`),
+          `${route}: the report link names no issue form in ${ISSUE_FORM_DIR} ("${template}").`,
+        ).toBe(true);
+        const page = new URL(
+          form.searchParams.get(PAGE_FIELD) ?? '',
+          'invalid:/',
+        );
+        expect(
+          withoutTrailingSlash(page.pathname),
+          `${route}: the report link does not fill in this page's address.`,
+        ).toBe(withoutTrailingSlash(route));
+        const canonical = canonicalOf(html);
+        if (canonical !== undefined) {
+          expect(
+            page.href,
+            `${route}: the report link fills in an address other than the canonical URL.`,
+          ).toBe(canonical);
+        }
+      }
+    },
+  );
+
+  test('/accessibility keeps the Report a Barrier heading', NODE, () => {
     const route = ACCESSIBILITY_PATH.replace(/\/$/, '');
     const html = builtHtml().get(route);
     expect(html, `${route} was not built`).toBeDefined();
@@ -70,7 +130,7 @@ test.describe('the report band', () => {
       await page.keyboard.press('Tab');
       await expect(
         reportBand(page).getByRole('link', {
-          name: REPORT_LINK.label,
+          name: REPORT_LINK_LABEL,
           exact: true,
         }),
         'the second Tab should reach the report link, right after the skip link.',
@@ -78,39 +138,26 @@ test.describe('the report band', () => {
     });
   }
 
-  test('without JavaScript the report link shows and opens the report section', async ({
+  test('without JavaScript the report link shows and opens the issue form', async ({
     browser,
   }) => {
     const context = await browser.newContext({ javaScriptEnabled: false });
     const page = await context.newPage();
     await page.goto('/');
     const link = page.getByRole('link', {
-      name: REPORT_LINK.label,
+      name: REPORT_LINK_LABEL,
       exact: true,
     });
     await expect(
       link,
       'the report link is hidden without JavaScript.',
     ).toBeVisible();
-    await link.click();
-    const heading = page.getByRole('heading', {
-      name: 'Report a Barrier',
-      level: 2,
-    });
-    await expect(
-      heading,
-      'following the report link without JavaScript does not show the Report a Barrier heading.',
-    ).toBeInViewport();
-    const [top, headerBottom] = await Promise.all([
-      heading.evaluate((el) => el.getBoundingClientRect().top),
-      page
-        .locator('header.site-header')
-        .evaluate((el) => el.getBoundingClientRect().bottom),
-    ]);
     expect(
-      top,
-      'the Report a Barrier heading lands under the sticky header (SC 2.4.11).',
-    ).toBeGreaterThanOrEqual(headerBottom);
+      new URL((await link.getAttribute('href')) ?? '').searchParams.get(
+        PAGE_FIELD,
+      ),
+      'without JavaScript the report link does not fill in the page address.',
+    ).toBe(new URL('/', canonicalBase(await page.content())).href);
     await context.close();
   });
 
@@ -119,7 +166,7 @@ test.describe('the report band', () => {
   }) => {
     await gotoSettled(page, '/');
     const link = reportBand(page).getByRole('link', {
-      name: REPORT_LINK.label,
+      name: REPORT_LINK_LABEL,
     });
     const look = () =>
       link.evaluate((el) => {
@@ -158,7 +205,7 @@ test.describe('the report band', () => {
         [TEXT_SCALE_PROPERTY, step / PERCENT] as const,
       );
       const band = reportBand(page);
-      const link = band.getByRole('link', { name: REPORT_LINK.label });
+      const link = band.getByRole('link', { name: REPORT_LINK_LABEL });
       await link.focus();
       const { ring, box, outline } = await link.evaluate((el) => {
         const style = getComputedStyle(el);
