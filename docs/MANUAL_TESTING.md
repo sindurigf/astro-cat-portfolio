@@ -330,8 +330,8 @@ Setup: Firefox, 1280px, `/`, click the address bar, Tab once.
 - [ ] Tab lands on the hero pause control (reduced motion off; with it on,
       there is no pause control). → SC 2.4.1
 - [ ] Reload and Tab twice: "Report an Accessibility Problem", a link in the
-      "Accessibility help" landmark; Enter opens Report a Barrier on
-      `/accessibility`. → SC 2.4.1, 3.2.6
+      "Accessibility help" landmark; Enter opens the GitHub issue form with
+      Page Address filled in. → SC 2.4.1, 3.2.6
 
 Heard: `________________________`
 
