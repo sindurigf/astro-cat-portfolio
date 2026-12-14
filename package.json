@@ -80,5 +80,9 @@
     "typescript": "^6.0.3",
     "vue-tsc": "3.3.14",
     "wrangler": "4.169.1"
+  },
+  "overrides": {
+    "ws": "^8.23.0",
+    "css-what": "^8.1.0"
   }
 }
