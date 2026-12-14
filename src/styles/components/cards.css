@@ -136,6 +136,11 @@
   /* Keeps its written case; uppercase makes a sentence loud. */
   .post-title {
     @apply normal-case tracking-title;
+
+    /* From `sm`, which 200% zoom of a 1280px window still reaches (SC 1.4.4). */
+    @variant sm {
+      font-size: var(--text-post-title-wide);
+    }
   }
 
   /*

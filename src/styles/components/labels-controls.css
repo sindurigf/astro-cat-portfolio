@@ -4,13 +4,22 @@
     display: none;
   }
 
+  /* Plain declarations, not @apply: the shared rule keeps /brand under its style budget. */
+  :is(.label, .meta) {
+    font-size: var(--text-label);
+    line-height: var(--text-label--line-height);
+    font-weight: var(--font-weight-bold);
+  }
+
   .label {
-    @apply text-label font-bold uppercase tracking-label text-balance;
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-label);
+    text-wrap: balance;
   }
 
   /* Meta lines and small aside labels, in their written case. */
   .meta {
-    @apply text-label font-bold tracking-meta;
+    letter-spacing: var(--tracking-meta);
   }
 
   /*
