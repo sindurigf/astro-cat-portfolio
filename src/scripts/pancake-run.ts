@@ -217,6 +217,7 @@ REDUCED_MOTION.addEventListener('change', () => {
     });
 });
 
-void play();
+/* The copy and the free area are measured, so wait for the web font's metrics. */
+void document.fonts.ready.then(play);
 
 export {};
