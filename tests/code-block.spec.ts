@@ -21,6 +21,7 @@ import { moduleFold } from '../src/plugins/post-fold.mjs';
 import { tableScope } from '../src/plugins/table-scope.mjs';
 import { tableStack } from '../src/plugins/table-stack.mjs';
 import { tableScroll } from '../src/plugins/table-scroll.mjs';
+import { postAbbr } from '../src/plugins/post-abbr.mjs';
 import { BLOG_CONTENT_DIR } from '../src/lib/paths';
 
 /**
@@ -583,6 +584,7 @@ const PLUGINS: Record<string, unknown> = {
   tableScope,
   tableStack,
   tableScroll,
+  postAbbr,
 };
 
 const configPlugins = (): string[] =>
@@ -609,6 +611,7 @@ test(
       'hastPlugins has a plugin this spec does not import',
     ).toEqual([]);
     const processor = await createSatteriMarkdownProcessor({
+      features: { rawHtml: true },
       hastPlugins: names.map((name) => PLUGINS[name]) as never,
       syntaxHighlight: false,
     });
