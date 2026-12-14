@@ -95,6 +95,10 @@
     @apply pt-head pb-section;
   }
 
+  .page-hero-compact {
+    @apply py-6 lg:py-8;
+  }
+
   .page-hero-thin .standfirst {
     @apply text-post-teaser;
   }

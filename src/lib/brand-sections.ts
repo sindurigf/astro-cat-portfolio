@@ -180,7 +180,7 @@ export const BRAND_SECTIONS: readonly BrandSection[] = [
     lead: 'Every page opens on one hero. A main page opens on the full gold slab.',
     rule: 'One hero per page, owning the h1.',
     description:
-      'The page heroes: the full gold slab, the thin slab and the plain hero, and the box cat roundel on their edge.',
+      'The page heroes: the full gold slab, the compact and thin slabs and the plain hero, and the box cat roundel on their edge.',
     parts: [
       { id: 'hero-full', name: 'Page Hero' },
       { id: 'roundel', name: 'Roundel' },
