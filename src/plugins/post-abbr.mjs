@@ -19,6 +19,13 @@ const element = (tagName, properties, children) => ({
   children,
 });
 
+const insideLink = (node, ctx) => {
+  for (let up = ctx.parent(node); up; up = ctx.parent(up)) {
+    if (up.type === 'element' && up.tagName === 'a') return true;
+  }
+  return false;
+};
+
 export const postAbbr = {
   name: 'post-abbr',
 
@@ -30,6 +37,12 @@ export const postAbbr = {
       if (typeof long !== 'string' || long.trim() === '') {
         throw new Error(
           'post-abbr: an <abbr> in a post needs a title with its expansion.',
+        );
+      }
+      /* The abbr becomes a button, and a button inside a link is invalid nested interactive content. */
+      if (insideLink(node, ctx)) {
+        throw new Error(
+          'post-abbr: an <abbr> in a post cannot sit inside a link. Move it out of the link text.',
         );
       }
       const short = ctx.textContent(node).trim();
