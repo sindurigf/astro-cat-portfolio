@@ -351,3 +351,18 @@ test(
     ).rejects.toThrow('needs a title');
   },
 );
+
+/* Build correctness and accessibility: an abbr inside a link would build a button inside an <a>, invalid nested interactive content. */
+test('post-abbr fails the build on an abbr inside a link', NODE, async () => {
+  const processor = await createSatteriMarkdownProcessor({
+    features: { rawHtml: true },
+    hastPlugins: [postAbbr] as never,
+    syntaxHighlight: false,
+  });
+  await expect(
+    processor.render(
+      'See [the <abbr title="quality assurance">QA</abbr> notes](/qa/).',
+      { fileURL: pathToFileURL(resolve(BLOG_CONTENT_DIR, 'abbr.md')) },
+    ),
+  ).rejects.toThrow('cannot sit inside a link');
+});

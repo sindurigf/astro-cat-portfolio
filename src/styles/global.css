@@ -125,6 +125,7 @@
 @theme static {
   --font-weight-*: initial;
   --font-weight-normal: 400;
+  --font-weight-bold: 700;
   --font-weight-black: 900;
   --color-background: #0b0b0b;
   --color-surface: #1a1a1a;
@@ -296,6 +297,8 @@
   /* Blog post title, in its own case, at or under the 48px page title. */
   --text-post-title: 2rem;
   --text-post-title--line-height: 1.06;
+  /* The post title from `sm`, at --text-post-title's line height. */
+  --text-post-title-wide: 2.75rem;
   /* The post teaser beside the title on its slab, read as a standfirst. */
   --text-post-teaser: calc(
     clamp(1.3125rem, 2vw, 1.625rem) * var(--text-scale, 1)
@@ -389,6 +392,7 @@
   /* -0.05em suits capitals and crowds lowercase. */
   --tracking-title: -0.02em;
   --tracking-label: 0.1em;
+  --tracking-meta: 0.01em;
 
   /*
    * Hard offset shadows, one job per color: red is depth and pressables, cyan

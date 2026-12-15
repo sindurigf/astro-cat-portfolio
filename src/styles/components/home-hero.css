@@ -81,6 +81,6 @@
     font-size: var(--text-hero-sticker);
     line-height: var(--text-hero-sticker--line-height);
 
-    @apply border-4 px-4 py-2 font-black uppercase;
+    @apply border-4 px-4 py-2 font-bold uppercase;
   }
 }

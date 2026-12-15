@@ -23,13 +23,16 @@ const TONE_CLASS = { page: 'text-subtle', gold: 'text-gold-muted' } as const;
 <nav aria-label={label} class="mb-6">
   <ol
     class:list={[
-      'label flex flex-wrap items-center gap-x-2 gap-y-1 wrap-anywhere',
+      'meta flex flex-wrap items-center gap-x-2 gap-y-1 wrap-anywhere',
       TONE_CLASS[tone],
     ]}
   >
     {crumbs.map((crumb, index) => (
       <li class="flex items-center gap-x-2">
-        <a href={crumb.href} class="link inline-flex min-h-target items-center">
+        <a
+          href={crumb.href}
+          class="link inline-flex min-h-target min-w-target items-center"
+        >
           {crumb.label}
         </a>
         {index < crumbs.length - 1 && <span aria-hidden="true">/</span>}

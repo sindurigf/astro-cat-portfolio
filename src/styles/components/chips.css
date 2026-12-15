@@ -13,7 +13,7 @@
    */
   .chip {
     @apply inline-flex min-h-target items-center gap-2 border-4 border-border
-      bg-surface px-4 py-2 text-label font-black uppercase tracking-label
+      bg-surface px-4 py-2 text-label font-bold uppercase tracking-label
       text-text wrap-anywhere;
   }
 
@@ -24,7 +24,7 @@
    */
   .sticker {
     @apply inline-block border-4 border-border bg-surface px-4 py-2 text-label
-      font-black uppercase tracking-label text-red-text shadow-hard-mark-4;
+      font-bold uppercase tracking-label text-red-text shadow-hard-mark-4;
   }
 
   .surface-gold .sticker {
@@ -60,7 +60,7 @@
 
   /* background on text: 15.28. */
   .badge {
-    @apply inline-flex items-center bg-text px-2 py-1 text-label font-black
+    @apply inline-flex items-center bg-text px-2 py-1 text-label font-bold
       uppercase tracking-label text-background;
   }
 

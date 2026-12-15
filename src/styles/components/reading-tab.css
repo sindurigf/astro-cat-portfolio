@@ -33,7 +33,7 @@
   }
 
   .reading-tab-button {
-    @apply flex min-h-14 w-target cursor-pointer items-center justify-center border-4 border-e-0 border-border bg-surface text-label font-black text-text;
+    @apply flex min-h-14 w-target cursor-pointer items-center justify-center border-4 border-e-0 border-border bg-surface text-label font-bold text-text;
 
     &:hover {
       @apply bg-cyan text-background;
@@ -70,7 +70,7 @@
 
   /* The brick shares its left edge with the Theme brick beside it. */
   .aa-switch {
-    @apply border-l-0 text-label font-black;
+    @apply border-l-0 text-label font-bold;
   }
 
   /* Until the registry unhides the group, an opened popover draws nothing instead of an empty box. */
@@ -79,7 +79,7 @@
   }
 
   .text-size-button {
-    @apply flex min-h-target min-w-target items-center border-4 border-border bg-surface px-3 text-left text-label font-black uppercase tracking-label text-text;
+    @apply flex min-h-target min-w-target items-center border-4 border-border bg-surface px-3 text-left text-label font-bold uppercase tracking-label text-text;
 
     &:hover:not([aria-disabled='true']) {
       @apply bg-cyan text-background;

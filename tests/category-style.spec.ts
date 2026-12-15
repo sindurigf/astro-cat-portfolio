@@ -24,7 +24,7 @@ const TILES = `[...document.querySelectorAll('h2')]
   .querySelectorAll('li.card > span[aria-hidden="true"]')`;
 
 /* The category name is the label's first span: a block recolors that span, not the label. */
-const LABELS = `document.querySelectorAll('article.card span.label:first-child > span:first-child')`;
+const LABELS = `document.querySelectorAll('article.card span.meta:first-child > span:first-child')`;
 
 test(
   'every category shares one style, so a hidden category cannot differ',

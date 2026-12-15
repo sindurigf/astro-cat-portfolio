@@ -173,7 +173,7 @@ Dark is the default. Colors and rules:
 - spacing utilities off the [Spacing scale](docs/STYLEGUIDE.md#spacing-scale)
 - border widths other than 0, 4, 8 (a bare `border` included)
 - a radius off [Borders, shadows and radius](docs/STYLEGUIDE.md#borders-shadows-and-radius)
-- weights other than `font-normal`, `font-black`; Tailwind's own sizes,
+- weights other than `font-normal`, `font-bold`, `font-black`; Tailwind's own sizes,
   leading or tracking (`leading-none`, `tracking-normal` allowed)
 - a removed outline
 - an inline `style` attribute in a component

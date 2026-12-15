@@ -5,7 +5,7 @@
   }
 
   .field-label {
-    @apply block text-label font-black uppercase tracking-label text-text;
+    @apply block text-label font-bold uppercase tracking-label text-text;
   }
 
   /* `required` alone is invisible (SC 3.3.2). */
@@ -49,7 +49,7 @@
   /* Decoration beside the words: empty alt text. */
   .field-error::before {
     content: '\2715\00a0' / '';
-    @apply font-black;
+    @apply font-bold;
   }
 
   /* Takes focus on render. */

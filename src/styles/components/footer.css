@@ -185,7 +185,7 @@
     line-height: var(--text-copyright--line-height);
     text-align: center;
 
-    @apply font-black uppercase tracking-label text-subtle;
+    @apply font-bold tracking-meta text-subtle;
   }
 
   /*
