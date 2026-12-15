@@ -1304,7 +1304,7 @@ Enforced by `tests/nav-current.spec.ts`, `tests/mobile-menu.spec.ts`,
   canonical URL, or Report a Barrier on `/accessibility` while Public
   reporting is a placeholder. Same tab, no new window. Second
   in tab order, after the skip link (SC 2.4.1, 3.2.6).
-- `text-label`, `font-black`, `.link` underline in `text` (15.28), cyan on
+- `text-label`, `font-bold`, `.link` underline in `text` (15.28), cyan on
   hover. The link's own box is 44px tall (`min-h-target`). The band is at least 44px
   (`--spacing-target`) and grows as the link wraps at larger text; its
   8px padding keeps the ring inside it, clear of the header.
