@@ -1110,9 +1110,13 @@ const fall = (): void => {
   hopper?.stop();
   /*
    * WebKit scroll anchoring follows a fallen block's transform and scrolls the page away from the heap.
-   * Set on the root before the next layout picks an anchor; WebKit ignores it on the anchor itself.
+   * Set on the root, as WebKit ignores it on the anchor itself, then scroll a pixel and back:
+   * WebKit keeps the anchor it chose at the last scroll even once `overflow-anchor` is none.
    */
   document.documentElement.style.setProperty('overflow-anchor', 'none');
+  const y = scrollY;
+  scrollTo(scrollX, y > 0 ? y - 1 : y + 1);
+  scrollTo(scrollX, y);
   pin();
   const tallest = innerHeight * TALLEST_SHARE;
   const candidates = [...document.querySelectorAll<HTMLElement>(BLOCKS)].filter(
