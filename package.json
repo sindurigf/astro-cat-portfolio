@@ -4,7 +4,7 @@
   "license": "SEE LICENSE IN README.md",
   "type": "module",
   "engines": {
-    "node": ">=24.20.0"
+    "node": ">=26.15.0"
   },
   "scripts": {
     "dev": "astro dev --force",
@@ -71,7 +71,7 @@
     "@fontsource/lexend": "^5.3.0",
     "@pa11y/html_codesniffer": "^2.6.0",
     "@playwright/test": "1.66.0",
-    "@types/node": "^24.19.2",
+    "@types/node": "^26.6.12",
     "css-tree": "^3.2.1",
     "monocart-reporter": "^2.15.1",
     "postcss": "^8.5.34",
