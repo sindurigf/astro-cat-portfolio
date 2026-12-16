@@ -23,7 +23,7 @@ updates:
       # @astrojs/check supports TypeScript 5 and 6 only.
       - dependency-name: typescript
         versions: ['>=7']
-      # Node 24 types, matching .nvmrc.
+      # Node 26 types, matching .nvmrc.
       - dependency-name: '@types/node'
         update-types: ['version-update:semver-major']
 
