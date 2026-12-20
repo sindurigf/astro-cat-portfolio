@@ -24,7 +24,7 @@ for (const width of WIDTHS) {
 
       const found = await page.evaluate(() => {
         const header = document.querySelector('header');
-        const wordmark = header?.querySelector('a[href="/"] .label');
+        const wordmark = header?.querySelector('a[href="/"] .meta');
         if (!header || !wordmark) return null;
         const controls = [
           ...header.querySelectorAll<HTMLElement>('a, button, input, select'),

@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import { expect, test } from './test';
 import { captures } from './captures';
 import { builtPages, DIST_DIR, pagesNotLinking } from './routes';
-import { configuredSite } from './source';
+import { configuredSite, wranglerConfig } from './source';
 import { RETENTION_DAYS } from '../src/lib/contact-form';
 import { PLAUSIBLE_ORIGIN } from '../src/lib/analytics';
 import {
@@ -300,17 +300,32 @@ test.describe('the privacy policy is true', NODE, () => {
     ).toContain('Do Not Track');
   });
 
-  test('the page discloses Worker logs and traces and how long they are kept', () => {
+  test('page loads are not logged, as the page says, and it states how long logs are kept', () => {
     const text = privacyBodyText();
+    const { observability } = wranglerConfig<{
+      observability?: {
+        logs?: { invocation_logs?: boolean };
+        traces?: { enabled?: boolean };
+      };
+    }>();
 
-    expect(text, '/privacy no longer discloses Worker traces.').toContain(
-      'trace',
-    );
     expect(
       text,
-      `/privacy no longer states the ${WORKER_LOG_RETENTION_DAYS}-day log and trace retention.`,
+      '/privacy no longer says page loads are not logged.',
+    ).toContain('Loading a page is not logged this way');
+    expect(
+      observability?.logs?.invocation_logs,
+      'wrangler.jsonc logs every request the Worker serves, page loads included.',
+    ).toBe(false);
+    expect(
+      observability?.traces?.enabled,
+      'wrangler.jsonc traces every request the Worker serves, page loads included.',
+    ).toBe(false);
+    expect(
+      text,
+      `/privacy no longer states the ${WORKER_LOG_RETENTION_DAYS}-day log retention.`,
     ).toContain(
-      `Logs and traces are deleted automatically after ${WORKER_LOG_RETENTION_DAYS} days`,
+      `Log entries are deleted automatically after ${WORKER_LOG_RETENTION_DAYS} days`,
     );
   });
 

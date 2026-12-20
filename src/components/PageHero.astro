@@ -13,7 +13,7 @@ interface Props {
   title: string;
   /* Size only; the element stays h1. For data titles such as tags. */
   titleSize?: 'h1' | 'h2';
-  slab?: 'full' | 'thin' | 'none';
+  slab?: 'full' | 'compact' | 'thin' | 'none';
   /* Without an image, the roundel sits on the slab's bottom edge instead. */
   image?: ImageMetadata;
   imageAlt?: string;
@@ -103,6 +103,7 @@ const titleClass =
       'surface-gold gold-column',
       image && 'page-hero-photo',
       slab === 'full' && (image ? 'py-section' : 'pt-head pb-section'),
+      slab === 'compact' && 'page-hero-compact',
       slab === 'thin' && 'page-hero-thin',
     ]}
   >

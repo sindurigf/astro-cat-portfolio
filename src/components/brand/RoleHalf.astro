@@ -29,7 +29,7 @@ const read = role.read[mode];
         {t.swatch.paint === 'glyph' && 'Aa'}
       </span>
       <span class="min-w-0">
-        <code class="block text-body font-black text-text">{t.token}</code>
+        <code class="block text-body font-bold text-text">{t.token}</code>
         <span class="block text-label text-subtle">{t.job}</span>
         <span class="role-hex block text-label text-subtle">{t.hex[mode]}</span>
       </span>
@@ -43,6 +43,6 @@ const read = role.read[mode];
   data-kind={read.kind}
 >
   {read.fg} / {read.bg}{' '}
-  <b class="role-ratio font-black text-text">{read.ratio}:1</b>,{' '}
+  <b class="role-ratio font-bold text-text">{read.ratio}:1</b>,{' '}
   <span class="role-verdict">{read.verdict}</span>
 </p>

@@ -356,53 +356,63 @@ test('on a short screen the static header falls with the page and gets its layer
   );
 });
 
-test('every control that stays on screen stays uncovered while the page is down', async ({
-  page,
-}) => {
-  /* /contact's "More About Me" stays, under where the sticky header was. */
-  await page.setViewportSize({ width: 390, height: 844 });
-  await gotoSettled(page, '/contact');
-  await press(page);
-  await landed(page);
-  const { checked, covered } = await page.evaluate(() => {
-    const staying = [
-      ...document.querySelectorAll('a[href], button, input, textarea, select'),
-    ].filter((el) => {
-      const r = el.getBoundingClientRect();
-      return (
-        el.checkVisibility() &&
-        !el.closest('[data-fell]') &&
-        !el.closest('[data-let-it-fall]') &&
-        r.bottom > 0 &&
-        r.top < innerHeight &&
-        r.width > 0
-      );
-    });
-    return {
-      checked: staying.length,
-      covered: staying
-        .filter((el) => {
-          const r = el.getBoundingClientRect();
-          const hit = document.elementFromPoint(
-            r.left + r.width / 2,
-            Math.max(0, r.top) +
-              (Math.min(innerHeight, r.bottom) - Math.max(0, r.top)) / 2,
-          );
-          return !hit || !el.contains(hit);
-        })
-        .map(
-          (el) =>
-            el.textContent?.trim().slice(0, 30) ||
-            el.getAttribute('aria-label'),
+/* /contact's "Read About Me" stays, under where the sticky header was; the tablet sizes are where the heap once covered it. */
+const UNCOVERED_VIEWPORTS = [
+  { width: 390, height: 844 },
+  { width: 768, height: 1024 },
+  { width: 820, height: 1180 },
+];
+
+for (const viewport of UNCOVERED_VIEWPORTS) {
+  test(`every control that stays on screen stays uncovered while the page is down at ${viewport.width}x${viewport.height}`, async ({
+    page,
+  }) => {
+    await page.setViewportSize(viewport);
+    await gotoSettled(page, '/contact');
+    await press(page);
+    await landed(page);
+    const { checked, covered } = await page.evaluate(() => {
+      const staying = [
+        ...document.querySelectorAll(
+          'a[href], button, input, textarea, select',
         ),
-    };
+      ].filter((el) => {
+        const r = el.getBoundingClientRect();
+        return (
+          el.checkVisibility() &&
+          !el.closest('[data-fell]') &&
+          !el.closest('[data-let-it-fall]') &&
+          r.bottom > 0 &&
+          r.top < innerHeight &&
+          r.width > 0
+        );
+      });
+      return {
+        checked: staying.length,
+        covered: staying
+          .filter((el) => {
+            const r = el.getBoundingClientRect();
+            const hit = document.elementFromPoint(
+              r.left + r.width / 2,
+              Math.max(0, r.top) +
+                (Math.min(innerHeight, r.bottom) - Math.max(0, r.top)) / 2,
+            );
+            return !hit || !el.contains(hit);
+          })
+          .map(
+            (el) =>
+              el.textContent?.trim().slice(0, 30) ||
+              el.getAttribute('aria-label'),
+          ),
+      };
+    });
+    expect(checked, 'no control stays on screen to check').toBeGreaterThan(0);
+    expect(
+      covered,
+      'a control that stays is covered while the page is down',
+    ).toEqual([]);
   });
-  expect(checked, 'no control stays on screen to check').toBeGreaterThan(0);
-  expect(
-    covered,
-    'a control that stays is covered while the page is down',
-  ).toEqual([]);
-});
+}
 
 /* ms: longer than let-it-fall.ts REPEAT_MS, shorter than --fall-time, so the second press lands mid-climb. */
 const PRESS_AGAIN_MS = 400;

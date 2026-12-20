@@ -118,7 +118,7 @@ test.describe('the category filter', () => {
   const cardCategoryLabels = (page: Page): Promise<string[]> =>
     page.evaluate(() =>
       [
-        ...document.querySelectorAll('article.card .label > span:first-child'),
+        ...document.querySelectorAll('article.card .meta > span:first-child'),
       ].map((el) => (el.textContent ?? '').trim().toLowerCase()),
     );
 

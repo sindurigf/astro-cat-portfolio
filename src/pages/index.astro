@@ -149,7 +149,7 @@ const statWall = wallClasses({ sm: [[0, 1]] }, STATS.length);
         `w-full` lets reflow tests measure the real box; `{' '}` keeps the words apart.
       */}
         <div class="hero-plate">
-          <h1 class="w-full text-hero-h1">
+          <h1 class="w-full text-hero-h1 font-black">
             <span class="block text-text">{PERSON_GIVEN_NAME}</span>{' '}
             <span class="block text-gold-text">{PERSON_FAMILY_NAME}</span>
           </h1>
@@ -193,8 +193,8 @@ const statWall = wallClasses({ sm: [[0, 1]] }, STATS.length);
                   statWall.bricks[index],
                 ]}
               >
-                <span class="text-display font-black">{stat.value}</span>
-                <span class="label mt-2">{stat.label}</span>
+                <span class="text-display font-bold">{stat.value}</span>
+                <span class="meta mt-2">{stat.label}</span>
               </li>
             ))}
           </ul>
@@ -217,7 +217,7 @@ const statWall = wallClasses({ sm: [[0, 1]] }, STATS.length);
 
           <p class="mt-head">
             <a href="/about/" class="btn-gold-secondary">
-              Learn More About Me
+              Read About Me
             </a>
           </p>
         </div>
@@ -246,7 +246,7 @@ const statWall = wallClasses({ sm: [[0, 1]] }, STATS.length);
             <span
               aria-hidden="true"
               class:list={[
-                'flex size-16 -rotate-3 items-center justify-center edge text-section-number font-black leading-none',
+                'flex size-16 -rotate-3 items-center justify-center edge text-section-number font-bold leading-none',
                 CATEGORY_TILE,
               ]}
             >

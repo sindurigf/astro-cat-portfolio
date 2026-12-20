@@ -128,7 +128,7 @@ test.describe('the motto declares a real language', NODE, () => {
       expect(
         about,
         `/about does not say "${MOTTO_LANGUAGE} for “${meaning}”".`,
-      ).toContain(`${MOTTO_LANGUAGE} for &ldquo;${meaning}&rdquo;`);
+      ).toContain(`${MOTTO_LANGUAGE} for "${meaning}"`);
     },
   );
 
@@ -139,7 +139,7 @@ test.describe('the motto declares a real language', NODE, () => {
       expect(
         builtHtml().get('/about'),
         `/about translates a motto whose meaning is null.`,
-      ).not.toContain(`${MOTTO_LANGUAGE} for &ldquo;`);
+      ).not.toContain(`${MOTTO_LANGUAGE} for "`);
     },
   );
 });

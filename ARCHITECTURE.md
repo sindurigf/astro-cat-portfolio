@@ -173,7 +173,7 @@ Dark is the default. Colors and rules:
 - spacing utilities off the [Spacing scale](docs/STYLEGUIDE.md#spacing-scale)
 - border widths other than 0, 4, 8 (a bare `border` included)
 - a radius off [Borders, shadows and radius](docs/STYLEGUIDE.md#borders-shadows-and-radius)
-- weights other than `font-normal`, `font-black`; Tailwind's own sizes,
+- weights other than `font-normal`, `font-bold`, `font-black`; Tailwind's own sizes,
   leading or tracking (`leading-none`, `tracking-normal` allowed)
 - a removed outline
 - an inline `style` attribute in a component
@@ -356,8 +356,12 @@ it stays out of the per-page script budgets (`tests/performance.spec.ts`).
   registry unhides it. Without JavaScript nothing shows. A trigger that takes
   room in the layout is drawn from first paint instead, so nothing moves when
   the registry runs: the Aa brick, hidden like Theme without `data-theme`.
-- The theme fieldset is a trigger for the theme hop; it works without the
-  file, so it is not shipped hidden.
+- `[data-on-view="<feature file URL>"]` loads its file and dispatches
+  `on-demand` once, the first time the element is fully on screen: the
+  footer's name band for Painted Tunnel.
+- The theme fieldset and theme button are triggers for the theme hop; they
+  work without the file, so they are not shipped hidden. The button loads it
+  before the first pick, so that pick waits for the cord pull too.
 - First click imports the file, then dispatches an `on-demand` event on the
   trigger; later clicks only dispatch. A failed import is reported with
   `reportError` and retried on the next click.
@@ -618,7 +622,7 @@ in `public/`.
   navigation request (`Sec-Fetch-Mode: navigate`) to it is answered by the
   asset layer, and a POST gets 405. `tests/contact.spec.ts` sends that header.
 - `/videos/*` is in `run_worker_first` for byte ranges
-  ([Photos and video](#photos-and-video)); `/about/` and `/brand/` for gzip
+  ([Photos and video](#photos-and-video)); `COMPRESSED_PAGE_PATHS` for gzip
   ([Rules and caching](#rules-and-caching)).
 - `/_image` is in `run_worker_first`: on-demand pages (the contact error pages)
   point images at the adapter's passthrough endpoint, which serves the original
@@ -642,7 +646,7 @@ in `public/`.
   it strips the ETag. The cost is uncompressed HTML, bar the pages below,
   since no pattern separates page paths from assets. `npm run check:live`
   fails if the script returns or an asset or those pages arrive unencoded.
-- The Worker gzips the largest pages itself (`COMPRESSED_PAGE_PATHS` in
+- The Worker gzips the homepage and the largest pages (`COMPRESSED_PAGE_PATHS` in
   `src/lib/html-compression.ts`, each also in `run_worker_first`), with
   `encodeBody: "manual"` and a weak ETag (RFC 9110 8.8.3). Each view of them
   is a billed Worker request: on the Free plan 10 ms CPU and 100,000 requests

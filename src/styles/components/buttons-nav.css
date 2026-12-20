@@ -2,7 +2,7 @@
   /* A label with no break opportunity, like an email address, still reflows (SC 1.4.10). */
   .btn-primary {
     @apply lift-control inline-block border-4 border-text bg-block-gold px-8 py-4
-      text-button font-black uppercase tracking-label text-gold-text
+      text-button font-bold uppercase tracking-label text-gold-text
       shadow-hard-red-4 wrap-anywhere max-w-full;
   }
 
@@ -22,7 +22,7 @@
   /* A light block: quieter than the gold primary, in the same block language. */
   .btn-secondary {
     @apply lift-control inline-block border-4 border-block-ink bg-block-light px-8
-      py-4 text-button font-black uppercase tracking-label text-block-ink
+      py-4 text-button font-bold uppercase tracking-label text-block-ink
       shadow-hard-red-4 wrap-anywhere max-w-full;
   }
 
@@ -521,7 +521,7 @@
   /* Nav and menu links: bricks edged in `text`. tests/edge-contrast.spec.ts. */
   .nav-sticker {
     @apply flex min-h-target items-center border-4 bg-background px-2 text-label
-      font-black uppercase tracking-label text-text lg:px-4;
+      font-bold uppercase tracking-label text-text lg:px-4;
 
     border-color: var(--brick-edge, var(--color-text));
     background-color: var(--brick-fill, var(--color-background));
@@ -563,7 +563,7 @@
    * so source order settles `box-shadow`.
    */
   .nav-cta {
-    @apply border-4 border-text text-label font-black uppercase tracking-label;
+    @apply border-4 border-text text-label font-bold uppercase tracking-label;
 
     background-color: var(--solid-fill, var(--color-block-gold));
     color: var(--solid-label, var(--color-gold-text));

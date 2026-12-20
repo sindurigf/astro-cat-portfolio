@@ -8,8 +8,9 @@ import { NODE } from './tags';
 /**
  * SC 3.1.4 Abbreviations, by H28 with a programmatic expansion: on functional
  * pages each abbreviation's first use in `<main>` is described by its
- * expansion (src/components/Abbr.astro). Posts, About and Career are editorial
- * copy (AGENTS.md "Copy") and are not listed.
+ * expansion (src/components/Abbr.astro, or src/plugins/post-abbr.mjs in a
+ * post). About and Career are editorial copy (AGENTS.md "Copy") and are not
+ * listed; a post lists the abbreviations its author marked.
  */
 const FIRST_USES: readonly {
   route: string;
@@ -67,6 +68,11 @@ const FIRST_USES: readonly {
     expansion: 'continuous integration',
   },
   { route: '/brand', abbreviation: 'CSS', expansion: 'Cascading Style Sheets' },
+  {
+    route: '/blog/sun-protection-at-ten-thousand-meters',
+    abbreviation: 'SPF',
+    expansion: 'sun protection factor',
+  },
   {
     route: '/credits',
     abbreviation: 'AI',

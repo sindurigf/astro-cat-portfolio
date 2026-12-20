@@ -2,7 +2,9 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { dirname, relative, resolve } from 'node:path';
 import { expect, test } from './test';
 import { itemAt } from '../src/lib/defined';
+import { createSatteriMarkdownProcessor } from '@astrojs/markdown-satteri';
 import { linkListItem } from '../src/plugins/link-list-item.mjs';
+import { postAbbr } from '../src/plugins/post-abbr.mjs';
 import { captionChildren, postFigure } from '../src/plugins/post-figure.mjs';
 import {
   PHOTOGRAPHERS,
@@ -323,4 +325,44 @@ test.describe('post-figure', NODE, () => {
       'the cover is the first image; a body image would compete with it.',
     ).toEqual([false, false]);
   });
+});
+
+/* Build correctness and SC 3.1.4: a post's abbreviation without an expansion fails the build. */
+test(
+  'post-abbr expands a titled abbr and fails the build on an untitled one',
+  NODE,
+  async () => {
+    const processor = await createSatteriMarkdownProcessor({
+      features: { rawHtml: true },
+      hastPlugins: [postAbbr] as never,
+      syntaxHighlight: false,
+    });
+    const titled = await processor.render(
+      'We did <abbr title="quality assurance">QA</abbr>.',
+      { fileURL: pathToFileURL(resolve(BLOG_CONTENT_DIR, 'abbr.md')) },
+    );
+    expect(titled.code, 'the expansion is missing from the output').toContain(
+      'quality assurance',
+    );
+    await expect(
+      processor.render('We did <abbr>QA</abbr>.', {
+        fileURL: pathToFileURL(resolve(BLOG_CONTENT_DIR, 'abbr.md')),
+      }),
+    ).rejects.toThrow('needs a title');
+  },
+);
+
+/* Build correctness and accessibility: an abbr inside a link would build a button inside an <a>, invalid nested interactive content. */
+test('post-abbr fails the build on an abbr inside a link', NODE, async () => {
+  const processor = await createSatteriMarkdownProcessor({
+    features: { rawHtml: true },
+    hastPlugins: [postAbbr] as never,
+    syntaxHighlight: false,
+  });
+  await expect(
+    processor.render(
+      'See [the <abbr title="quality assurance">QA</abbr> notes](/qa/).',
+      { fileURL: pathToFileURL(resolve(BLOG_CONTENT_DIR, 'abbr.md')) },
+    ),
+  ).rejects.toThrow('cannot sit inside a link');
 });

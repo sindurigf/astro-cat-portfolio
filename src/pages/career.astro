@@ -116,7 +116,7 @@ const pairWall = (count: number) =>
   wallClasses({ sm: [[...Array(count).keys()]] }, count);
 const closeRow = await closeRowLinks({
   href: '/about/',
-  label: 'Learn More About Me',
+  label: 'Read About Me',
 });
 ---
 
@@ -215,7 +215,7 @@ const closeRow = await closeRowLinks({
         <ul role="list" class="mt-8 flex flex-col gap-4">
           {EDUCATION.map((item) => (
             <li class="text-body text-text text-pretty">
-              <strong class="font-black text-text">{item.award}</strong>
+              <strong class="font-bold text-text">{item.award}</strong>
               {': '}
               {item.detail}
               {'honor' in item ? (
@@ -243,7 +243,7 @@ const closeRow = await closeRowLinks({
         <ul role="list" class="mt-8 flex flex-col gap-4">
           {LANGUAGES.map((item) => (
             <li class="text-body text-text">
-              <strong class="font-black text-text">{item.language}</strong>
+              <strong class="font-bold text-text">{item.language}</strong>
               {': '}
               {item.level}
             </li>

@@ -16,7 +16,7 @@ const totalPages = pageCount(posts.length);
   title="Blog"
   description={`Every post on ${SITE_NAME}, newest first, with a filter for each category.`}
 >
-  <PageHero title="Blog" />
+  <PageHero title="Blog" slab="compact" />
 
   {/* `.band`: base.css collapses the gap to the close row to one --spacing-section. */}
   <div class="band py-section">
@@ -34,7 +34,7 @@ const totalPages = pageCount(posts.length);
   <CloseRow
     eyebrow="Next"
     readHref="/about/"
-    readLabel="About Me"
+    readLabel="Read About Me"
     actionHref="/contact/"
     actionLabel="Get in Touch"
   />

@@ -60,9 +60,9 @@ const RADIUS =
   /(?<![\w.-])(?:[a-z0-9]+:)*rounded(?:-([a-z0-9]+))?(?![\w-])(?!\s*:)/g;
 const RADII = new Set(['full', 'none']);
 
-/* Weights 400 and 900 only; `leading-none` and `tracking-normal` allowed. */
+/* Weights 400, 700 and 900 only; `leading-none` and `tracking-normal` allowed. */
 const DEFAULT_TYPE =
-  /(?<![\w-])(?:[a-z0-9]+:)*(font-(?:thin|extralight|light|medium|semibold|bold|extrabold)|text-(?:xs|sm|base|lg|[2-9]?xl)|leading-(?:\d+|tight|snug|normal|relaxed|loose)|tracking-(?:tighter|tight|wide|wider|widest))(?![\w-])/g;
+  /(?<![\w-])(?:[a-z0-9]+:)*(font-(?:thin|extralight|light|medium|semibold|extrabold)|text-(?:xs|sm|base|lg|[2-9]?xl)|leading-(?:\d+|tight|snug|normal|relaxed|loose)|tracking-(?:tighter|tight|wide|wider|widest))(?![\w-])/g;
 
 /* The only focus ring is a global `:focus-visible` rule: SC 2.4.7. */
 const OUTLINE_UTILITY =

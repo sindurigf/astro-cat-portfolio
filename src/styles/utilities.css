@@ -45,15 +45,6 @@
     background-clip: border-box;
   }
 
-  /* The cats that hop along the window's bottom edge (src/scripts/keyboard-surprises-run.ts). */
-  .keyboard-surprise-cat {
-    @apply pointer-events-none fixed bottom-0 z-50;
-
-    width: auto;
-    max-width: none;
-    transform-origin: 50% 100%;
-  }
-
   /* On the ink hero the sticker's edge is the text color, not its fill. */
   :root:not(.light)
     .v-column
@@ -67,7 +58,7 @@
     color: var(--color-text);
   }
 
-  /* The logo mascot's copy on its hop to the theme button (src/scripts/theme-hop-run.ts). */
+  /* The logo mascot's copy on its hop to the theme pull cord (src/scripts/theme-hop-run.ts). */
   .theme-hop {
     @apply pointer-events-none fixed z-50;
 

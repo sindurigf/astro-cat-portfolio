@@ -56,7 +56,7 @@ export const useHeroField = (): HeroFieldState => {
   let boxHeight = 0;
 
   let resizeObserver: ResizeObserver | null = null;
-  /* Watches data-theme itself, so the hero imports nothing from the switch's module. */
+  /* Watches `.light` itself, which a theme pick holds until the cord pull (BaseLayout.astro). */
   let themeObserver: MutationObserver | null = null;
   /* Matches only the current ratio, so it is re-armed after every change. */
   let resolution: MediaQueryList | null = null;
@@ -262,7 +262,7 @@ export const useHeroField = (): HeroFieldState => {
     themeObserver = new MutationObserver(onThemeChange);
     themeObserver.observe(document.documentElement, {
       attributes: true,
-      attributeFilter: ['data-theme'],
+      attributeFilter: ['class'],
     });
     loop.start();
   });

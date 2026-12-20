@@ -13,6 +13,13 @@ import socialIcons from '../assets/social-icons.svg?url';
 /* `?worker&url`: a separate file, so no Vite preload helper, loaded by src under Trusted Types. */
 import onDemandRegistry from '../scripts/on-demand.ts?worker&url';
 import letItFall from '../scripts/let-it-fall.ts?worker&url';
+import paintedTunnel from '../scripts/painted-tunnel.ts?worker&url';
+
+interface Props {
+  bandToy?: boolean;
+}
+
+const { bandToy = true } = Astro.props;
 
 /* Source order is the reading order at every width; no CSS `order`. */
 
@@ -73,7 +80,7 @@ const MASCOT_SIZE = { width: 120, height: 104 } as const;
                 <a
                   href={link.href}
                   aria-current={current(link.href)}
-                  class="label text-text hover:text-cyan"
+                  class="meta text-text hover:text-cyan"
                 >
                   {link.label}
                 </a>
@@ -89,7 +96,7 @@ const MASCOT_SIZE = { width: 120, height: 104 } as const;
                 <a
                   href={link.href}
                   aria-current={current(link.href)}
-                  class="label text-subtle hover:text-cyan"
+                  class="meta text-subtle hover:text-cyan"
                 >
                   {link.label}
                 </a>
@@ -124,7 +131,11 @@ const MASCOT_SIZE = { width: 120, height: 104 } as const;
     </div>
 
     {/* A <div>: a <p> trips WAVE's "Possible heading" (tests/wave-alerts.spec.ts). */}
-    <div class="footer-name" lang={MOTTO.lang}>
+    <div
+      class="footer-name"
+      lang={MOTTO.lang}
+      data-on-view={bandToy ? paintedTunnel : undefined}
+    >
       <span class="footer-name-text">
         {MOTTO.text}
         <img

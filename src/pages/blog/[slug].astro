@@ -97,6 +97,7 @@ const article = placeholder
   trail={trail}
   {...(placeholder ? {} : { markdownSource: markdownSourcePath(post.id) })}
   noindex={placeholder}
+  footerBandToy={false}
 >
   {/*
     Not a PageHero: the title uses the article scale `--text-post-title`, and
@@ -229,4 +230,5 @@ const article = placeholder
 <script>
   import '../../scripts/post-contents';
   import '../../scripts/post-end-mascot';
+  import '../../scripts/abbr-tips';
 </script>

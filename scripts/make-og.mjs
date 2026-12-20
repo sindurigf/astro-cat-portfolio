@@ -96,10 +96,10 @@ html,body{margin:0}
 .strip{position:absolute;inset:0 0 0 ${STRIP_LEFT}px;background:${TOKENS.background}}
 .text{position:absolute;left:80px;top:0;bottom:62px;width:${TEXT_WIDTH}px;display:flex;flex-direction:column}
 .name{margin-top:150px;font-weight:900;line-height:.94;text-transform:uppercase;letter-spacing:.01em;white-space:nowrap}
-.eyebrow{margin-top:120px;font-weight:900;font-size:26px;letter-spacing:.12em;text-transform:uppercase}
-.title{margin-top:24px;font-weight:900;line-height:.98;text-transform:uppercase;letter-spacing:.01em}
+.eyebrow{margin-top:120px;font-weight:700;font-size:26px;letter-spacing:.12em;text-transform:uppercase}
+.title{margin-top:24px;font-weight:700;line-height:.98;text-transform:uppercase;letter-spacing:.01em}
 .tag{margin-top:40px;font-weight:400;font-size:30px;line-height:1.35}
-.domain{margin-top:auto;font-weight:900;font-size:24px;letter-spacing:.12em;text-transform:uppercase}
+.domain{margin-top:auto;font-weight:700;font-size:24px;letter-spacing:.12em;text-transform:uppercase}
 .mark{position:absolute;left:${MARK_LEFT}px;top:${MARK_TOP}px;width:${MARK_BOX}px;height:${MARK_BOX}px;transform:rotate(5deg)}
 .photo{position:absolute;left:${PHOTO_LEFT}px;top:${PHOTO_TOP}px;width:${PHOTO_BOX.width}px;height:${PHOTO_BOX.height}px;display:flex;align-items:center;justify-content:center}
 .photo img{box-sizing:border-box;border:${PHOTO_EDGE}px solid ${TOKENS.fillEdge};box-shadow:${PHOTO_SHADOW}px ${PHOTO_SHADOW}px 0 ${TOKENS.red};rotate:2deg}

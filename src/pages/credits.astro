@@ -158,7 +158,7 @@ const GUIDES = [
     use: 'Its guides explain canonical links, robots rules, sitemaps and structured data. This site follows them so search engines show each page correctly. Thank you.',
   },
   {
-    name: '“Fixing” Lists',
+    name: '"Fixing" Lists',
     href: 'https://www.scottohara.me/blog/2019/01/12/lists-and-safari.html',
     author: { name: "Scott O'Hara", href: 'https://www.scottohara.me/' },
     use: 'His article explains why Safari stops announcing a list once its bullets are removed, and how to fix it. Lists on this site stay lists for screen readers. Thank you, Scott!',
@@ -238,7 +238,7 @@ const TOOLS_WALL = wallClasses({ lg: [[0, 1], [2], [3]] }, 4);
         <dl class={NAMED_LIST}>
           {GUIDES.map((guide) => (
             <div class:list={[NAMED_ENTRY, GUIDE_ROW]}>
-              <dt class="min-w-0 text-body font-black lg:col-span-3">
+              <dt class="min-w-0 text-body font-bold lg:col-span-3">
                 <a href={guide.href} class={LINK_ITEM}>
                   {guide.name}
                 </a>
@@ -327,7 +327,7 @@ const TOOLS_WALL = wallClasses({ lg: [[0, 1], [2], [3]] }, 4);
         <dl class={NAMED_LIST}>
           {DESIGNED_WITH.map((tool) => (
             <div class={NAMED_ENTRY}>
-              <dt class="text-body font-black">
+              <dt class="text-body font-bold">
                 <a href={tool.href} class={LINK_ITEM}>
                   {tool.name}
                 </a>
@@ -336,7 +336,7 @@ const TOOLS_WALL = wallClasses({ lg: [[0, 1], [2], [3]] }, 4);
             </div>
           ))}
           <div class={NAMED_ENTRY}>
-            <dt class="text-body font-black text-text">Claude (Anthropic)</dt>
+            <dt class="text-body font-bold text-text">Claude (Anthropic)</dt>
             <dd class="mt-1 text-body text-text">
               Drew the logo mark and set the About cat in motion
             </dd>
@@ -374,15 +374,14 @@ const TOOLS_WALL = wallClasses({ lg: [[0, 1], [2], [3]] }, 4);
       >
         <h2 class={CARD_HEADING}>The 404 Page</h2>
         <p class="mt-6 mb-paragraph max-w-4xl text-lead font-normal text-text text-pretty">
-          The 404 page is a nod to Lewis Carroll&rsquo;s{' '}
-          <cite>Alice&rsquo;s Adventures in Wonderland</cite> (1865).
+          The 404 page is a nod to Lewis Carroll's{' '}
+          <cite>Alice's Adventures in Wonderland</cite> (1865).
         </p>
         <p class="mt-6 max-w-measure text-body text-text text-pretty">
-          The Cheshire Cat&rsquo;s line comes from chapter VI, where Alice asks
-          the Cat which way to go, and is Carroll&rsquo;s own. The text comes
-          from{' '}
+          The Cheshire Cat's line comes from chapter VI, where Alice asks the
+          Cat which way to go, and is Carroll's own. The text comes from{' '}
           <a href="https://www.gutenberg.org/ebooks/11">
-            Project Gutenberg&rsquo;s edition
+            Project Gutenberg's edition
           </a>
           , made by its volunteers.
         </p>
@@ -404,7 +403,7 @@ const TOOLS_WALL = wallClasses({ lg: [[0, 1], [2], [3]] }, 4);
             </li>
           ))}
         </ul>
-        <p class="mt-8 mb-paragraph text-post-h2 leading-paragraph font-black text-text uppercase text-balance">
+        <p class="mt-8 mb-paragraph text-post-h2 leading-paragraph font-bold text-text uppercase text-balance">
           Thank you to all the artists whose designs AI models are built on and
           ripped off from.
         </p>

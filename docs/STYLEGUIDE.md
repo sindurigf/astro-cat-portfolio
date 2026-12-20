@@ -41,7 +41,7 @@ blur, uppercase headings, tilted marks.
 
 | #   | Where gold is spent                                                                                                                              | Measured on                             |
 | --- | ------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------- |
-| 1a  | Ground, full slab: `/about`, `/career`, `/contact`, `/blog`, `/credits`, `/brand`                                                                | the routes listed                       |
+| 1a  | Ground, full slab: `/about`, `/career`, `/contact`, `/credits`, `/brand`; compact slab: `/blog`                                                  | the routes listed                       |
 | 1b  | Ground, thin slab: `/contact/sent`, every post                                                                                                   | the routes listed                       |
 | 1c  | Ground, mid-page: a `Section surface="gold"`, the About quote, `/contact`'s closing band                                                         | `/career`, `/about`, `/`, `/contact`    |
 | 2   | The primary action: `.nav-cta`, `.btn-primary`                                                                                                   | every page; pages with a `.btn-primary` |
@@ -54,6 +54,7 @@ blur, uppercase headings, tilted marks.
 | 9   | Edges in dark mode: `border` on fields, controls, chips, rules and the outer edge of a gold area                                                 | every route                             |
 | 10  | The header bar: its `block-gold` fill in dark mode under ink bricks (11.32), and the current page's 4px underline on its ink brick in both modes | every route                             |
 | 11  | The footer motto band: the motto in ink on a `block-gold` band at every page's end, the mascot standing on it                                    | every route                             |
+| 12  | The theme pull cord's knob, a gold dot on a `text` cord, only while the mascot pulls it after a theme pick                                       | every route, after a pick               |
 
 - 9 is the edge because the only two colors are ink and gold: an ink edge
   vanishes on the dark page and a light one adds a third color. Gold reads as
@@ -61,6 +62,8 @@ blur, uppercase headings, tilted marks.
   is ink.
 - 11 closes every page the way the header (10) opens it: the site's own
   motto in ink on gold.
+- 12 belongs to the theme switch it hangs from and the mascot that pulls
+  it (3); it shows for about 2.5 seconds after a pick.
 
 - A use with a replacement takes it: a `/career` date is `subtle`; the
   homepage stat numbers are ink on a wall of light blocks (gold on gold is
@@ -222,7 +225,7 @@ every size (SC 1.4.6, as /accessibility claims); non-text needs 3.0 (SC
 | `text` #E5E2E1            | `gold` #FFC000         | never      | Dark-surface text is never used on gold                   | n/a   | 1.27  | never used |
 | `subtle` #9EB6C7          | `gold` #FFC000         | never      | Dark-surface meta is never used on gold                   | n/a   | 1.28  | never used |
 | `red-text` #FF8080        | `gold` #FFC000         | never      | Error text is never used on gold                          | n/a   | 1.48  | never used |
-| `border` #FFC000          | `gold` #FFC000         | never      | A gold area’s outer edge, never inside gold               | n/a   | 1.00  | never used |
+| `border` #FFC000          | `gold` #FFC000         | never      | A gold area's outer edge, never inside gold               | n/a   | 1.00  | never used |
 | `gold-btn-label` #FFFFFF  | `gold` #FFC000         | never      | Only on the dark button fill                              | n/a   | 1.64  | never used |
 | `cyan` #00DCFD            | `red` #FF8080          | apart      | A ring never touches a red shadow                         | n/a   | 1.46  | kept apart |
 | `cyan` #00DCFD            | `gold` #FFC000         | apart      | A ring never touches a gold shadow or fill                | n/a   | 1.01  | kept apart |
@@ -301,7 +304,7 @@ set; hex values and ratios are in the generated [Contrast](#contrast) table:
   on a gold block, 9.36 on light mode's cyan block and 14.42 on a light one.
 - The /contact submit sits on a ground card and is `.btn-primary`. In light
   mode it is ink with a white label, and blue on hover.
-- Both `text-button`, 900, 0.1em, uppercase, `px-8 py-4`. No underline on the
+- Both `text-button`, 700, 0.1em, uppercase, `px-8 py-4`. No underline on the
   label at rest. `.btn-gold-primary` underlines it under the pointer
   (`--underline-thin`), so hover still shows where reduced motion drops the
   lift (SC 1.4.1).
@@ -363,8 +366,8 @@ The switch and what it scopes: [ARCHITECTURE.md](../ARCHITECTURE.md#light-mode).
 
 ## Type scale
 
-Lexend Variable, weights 400 and 900 only: `--font-weight-normal` and
-`--font-weight-black`, the only weight tokens. Heading sizes are fixed so 200%
+Lexend Variable, weights 400, 700 and 900 only: `--font-weight-normal`,
+`--font-weight-bold` and `--font-weight-black`, the only weight tokens. Heading sizes are fixed so 200%
 zoom doubles them (SC 1.4.4); other sizes are `clamp()` tokens; the
 copyright and contents list are fixed, and `text-code` is `max(1rem, 0.92em)`,
 0.92 of the text around it with a 16px floor.
@@ -372,30 +375,31 @@ copyright and contents list are fixed, and `text-code` is `max(1rem, 0.92em)`,
 | Token                    | Min px | Max px | Line height | Weight | Use                                   |
 | ------------------------ | ------ | ------ | ----------- | ------ | ------------------------------------- |
 | `text-hero-h1`           | 36     | 88     | 0.94        | 900    | Homepage name only                    |
-| `text-h1`                | 48     | 48     | 0.94        | 900    | Page title                            |
-| `text-reading-h1`        | 40     | 40     | 0.94        | 900    | Privacy, Accessibility title          |
-| `text-h2`                | 28     | 28     | 0.96        | 900    | Section and panel heading             |
-| `text-h3`                | 22     | 22     | 1.1         | 900    | Third-level heading, card title       |
-| `text-display`           | 20     | 32     | 1.1         | 900    | Links, values and stats, not headings |
+| `text-h1`                | 48     | 48     | 0.94        | 700    | Page title                            |
+| `text-reading-h1`        | 40     | 40     | 0.94        | 700    | Privacy, Accessibility title          |
+| `text-h2`                | 28     | 28     | 0.96        | 700    | Section and panel heading             |
+| `text-h3`                | 22     | 22     | 1.1         | 700    | Third-level heading, card title       |
+| `text-display`           | 20     | 32     | 1.1         | 700    | Links, values and stats, not headings |
 | `text-lead`              | 24     | 24     | 1.55        | 400    | Lead; card paragraph                  |
-| `text-post-title`        | 32     | 32     | 1.06        | 900    | Post title, in its own case           |
-| `text-post-h2`           | 28     | 28     | 1.02        | 900    | Post section; `.reading-layout`       |
-| `text-post-h3`           | 22     | 22     | 1.15        | 900    | Post subsection, last level           |
-| `text-post-card`         | 24     | 24     | 1.15        | 900    | Post card title (an `h2`)             |
-| `text-post-card-feature` | 28     | 28     | 1.02        | 900    | Featured post card title              |
+| `text-post-title`        | 32     | 32     | 1.06        | 700    | Post title, in its own case           |
+| `text-post-title-wide`   | 44     | 44     | 1.06        | 700    | Post title from `sm`                  |
+| `text-post-h2`           | 28     | 28     | 1.02        | 700    | Post section; `.reading-layout`       |
+| `text-post-h3`           | 22     | 22     | 1.15        | 700    | Post subsection, last level           |
+| `text-post-card`         | 24     | 24     | 1.15        | 700    | Post card title (an `h2`)             |
+| `text-post-card-feature` | 28     | 28     | 1.02        | 700    | Featured post card title              |
 | `text-contents`          | 16     | 16     | 1.35        | 400    | A post's contents list                |
 | `text-standfirst`        | 20     | 36     | 1.55        | 400    | Slab aside, `.standfirst`             |
 | `text-post-teaser`       | 21     | 26     | 1.55        | 400    | Post and plain-tier aside             |
 | `text-body`              | 19.96  | 19.96  | 1.62        | 400    | Reading text                          |
 | `text-code`              | 16     | none   | 1.5         | 400    | Code, `--font-mono`; tracks body      |
-| `text-button`            | 16     | 18     | 1.2         | 900    | Buttons; same as `text-label`         |
-| `text-label`             | 16     | 18     | 1.2         | 900    | Labels; 18 to 40rem, 16 at 48rem      |
-| `text-hero-sticker`      | 16     | 20     | 1.02        | 900    | Homepage hero stickers                |
-| `text-menu`              | 34     | 56     | 1           | 900    | Mobile menu links                     |
-| `text-copyright`         | 20     | 20     | 1.2         | 900    | Footer copyright                      |
+| `text-button`            | 16     | 18     | 1.2         | 700    | Buttons; same as `text-label`         |
+| `text-label`             | 16     | 18     | 1.2         | 700    | Labels; 18 to 40rem, 16 at 48rem      |
+| `text-hero-sticker`      | 16     | 20     | 1.02        | 700    | Homepage hero stickers                |
+| `text-menu`              | 34     | 56     | 1           | 700    | Mobile menu links                     |
+| `text-copyright`         | 20     | 20     | 1.2         | 700    | Footer copyright                      |
 | `text-footer-name-fluid` | fills  | fills  | 0.82        | 900    | Footer motto band, sized to its width |
-| `text-section-number`    | 21     | 28     | 1           | 900    | Category glyph tile                   |
-| `text-quote-mark`        | 64     | 144    | 0.75        | 900    | About quote mark                      |
+| `text-section-number`    | 21     | 28     | 1           | 700    | Category glyph tile                   |
+| `text-quote-mark`        | 64     | 144    | 0.75        | 700    | About quote mark                      |
 
 - Lexend, self-hosted from `@fontsource-variable/lexend` (OFL-1.1), family
   `'Lexend Variable'`. Only the latin subset is declared, in the `@font-face`
@@ -421,8 +425,8 @@ copyright and contents list are fixed, and `text-code` is `max(1rem, 0.92em)`,
   leading and margin leave less than 2.5em between line tops (a lead, a
   standfirst, two `text-body` lines `mt-2` apart).
   `tests/visual-presentation.spec.ts` measures every route.
-- 400 for reading text; 900 for headings, card titles, labels, buttons, names
-  and quoted text. Never 300 or `font-bold`.
+- 400 for reading text; 700 for headings, card titles, labels, buttons, names
+  and quoted text; 900 for the homepage name and the footer name only. Never 300.
 - Every size is a token. No breakpoint steps.
 - A fluid `clamp()` size has rem bounds and a max at most 2.5 times its min,
   so 500% zoom still doubles it (SC 1.4.4). `npm run check:tokens` enforces
@@ -608,11 +612,11 @@ file per area.
 
 | Class                                   | What                                                                                                                                                                                                                                                                                         |
 | --------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `.btn-primary`                          | Gold fill, `gold-text` label, `border-4` in `text` (ink inside a block), red 4px shadow, `text-button` 900                                                                                                                                                                                   |
+| `.btn-primary`                          | Gold fill, `gold-text` label, `border-4` in `text` (ink inside a block), red 4px shadow, `text-button` 700                                                                                                                                                                                   |
 | `.btn-secondary`                        | Light block: `block-light` fill, `block-ink` label and `border-4`, red 4px shadow                                                                                                                                                                                                            |
 | `.actions`                              | Button row; its 32px row gap clears shadow and ring when buttons wrap                                                                                                                                                                                                                        |
 | `.card`                                 | A gold block: `block-gold`, 4px `block-ink` edge, red 8px shadow, padding 24px, 40px from `sm`                                                                                                                                                                                               |
-| `.card-title`                           | Every card heading, `text-h3` 900                                                                                                                                                                                                                                                            |
+| `.card-title`                           | Every card heading, `text-h3` 700                                                                                                                                                                                                                                                            |
 | `.card-link`                            | Title link; a short press on the card follows it, text stays selectable (`card-click.ts`); inline-block, 44px min; card hover turns title and shadow cyan                                                                                                                                    |
 | `.card-solid`                           | A light block outside a `.card-block`, where alternation does not reach it                                                                                                                                                                                                                   |
 | `.card-block`                           | A wall: blocks share 4px walls, alternate gold and light, and step up to the right (`card-rise-*`, `card-step-*` from `src/lib/wall.ts`); each brick casts the throw, the next covers it                                                                                                     |
@@ -622,7 +626,8 @@ file per area.
 | `.chip`                                 | Tags, jump links, filters, pager. Always a link. `border-4`, 44px target; a chip list is `gap-6`, or `gap-3 lg:gap-6` where it opens a page. The blog filter and pager are a `.chip-row`: joined light bricks, one throw, the current one gold with an ink marker (`tests/chip-row.spec.ts`) |
 | `.badge`                                | A non-link fact or state. Flat `bg-text`, `background` label, no border or shadow                                                                                                                                                                                                            |
 | `.nav-cta`                              | Nav call to action: ink in the header bar with its own 6px throw in `--slab-mark`, gold in the menu with its own 6px throw, `border-4` in `text`; current takes the bar's current mark                                                                                                       |
-| `.label`                                | `text-label` 900 uppercase, 0.1em                                                                                                                                                                                                                                                            |
+| `.label`                                | `text-label` 700 uppercase, 0.1em                                                                                                                                                                                                                                                            |
+| `.meta`                                 | `text-label` 700, written case, 0.01em                                                                                                                                                                                                                                                       |
 | `.link`                                 | Running-text underline for a classed standalone link                                                                                                                                                                                                                                         |
 | `.abbr-trigger`, `.abbr-tip`            | An abbreviation's first use (`src/components/Abbr.astro`): dotted underline; the expansion is a popover in a `surface` box flush below it; inline in brackets where popovers are missing. Punctuation right after it goes in `after`, so a line never starts with it                         |
 | `.page-gutter`, `max-w-page`, `.band`   | [Gutter and column](#gutter-and-column)                                                                                                                                                                                                                                                      |
@@ -713,7 +718,7 @@ Kept by review: no spec compares instances across pages.
 - **Panel heading:** `text-h2` on every page. A page with panels opens on the
   full slab.
 - **Cross-links between two sections:** a chip.
-- **The quote sentence:** `text-h2` at 900, on `/about` and on `/contact`'s
+- **The quote sentence:** `text-h2` at 700, on `/about` and on `/contact`'s
   closing band. On `/about` it sits on a gold card under a decorative
   `text-quote-mark`, beside the photo.
 - **A name with a line saying what it did** (`/credits`): each entry on an
@@ -741,7 +746,7 @@ Kept by review: no spec compares instances across pages.
 ### Section headers
 
 - `<section aria-labelledby="{id}-heading">` with `<h2 id="{id}-heading">`.
-- Heading: `text-h2`, 900, uppercase, `--tracking-heading`, `text` (15.28). No
+- Heading: `text-h2`, 700, uppercase, `--tracking-heading`, `text` (15.28). No
   eyebrow label; labels belong to cards.
 - Lead: `.lead`, `text-lead` (24px) at 400, 24px under the heading.
 - Content: `--spacing-head` under the heading or lead.
@@ -833,18 +838,22 @@ Three openings, no fourth: Home's canvas hero, a post's
 Set by `PageHero`'s `slab` prop. The tier follows what is under the title, not
 how important the page is.
 
-| Tier  | `slab`   | Routes                                                                                            | Ground                                                              | Title                                                                    | Aside              | Padding              |
-| ----- | -------- | ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------------ | ------------------ | -------------------- |
-| Full  | `"full"` | `/about`, `/career`, `/contact`, `/blog`, `/credits`, `/brand`; `/contact/send`, `/blog/page/<n>` | gold                                                                | `text-h1`; `text-h2` on the last two                                     | `.standfirst`      | `pt-head pb-section` |
-| Thin  | `"thin"` | `/contact/sent` and a post's own `.post-slab`                                                     | gold                                                                | `text-post-title`                                                        | `text-post-teaser` | `pt-head pb-section` |
-| Plain | `"none"` | `/privacy`, `/accessibility`, category and tag listings, `/404`                                   | light block; gold block on categories and tags (`plainFill="gold"`) | `text-reading-h1`; `text-h1` on `/404`; `text-h2` on categories and tags | `text-post-teaser` | `pt-head pb-section` |
+| Tier    | `slab`      | Routes                                                                                   | Ground                                                              | Title                                                                    | Aside              | Padding              |
+| ------- | ----------- | ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------------ | ------------------ | -------------------- |
+| Full    | `"full"`    | `/about`, `/career`, `/contact`, `/credits`, `/brand`; `/contact/send`, `/blog/page/<n>` | gold                                                                | `text-h1`; `text-h2` on the last two                                     | `.standfirst`      | `pt-head pb-section` |
+| Compact | `"compact"` | `/blog`                                                                                  | gold                                                                | `text-h1`                                                                | none               | `py-6 lg:py-8`       |
+| Thin    | `"thin"`    | `/contact/sent` and a post's own `.post-slab`                                            | gold                                                                | `text-post-title`                                                        | `text-post-teaser` | `pt-head pb-section` |
+| Plain   | `"none"`    | `/privacy`, `/accessibility`, category and tag listings, `/404`                          | light block; gold block on categories and tags (`plainFill="gold"`) | `text-reading-h1`; `text-h1` on `/404`; `text-h2` on categories and tags | `text-post-teaser` | `pt-head pb-section` |
 
 - **Full:** the opening is a statement and the other half of the composition
   has content.
 - A full slab with a photo keeps `py-section`: the photo is centered in it.
 - **Thin:** one short line and no section headings after it. A 32px thin title
   over 28px panel headings is not a 0.8 step, so a page with panels is never
-  thin. `/blog` is not thin: its featured title is `text-post-card-feature`.
+  thin.
+- **Compact:** a listing index whose title is the whole opening: `/blog`.
+  `.page-hero-compact` (`py-6 lg:py-8`) puts the cards higher; the roundel
+  hangs into the next section's top padding.
 - **Plain:** a document, or a page whose chips and cards say what it is. Takes
   `.reading-layout` in the same change, which sets `.prose h2` to
   `text-post-h2` (40px title over a 28px first heading).
@@ -858,9 +867,10 @@ how important the page is.
 | Variant  | Where                                                        | Title                            | Column                             |
 | -------- | ------------------------------------------------------------ | -------------------------------- | ---------------------------------- |
 | Home     | `/` only                                                     | its own hero, `HeroField.vue`    | its own composition                |
-| Standard | About, Career, Contact, Blog, Credits, Brand, `/404`         | `text-h1`                        | `max-w-page`; 6 of 12 with a photo |
+| Standard | About, Career, Contact, Credits, Brand, `/404`               | `text-h1`                        | `max-w-page`; 6 of 12 with a photo |
 | Reading  | Privacy, Accessibility (`measure="reading"`)                 | `text-reading-h1`                | `max-w-measure`, the prose column  |
-| Compact  | category and tag listings, `/contact/send`, `/blog/page/<n>` | `text-h2`, still the page's `h1` | `max-w-page`                       |
+| Compact  | Blog (`slab="compact"`)                                      | `text-h1`                        | `max-w-page`                       |
+| Small    | category and tag listings, `/contact/send`, `/blog/page/<n>` | `text-h2`, still the page's `h1` | `max-w-page`                       |
 | Thin     | `/contact/sent`                                              | `text-post-title`                | `max-w-page`                       |
 
 A post opens on its article header, not PageHero, but its slab is the thin
@@ -1055,7 +1065,7 @@ Enforced by `tests/post-page.spec.ts`.
 | Inline code | `.prose code`: the mono stack at `--text-code`, on a `surface` fill with `px-1` and no border                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 | Code block  | `.prose pre`: mono, scrolls sideways, a named tab stop while it overflows. In a post, `.code-block` (`src/styles/components/code-block.css`): a `--border-width-thin` `code-edge` frame on `code-fill`, the fence language in a gold label brick on its top edge (`block-gold`, `fill-edge`, 4px in both modes), and a Copy button in its top-right corner, the word beside the icon, named "Copy <language> code", 44px, its ring inside. The code group is named "<language> code"; the label is hidden from assistive technology. The room for the button is kept only with JavaScript (`.js`). A failed copy (no clipboard, or the browser refuses) selects the code and says how to copy it, in `red-text` under the block, on the page ground. No script, no button                                                                                                                                                                                                                                           |
 | Lists       | `mt-6 pl-6`, items `mt-3`, gold markers; a link-only item is 44px tall                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| Blockquote  | `mt-6`, `edge-l border-border`, `pl-6`, its text at weight 900                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| Blockquote  | `mt-6`, `edge-l border-border`, `pl-6`, its text at weight 700                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 | Table       | In a `.table-scroll` box (`mt-6`) that scrolls sideways from 640px, a named tab stop while it overflows; auto layout, words never break from 640px, cells `px-4 py-3` with `hairline` lines in `text`, column headers bold on no fill. Below 640px a post table's rows stack (`.table-stack`; `/brand`'s and any with a spanned cell keep scrolling): the first cell bold as its title, each other value under its column name, and in a two-column table the first value too, in a `text-label` `subtle` label (`aria-hidden`, from `table-stack.mjs`), `hairline` lines between rows and fields, long code breaking anywhere, a word only when it is wider than its cell. Markdown headers get `scope="col"`, a table with row headers is HTML.                                                                                                                                                                                                                                                                   |
 | Fold        | `.module-panel` (`src/plugins/post-fold.mjs`): a module as one panel with a `border` edge. Its h2 is the top bar on `surface`; the Steps toggle (`details.post-fold > summary`, `data-module`) is joined at the bar's right end, `--size-module-toggle` wide and the bar's one-line height, with its own `border` edge on the sides it does not share (color 9; 3:1 in both modes). Named "Steps for Module N", its state in the +/- marker and the native expanded state, 44px tall. Open on load; Close All Modules and Open All Modules buttons shown with JavaScript. The toggle drops below the bar on a panel under 20rem, or when Text Size crowds the bar (`src/scripts/post-folds.ts`); its focus ring sits inside it. Figures in a module keep the body's inset. The panel and toggle keep `--edge` in both modes. Inside a module, code keeps its `code-edge` frame and quotes and rules take `subtle` at `--border-width-thin`, so no gold line runs inside. Nothing folds inside a module. Prints open |
 | Figure      | `mt-8`, wider than the text ([Measure](#measure)), an `.aspect-frame` sized by the file with a 4px `border` ring; caption `mt-4 text-label text-subtle`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
@@ -1093,7 +1103,7 @@ Enforced by `tests/post-page.spec.ts`.
   This Post", around a native `<details>`.
 - Closed below `xl`. From `xl`, `src/scripts/post-contents.ts` opens it and
   follows width changes. Without JavaScript it stays closed.
-- The summary: `text-label` 900 uppercase in `text` (13.51 on `surface`), at
+- The summary: `text-label` 700 in its written case, `--tracking-meta`, in `text` (13.51 on `surface`), at
   least 44px tall, a plus or minus marker hidden from assistive technology.
   On hover the label is cyan (`gold-link` in a block) under a
   `--underline-thin` underline, which clears the next line of a wrapped
@@ -1289,9 +1299,12 @@ Enforced by `tests/nav-current.spec.ts`, `tests/mobile-menu.spec.ts`,
 - An `<aside>` named "Accessibility help" above `<header>`, on the page ground
   in both modes. It scrolls away; the header still sticks.
 - One link, `REPORT_LINK` in `src/lib/nav.ts`: "Report an Accessibility
-  Problem", to Report a Barrier on `/accessibility`, on that page too. Second
+  Problem", to the GitHub issue form (`reportProblemHref` in
+  `src/lib/accessibility-facts.ts`) with Page Address set to the page's
+  canonical URL, or Report a Barrier on `/accessibility` while Public
+  reporting is a placeholder. Same tab, no new window. Second
   in tab order, after the skip link (SC 2.4.1, 3.2.6).
-- `text-label`, `font-black`, `.link` underline in `text` (15.28), cyan on
+- `text-label`, `font-bold`, `.link` underline in `text` (15.28), cyan on
   hover. The link's own box is 44px tall (`min-h-target`). The band is at least 44px
   (`--spacing-target`) and grows as the link wraps at larger text; its
   8px padding keeps the ring inside it, clear of the header.
@@ -1469,17 +1482,47 @@ Enforced by `tests/nav-current.spec.ts`, `tests/mobile-menu.spec.ts`,
   face and 16.43:1 on the light (SC 1.4.11). One glyph is far below the general
   flash area and makes one rise and fall a cycle (SC 2.3.1). The pause control
   freezes it; under reduced motion the script stays unlit.
-- A theme pick sends a copy of the logo mascot onto the theme button and back
-  (`src/scripts/theme-hop-run.ts`, loaded on the first pick, about two
-  seconds). The theme changes first; the copy is `aria-hidden`, takes no
-  pointer, and never starts under reduced motion (`tests/theme-hop.spec.ts`).
-- Typing "kitty" outside a form field, with no modifier key, sends three
-  copies of the logo cat hopping along the window's bottom edge and off the
-  far side (`src/scripts/keyboard-surprises-run.ts`, loaded on the first word,
-  about 2.6 seconds). They are `aria-hidden`, take no pointer and never stop
-  on text. Keyboard Surprises in the Theme menu turns the word off (SC 2.1.4),
+- A theme pick drops a pull cord from under the theme button; a copy of the
+  logo mascot hops over, pulls it and hops home, and the cord goes back up and
+  is removed (`src/scripts/theme-hop-run.ts`, loaded when the menu opens,
+  about 2.5 seconds). The radio and stored choice change at once; the page
+  keeps its old theme until the pull bottoms out, held by an inline script in
+  `BaseLayout.astro` even while the hop loads, at most 2 seconds. Reduced
+  motion, no room, a pick mid-hop, a hidden page or a failed load shows the
+  theme at once. The cord exists only after a pick.
+  Cord and copy are `aria-hidden`, take no pointer, and never start under
+  reduced motion (`tests/theme-hop.spec.ts`).
+- The pancake (`src/scripts/pancake-run.ts`): once on load of `/contact/sent/`,
+  a copy of the logo mascot drops onto a copy of the Send button in the empty
+  side of the card, is pressed flat as the button presses into its shadow,
+  springs back and pops away (2.6s). Both copies are removed after. Without room
+  beside the card text, or with the card below the fold, nothing plays. Under
+  reduced motion nothing happens (`tests/pancake.spec.ts`).
+- Typing "kitty" outside a form field, with no modifier key, plays Look Down
+  (`src/scripts/keyboard-surprises-run.ts`, loaded on the first word, about 4
+  seconds). A `block-gold` block with a `fill-edge` border and hard shadow
+  slides in near the bottom; a copy of the logo cat trots off its end, hangs
+  still for 0.8 seconds, tilts to look down, flips to face out, then drops
+  off the bottom, and the block slides away. Styles are set in the script,
+  so no page CSS grows. Both pieces are `aria-hidden`, take no pointer, never
+  start twice at once and are removed at the end. Keyboard Surprises in the
+  Theme menu turns the word off (SC 2.1.4),
   remembered in local storage; under reduced motion nothing starts
   (`tests/keyboard-surprises.spec.ts`).
+- On the 404 page a burrow opens on the first card's top edge, right of its
+  sticker; a copy of the logo mascot pops out, looks both ways, reads a map,
+  does a double take, shrugs and sinks back, and the hole closes
+  (`src/scripts/wrong-page.ts`, its own file, once per load, about 4.2
+  seconds). It is `aria-hidden`, takes no pointer, never covers text, skips
+  when the gap is too small and never starts under reduced motion
+  (`tests/wrong-page.spec.ts`).
+- Painted Tunnel (`src/scripts/painted-tunnel.ts`): once a page view, when the footer's name band is first fully on screen, a copy of
+  the logo cat paints an arch in the band's free end past the motto, backs
+  up, sprints, goes flat against it and slides off the bottom; the arch fades
+  (4.5s). Never over the motto; skipped where the free end is too narrow and
+  on posts (the mascot below). `aria-hidden`, no pointer, removed after,
+  never under reduced motion, stopped if it switches on
+  (`tests/painted-tunnel.spec.ts`).
 - On a post, the footer mascot (`src/scripts/post-end-mascot.ts`) waits
   below its feet line until the name band is 60% on screen, then pops up
   (600ms) and tilts twice (1.2s), once per page view. Without JavaScript or

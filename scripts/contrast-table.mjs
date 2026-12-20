@@ -99,7 +99,7 @@ const PAIRS = [
   ['text', 'gold', 'never', 'Dark-surface text is never used on gold'],
   ['subtle', 'gold', 'never', 'Dark-surface meta is never used on gold'],
   ['red-text', 'gold', 'never', 'Error text is never used on gold'],
-  ['border', 'gold', 'never', 'A gold area’s outer edge, never inside gold'],
+  ['border', 'gold', 'never', "A gold area's outer edge, never inside gold"],
   ['gold-btn-label', 'gold', 'never', 'Only on the dark button fill'],
   ['cyan', 'red', 'apart', 'A ring never touches a red shadow'],
   ['cyan', 'gold', 'apart', 'A ring never touches a gold shadow or fill'],

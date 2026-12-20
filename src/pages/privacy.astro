@@ -24,7 +24,7 @@ import {
  */
 
 /* Set by hand when the policy text changes; a build date would re-date it on every deploy. */
-const lastUpdated = '2026-11-08';
+const lastUpdated = '2026-12-20';
 
 const CLOUDFLARE_PRIVACY = 'https://www.cloudflare.com/privacypolicy/';
 const CLOUDFLARE_NEL =
@@ -55,10 +55,10 @@ const description = ANALYTICS_ON
       {CONTACT_FORM_ON && (
         <Fragment>
           It stores what you type into the contact form, so that there is
-          something to reply to. Each form submission's request is logged for{' '}
-          {WORKER_LOG_RETENTION_DAYS} days, including your{' '}
-          <Abbr short="IP" long="Internet Protocol" /> address, the internet
-          address of your connection.
+          something to reply to. If the site's own code logs a problem, the
+          entry is kept for {WORKER_LOG_RETENTION_DAYS} days and may include
+          your <Abbr short="IP" long="Internet Protocol" /> address, the
+          internet address of your connection.
         </Fragment>
       )}
     </p>
@@ -121,7 +121,7 @@ const description = ANALYTICS_ON
             <strong>No accounts.</strong> There is nothing to sign up for and
             nothing to log in to.{' '}
             {CONTACT_FORM_ON &&
-              'What the contact form stores, and the log kept of each submission, are described below.'}
+              'What the contact form stores is described below.'}
           </li>
         </ul>
         {ANALYTICS_ON && (
@@ -222,19 +222,17 @@ const description = ANALYTICS_ON
         </p>
 
         <p>
-          Requests that run this site's own code are also logged to this site's
-          Cloudflare account so that problems can be fixed.{' '}
+          Some events are also logged to this site's Cloudflare account so that
+          problems can be fixed: an error in this site's own code
           {CONTACT_FORM_ON &&
-            'In practice, that means sending the contact form.'}{' '}
-          A log entry holds the request and response, which can include your IP
-          address, and your browser and approximate location: city, country and
-          network provider. A <dfn>trace</dfn>, a timed record of the same
-          request, holds its timing and status and the address requested. It
-          also holds your browser and device, approximate location, network
-          provider and the database lookups it ran. Logs and traces are deleted
+            ', a contact form submission it could not handle or treated as spam, and the result of the daily job described below'}
+          . Loading a page is not logged this way unless it causes an error.{' '}
+          {CONTACT_FORM_ON &&
+            'An entry says what happened, never the name, email address or message you typed.'}{' '}
+          Cloudflare may add details of the request, such as your IP address,
+          your browser and your approximate location. Log entries are deleted
           automatically after {WORKER_LOG_RETENTION_DAYS} days and are not
-          stored with your message. Loading a page in a browser is not logged
-          this way.
+          stored with your message.
         </p>
 
         <p>

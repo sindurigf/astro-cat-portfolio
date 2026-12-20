@@ -4,10 +4,11 @@ import {
   HEADER_LINKS,
   HOME_HREF,
   NAV_LINKS,
-  REPORT_LINK,
+  REPORT_LINK_LABEL,
   ariaCurrent,
 } from '../lib/nav';
-import { SITE_NAME } from '../lib/site';
+import { SITE_NAME, requireSite } from '../lib/site';
+import { reportProblemHref } from '../lib/report-link';
 import boxCatLogo from '../assets/box-cat-logo.svg?url';
 import NavList from './NavList.astro';
 import ThemeSwitch from './ThemeSwitch.astro';
@@ -25,6 +26,16 @@ const LOGO_SIZE = { width: 42, height: 48 } as const;
 
 const currentPath = Astro.url.pathname;
 
+const reportHref = reportProblemHref(
+  new URL(
+    currentPath,
+    requireSite(
+      Astro.site,
+      'the report link names the page by its absolute URL.',
+    ),
+  ),
+);
+
 const current = (href: string) => ariaCurrent(currentPath, href);
 ---
 
@@ -41,10 +52,10 @@ const current = (href: string) => ariaCurrent(currentPath, href);
   ></div>
   <div class="report-band-row flex min-h-target items-center justify-end py-2">
     <a
-      href={REPORT_LINK.href}
-      class="link relative inline-flex min-h-target items-center text-label font-black"
+      href={reportHref}
+      class="link relative inline-flex min-h-target items-center text-label font-bold"
     >
-      {REPORT_LINK.label}
+      {REPORT_LINK_LABEL}
     </a>
   </div>
 </aside>
@@ -80,7 +91,7 @@ const current = (href: string) => ariaCurrent(currentPath, href);
         Untracked below xs; under SC 1.4.12 spacing it breaks after the dot.
       */}
       {/* prettier-ignore */}
-      <span class="label min-w-0 text-gold-text max-xs:tracking-normal max-md:sr-only">{wordmarkHead}{wordmarkTail !== undefined && <Fragment><wbr />{wordmarkTail}</Fragment>}</span>
+      <span class="meta min-w-0 text-gold-text max-xs:tracking-normal max-md:sr-only">{wordmarkHead}{wordmarkTail !== undefined && <Fragment><wbr />{wordmarkTail}</Fragment>}</span>
     </a>
 
     {/* Bricks are the 44px target (SC 2.5.5); styles in buttons-nav.css. */}
