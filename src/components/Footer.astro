@@ -6,6 +6,7 @@ import {
   SOCIAL_PROFILES,
   profileLinkName,
 } from '../lib/profiles';
+import { SITE_MAP_PATH } from '../lib/paths';
 import { FIRST_PUBLISHED, MOTTO, REPOSITORY_URL, SITE_NAME } from '../lib/site';
 import boxCatFooter from '../assets/box-cat-footer.svg?url';
 /* Hashed under /_astro/ and cached once, instead of inline on every page. */
@@ -37,6 +38,7 @@ const POLICY_LINKS = [
   { href: '/privacy/', label: 'Privacy' },
   { href: '/credits/', label: 'Credits' },
   { href: '/brand/', label: 'Brand' },
+  { href: SITE_MAP_PATH, label: 'Site Map' },
 ] as const;
 
 const current = (href: string) => ariaCurrent(Astro.url.pathname, href);

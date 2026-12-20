@@ -372,34 +372,34 @@ zoom doubles them (SC 1.4.4); other sizes are `clamp()` tokens; the
 copyright and contents list are fixed, and `text-code` is `max(1rem, 0.92em)`,
 0.92 of the text around it with a 16px floor.
 
-| Token                    | Min px | Max px | Line height | Weight | Use                                   |
-| ------------------------ | ------ | ------ | ----------- | ------ | ------------------------------------- |
-| `text-hero-h1`           | 36     | 88     | 0.94        | 900    | Homepage name only                    |
-| `text-h1`                | 48     | 48     | 0.94        | 700    | Page title                            |
-| `text-reading-h1`        | 40     | 40     | 0.94        | 700    | Privacy, Accessibility title          |
-| `text-h2`                | 28     | 28     | 0.96        | 700    | Section and panel heading             |
-| `text-h3`                | 22     | 22     | 1.1         | 700    | Third-level heading, card title       |
-| `text-display`           | 20     | 32     | 1.1         | 700    | Links, values and stats, not headings |
-| `text-lead`              | 24     | 24     | 1.55        | 400    | Lead; card paragraph                  |
-| `text-post-title`        | 32     | 32     | 1.06        | 700    | Post title, in its own case           |
-| `text-post-title-wide`   | 44     | 44     | 1.06        | 700    | Post title from `sm`                  |
-| `text-post-h2`           | 28     | 28     | 1.02        | 700    | Post section; `.reading-layout`       |
-| `text-post-h3`           | 22     | 22     | 1.15        | 700    | Post subsection, last level           |
-| `text-post-card`         | 24     | 24     | 1.15        | 700    | Post card title (an `h2`)             |
-| `text-post-card-feature` | 28     | 28     | 1.02        | 700    | Featured post card title              |
-| `text-contents`          | 16     | 16     | 1.35        | 400    | A post's contents list                |
-| `text-standfirst`        | 20     | 36     | 1.55        | 400    | Slab aside, `.standfirst`             |
-| `text-post-teaser`       | 21     | 26     | 1.55        | 400    | Post and plain-tier aside             |
-| `text-body`              | 19.96  | 19.96  | 1.62        | 400    | Reading text                          |
-| `text-code`              | 16     | none   | 1.5         | 400    | Code, `--font-mono`; tracks body      |
-| `text-button`            | 16     | 18     | 1.2         | 700    | Buttons; same as `text-label`         |
-| `text-label`             | 16     | 18     | 1.2         | 700    | Labels; 18 to 40rem, 16 at 48rem      |
-| `text-hero-sticker`      | 16     | 20     | 1.02        | 700    | Homepage hero stickers                |
-| `text-menu`              | 34     | 56     | 1           | 700    | Mobile menu links                     |
-| `text-copyright`         | 20     | 20     | 1.2         | 700    | Footer copyright                      |
-| `text-footer-name-fluid` | fills  | fills  | 0.82        | 900    | Footer motto band, sized to its width |
-| `text-section-number`    | 21     | 28     | 1           | 700    | Category glyph tile                   |
-| `text-quote-mark`        | 64     | 144    | 0.75        | 700    | About quote mark                      |
+| Token                    | Min px | Max px | Line height | Weight | Use                                    |
+| ------------------------ | ------ | ------ | ----------- | ------ | -------------------------------------- |
+| `text-hero-h1`           | 36     | 88     | 0.94        | 900    | Homepage name only                     |
+| `text-h1`                | 48     | 48     | 0.94        | 700    | Page title                             |
+| `text-reading-h1`        | 40     | 40     | 0.94        | 700    | Privacy, Accessibility, Site Map title |
+| `text-h2`                | 28     | 28     | 0.96        | 700    | Section and panel heading              |
+| `text-h3`                | 22     | 22     | 1.1         | 700    | Third-level heading, card title        |
+| `text-display`           | 20     | 32     | 1.1         | 700    | Links, values and stats, not headings  |
+| `text-lead`              | 24     | 24     | 1.55        | 400    | Lead; card paragraph                   |
+| `text-post-title`        | 32     | 32     | 1.06        | 700    | Post title, in its own case            |
+| `text-post-title-wide`   | 44     | 44     | 1.06        | 700    | Post title from `sm`                   |
+| `text-post-h2`           | 28     | 28     | 1.02        | 700    | Post section; `.reading-layout`        |
+| `text-post-h3`           | 22     | 22     | 1.15        | 700    | Post subsection, last level            |
+| `text-post-card`         | 24     | 24     | 1.15        | 700    | Post card title (an `h2`)              |
+| `text-post-card-feature` | 28     | 28     | 1.02        | 700    | Featured post card title               |
+| `text-contents`          | 16     | 16     | 1.35        | 400    | A post's contents list                 |
+| `text-standfirst`        | 20     | 36     | 1.55        | 400    | Slab aside, `.standfirst`              |
+| `text-post-teaser`       | 21     | 26     | 1.55        | 400    | Post and plain-tier aside              |
+| `text-body`              | 19.96  | 19.96  | 1.62        | 400    | Reading text                           |
+| `text-code`              | 16     | none   | 1.5         | 400    | Code, `--font-mono`; tracks body       |
+| `text-button`            | 16     | 18     | 1.2         | 700    | Buttons; same as `text-label`          |
+| `text-label`             | 16     | 18     | 1.2         | 700    | Labels; 18 to 40rem, 16 at 48rem       |
+| `text-hero-sticker`      | 16     | 20     | 1.02        | 700    | Homepage hero stickers                 |
+| `text-menu`              | 34     | 56     | 1           | 700    | Mobile menu links                      |
+| `text-copyright`         | 20     | 20     | 1.2         | 700    | Footer copyright                       |
+| `text-footer-name-fluid` | fills  | fills  | 0.82        | 900    | Footer motto band, sized to its width  |
+| `text-section-number`    | 21     | 28     | 1           | 700    | Category glyph tile                    |
+| `text-quote-mark`        | 64     | 144    | 0.75        | 700    | About quote mark                       |
 
 - Lexend, self-hosted from `@fontsource-variable/lexend` (OFL-1.1), family
   `'Lexend Variable'`. Only the latin subset is declared, in the `@font-face`
@@ -440,7 +440,7 @@ copyright and contents list are fixed, and `text-code` is `max(1rem, 0.92em)`,
   `20svh - 2.25rem` on a short one); it is the one heading that follows the
   window, so 2x comes at 500% zoom. The homepage name stays two lines, in every
   layout and at every width (`tests/hero-fit.spec.ts`).
-- `text-reading-h1` is for the Privacy and Accessibility titles only.
+- `text-reading-h1` is for the Privacy, Accessibility and Site Map titles only.
 - Posts use `text-post-*`. Do not raise them to the page scale.
 - The footer motto fills its band by container width (`--text-footer-name-fluid`, `-md`), one word a line below 48rem, one line from 48rem that wraps under SC 1.4.12 text spacing; no rem floor, so a larger default font never pushes it past the band. A fork sets both divisors from its motto.
 - Tracking: `--tracking-heading` -0.05em on h1 and h2, `--tracking-title`
@@ -701,7 +701,7 @@ The grid rule in `scripts/check-tokens.mjs` enforces the grid;
 | Open    | `Section`: `text-h2` heading, optional `.lead` 24px under it, content at `--spacing-head`, `max-w-page` in `.page-gutter`.                                                                                                                                                                                                                                                          |
 | Panel   | `Section panel`: the same box, the whole section in one `.card`, its h2 `text-h2` inside the card.                                                                                                                                                                                                                                                                                  |
 | Listing | Grid of cards, 1 to 3 columns, `--spacing-grid` gaps: blog index, categories, tags, Home's two grids.                                                                                                                                                                                                                                                                               |
-| Reading | One `.prose` column, `max-w-measure` (36rem): Privacy, Accessibility, a post's body.                                                                                                                                                                                                                                                                                                |
+| Reading | One `.prose` column, `max-w-measure` (36rem): Privacy, Accessibility, Site Map, a post's body.                                                                                                                                                                                                                                                                                      |
 | Surface | The gold band (Home, Career, Contact), a `.gold-column`. With the hero slab, the only change of ground.                                                                                                                                                                                                                                                                             |
 | Close   | `CloseRow`, its own band, always last, never nested.                                                                                                                                                                                                                                                                                                                                |
 | Brand   | `BrandFrame`: the sections list (`BrandMenu`, `--container-brand-rail` wide, so the search placeholder shows in full; sticky from `lg` under the header, scrolling inside itself when the screen is shorter than the list, and static under 30rem tall, and a closed details box under `lg`) beside the content. Plain numbered links; the section you jumped to is the gold block. |
@@ -784,20 +784,20 @@ Kept by review: no spec compares instances across pages.
 
 ### Page compositions
 
-| Page                   | Order (type)                                                   |
-| ---------------------- | -------------------------------------------------------------- |
-| Home                   | Hero, Surface, Listing, Listing, Close                         |
-| About                  | Hero, Open, Open, Open, Open, Open, Open, Close                |
-| Career                 | Hero, Panel, Open (with the solid block), Open, Surface, Close |
-| Contact                | Hero, Open, Surface                                            |
-| Contact sent           | Hero, Panel, Close                                             |
-| Credits                | Hero, Open (panels) x3, Close                                  |
-| Privacy, Accessibility | Hero (reading measure), Reading                                |
-| Blog index             | Hero, Listing, Close                                           |
-| Blog category, tag     | Hero, Listing                                                  |
-| Post                   | Article header, Reading (contents box from 1280px), Tags nav   |
-| 404                    | Hero, then the logo cat and Cheshire Cat cards                 |
-| Brand                  | Hero (full), Facts, Brand (sections list), Close               |
+| Page                             | Order (type)                                                   |
+| -------------------------------- | -------------------------------------------------------------- |
+| Home                             | Hero, Surface, Listing, Listing, Close                         |
+| About                            | Hero, Open, Open, Open, Open, Open, Open, Close                |
+| Career                           | Hero, Panel, Open (with the solid block), Open, Surface, Close |
+| Contact                          | Hero, Open, Surface                                            |
+| Contact sent                     | Hero, Panel, Close                                             |
+| Credits                          | Hero, Open (panels) x3, Close                                  |
+| Privacy, Accessibility, Site Map | Hero (reading measure), Reading                                |
+| Blog index                       | Hero, Listing, Close                                           |
+| Blog category, tag               | Hero, Listing                                                  |
+| Post                             | Article header, Reading (contents box from 1280px), Tags nav   |
+| 404                              | Hero, then the logo cat and Cheshire Cat cards                 |
+| Brand                            | Hero (full), Facts, Brand (sections list), Close               |
 
 - About's last Open, Sources, is there only while the sample persona is set.
 - Contact ends on its gold surface, not a closing row: the band is its call to
@@ -843,7 +843,7 @@ how important the page is.
 | Full    | `"full"`    | `/about`, `/career`, `/contact`, `/credits`, `/brand`; `/contact/send`, `/blog/page/<n>` | gold                                                                | `text-h1`; `text-h2` on the last two                                     | `.standfirst`      | `pt-head pb-section` |
 | Compact | `"compact"` | `/blog`                                                                                  | gold                                                                | `text-h1`                                                                | none               | `py-6 lg:py-8`       |
 | Thin    | `"thin"`    | `/contact/sent` and a post's own `.post-slab`                                            | gold                                                                | `text-post-title`                                                        | `text-post-teaser` | `pt-head pb-section` |
-| Plain   | `"none"`    | `/privacy`, `/accessibility`, category and tag listings, `/404`                          | light block; gold block on categories and tags (`plainFill="gold"`) | `text-reading-h1`; `text-h1` on `/404`; `text-h2` on categories and tags | `text-post-teaser` | `pt-head pb-section` |
+| Plain   | `"none"`    | `/privacy`, `/accessibility`, `/site-map`, category and tag listings, `/404`             | light block; gold block on categories and tags (`plainFill="gold"`) | `text-reading-h1`; `text-h1` on `/404`; `text-h2` on categories and tags | `text-post-teaser` | `pt-head pb-section` |
 
 - **Full:** the opening is a statement and the other half of the composition
   has content.
@@ -868,7 +868,7 @@ how important the page is.
 | -------- | ------------------------------------------------------------ | -------------------------------- | ---------------------------------- |
 | Home     | `/` only                                                     | its own hero, `HeroField.vue`    | its own composition                |
 | Standard | About, Career, Contact, Credits, Brand, `/404`               | `text-h1`                        | `max-w-page`; 6 of 12 with a photo |
-| Reading  | Privacy, Accessibility (`measure="reading"`)                 | `text-reading-h1`                | `max-w-measure`, the prose column  |
+| Reading  | Privacy, Accessibility, Site Map (`measure="reading"`)       | `text-reading-h1`                | `max-w-measure`, the prose column  |
 | Compact  | Blog (`slab="compact"`)                                      | `text-h1`                        | `max-w-page`                       |
 | Small    | category and tag listings, `/contact/send`, `/blog/page/<n>` | `text-h2`, still the page's `h1` | `max-w-page`                       |
 | Thin     | `/contact/sent`                                              | `text-post-title`                | `max-w-page`                       |
@@ -1030,7 +1030,7 @@ Enforced by `tests/post-page.spec.ts`.
 ### Measure
 
 - `--container-measure`, 36rem (576px), for the post, its opening, contents
-  and tags, and for Privacy and Accessibility. At most 75 characters per line
+  and tags, and for Privacy, Accessibility and Site Map. At most 75 characters per line
   at the 19.96px body size.
 - In rem, not `ch`: Firefox measures Lexend's `ch` wider than Chromium.
 - `text-reading-h1` is 40px; ACCESSIBILITY breaks at its soft hyphen at

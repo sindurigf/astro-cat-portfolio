@@ -19,6 +19,7 @@ import {
   PRIVACY_PATH,
   SITE_FEED_PATH,
   SITEMAP_PATH,
+  SITE_MAP_PATH,
 } from '../lib/paths';
 import { CV_PATH, PERSON_NAME } from '../lib/profiles';
 import { ANALYTICS_ON } from '../lib/analytics-site';
@@ -79,6 +80,11 @@ const ROUTE_NOTES: { path: string; label: string; note: string }[] = [
     path: CREDITS_PATH,
     label: 'Credits',
     note: 'Who took the photos, and what the site was built and tested with.',
+  },
+  {
+    path: SITE_MAP_PATH,
+    label: 'Site Map',
+    note: 'Every page on this site, grouped by section, with a link to each.',
   },
 ];
 

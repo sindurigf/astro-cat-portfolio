@@ -178,5 +178,10 @@
     "title": "Privacy",
     "photo": null,
     "alt": "Privacy, example.com, beside the example.com logo."
+  },
+  "/site-map": {
+    "title": "Site Map",
+    "photo": null,
+    "alt": "Site Map, example.com, beside the example.com logo."
   }
 }

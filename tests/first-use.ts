@@ -6,6 +6,7 @@ export const FUNCTIONAL_ROUTES = [
   '/brand',
   '/credits',
   '/privacy',
+  '/site-map',
   '/contact',
   '/contact/sent',
   '/404',

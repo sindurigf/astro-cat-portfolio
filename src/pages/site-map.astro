@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import { siteMapSections } from '../lib/site-pages';
+
+const sections = await siteMapSections();
+---
+
+<BaseLayout
+  title="Site Map"
+  description="Every page on this site, grouped by section, with a link to each."
+>
+  <PageHero title="Site Map" measure="reading" slab="none">
+    <p class="standfirst">
+      Every page on this site, grouped by section, with a link to each.
+    </p>
+  </PageHero>
+
+  <section class="reading-layout band py-section">
+    <div class="mx-auto max-w-page">
+      <div class="prose mx-auto max-w-measure">
+        {sections
+          .filter((section) => section.pages.length > 0)
+          .map((section) => (
+            <>
+              <h2>{section.title}</h2>
+              <ul>
+                {section.pages.map((page) => (
+                  <li>
+                    <a href={page.path}>{page.title}</a>
+                  </li>
+                ))}
+              </ul>
+            </>
+          ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
