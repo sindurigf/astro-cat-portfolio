@@ -225,7 +225,7 @@ every size (SC 1.4.6, as /accessibility claims); non-text needs 3.0 (SC
 | `text` #E5E2E1            | `gold` #FFC000         | never      | Dark-surface text is never used on gold                   | n/a   | 1.27  | never used |
 | `subtle` #9EB6C7          | `gold` #FFC000         | never      | Dark-surface meta is never used on gold                   | n/a   | 1.28  | never used |
 | `red-text` #FF8080        | `gold` #FFC000         | never      | Error text is never used on gold                          | n/a   | 1.48  | never used |
-| `border` #FFC000          | `gold` #FFC000         | never      | A gold area’s outer edge, never inside gold               | n/a   | 1.00  | never used |
+| `border` #FFC000          | `gold` #FFC000         | never      | A gold area's outer edge, never inside gold               | n/a   | 1.00  | never used |
 | `gold-btn-label` #FFFFFF  | `gold` #FFC000         | never      | Only on the dark button fill                              | n/a   | 1.64  | never used |
 | `cyan` #00DCFD            | `red` #FF8080          | apart      | A ring never touches a red shadow                         | n/a   | 1.46  | kept apart |
 | `cyan` #00DCFD            | `gold` #FFC000         | apart      | A ring never touches a gold shadow or fill                | n/a   | 1.01  | kept apart |

@@ -151,8 +151,8 @@ export default defineConfig({
      */
     syntaxHighlight: false,
     processor: satteri({
-      /* Real elements, so post-abbr.mjs can see a post's `<abbr>`. */
-      features: { rawHtml: true },
+      /* `rawHtml`: real elements, so post-abbr.mjs can see a post's `<abbr>`. */
+      features: { rawHtml: true, smartPunctuation: { quotes: false } },
       hastPlugins: [
         linkListItem,
         postFigure,
