@@ -2,10 +2,11 @@ import type { AssetsBinding } from './video-range';
 
 /*
  * `no-transform` on pages keeps Cloudflare from compressing them
- * (ARCHITECTURE.md#rules-and-caching), so the Worker gzips the largest itself.
+ * (ARCHITECTURE.md#rules-and-caching), so the Worker gzips these itself.
  * Each path is also in `run_worker_first` in wrangler.jsonc.
  */
 export const COMPRESSED_PAGE_PATHS: ReadonlySet<string> = new Set([
+  '/',
   '/about/',
   '/brand/',
 ]);
