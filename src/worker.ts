@@ -23,7 +23,7 @@ const withSiteHeaders = (response: Response): Response => {
 
 /*
  * Named by `main` in wrangler.jsonc. /videos/* is sliced for byte ranges and
- * the largest pages are gzipped; the cron trigger runs the retention sweep
+ * COMPRESSED_PAGE_PATHS are gzipped; the cron trigger runs the retention sweep
  * /privacy promises, then the resend of failed notifications.
  */
 export default {
