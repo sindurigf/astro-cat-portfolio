@@ -16,20 +16,16 @@
   // Daily retention sweep, not retried on failure. /privacy states the timing.
   "triggers": { "crons": ["17 3 * * *"] },
 
-  // Worker requests only, not static assets; /privacy discloses the contents.
+  // Only what the Worker's code logs: /privacy says page loads are not logged.
   // Set here, not in the dashboard, which a deploy overwrites.
   "observability": {
     "logs": {
       "enabled": true,
       "head_sampling_rate": 1,
-      "invocation_logs": true,
+      "invocation_logs": false,
       "persist": true,
     },
-    "traces": {
-      "enabled": true,
-      "head_sampling_rate": 1,
-      "persist": true,
-    },
+    "traces": { "enabled": false },
   },
 
   // Off: the workers.dev address would be a second copy of the site.
