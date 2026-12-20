@@ -4,6 +4,8 @@ import PageHero from '../components/PageHero.astro';
 import { siteMapSections } from '../lib/site-pages';
 
 const sections = await siteMapSections();
+/* SC 2.5.5: a link alone on its line is outside the inline exception. */
+const LINK_ITEM = 'link inline-flex min-h-target min-w-target items-center';
 ---
 
 <BaseLayout
@@ -12,7 +14,8 @@ const sections = await siteMapSections();
 >
   <PageHero title="Site Map" measure="reading" slab="none">
     <p class="standfirst">
-      Every page on this site, grouped by section, with a link to each.
+      Every page on this site, grouped by section, with a link to each. The
+      footer of every page links here.
     </p>
   </PageHero>
 
@@ -27,7 +30,9 @@ const sections = await siteMapSections();
               <ul>
                 {section.pages.map((page) => (
                   <li>
-                    <a href={page.path}>{page.title}</a>
+                    <a href={page.path} class={LINK_ITEM}>
+                      {page.title}
+                    </a>
                   </li>
                 ))}
               </ul>
