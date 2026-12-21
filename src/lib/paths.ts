@@ -10,6 +10,8 @@ export const REPORT_BARRIER_ID = 'report-a-barrier';
 export const REPORT_BARRIER_HREF = `${ACCESSIBILITY_PATH}#${REPORT_BARRIER_ID}`;
 export const PRIVACY_PATH = '/privacy/';
 export const CREDITS_PATH = '/credits/';
+/* Not `/sitemap/`: SITEMAP_PATH is the XML index for crawlers. */
+export const SITE_MAP_PATH = '/site-map/';
 export const SITEMAP_PATH = '/sitemap-index.xml';
 export const SITE_FEED_PATH = '/rss.xml';
 

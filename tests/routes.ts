@@ -84,6 +84,7 @@ const PAGE_ROUTES = [
   '/privacy',
   '/credits',
   '/brand',
+  '/site-map',
 ];
 
 interface PostSummary {

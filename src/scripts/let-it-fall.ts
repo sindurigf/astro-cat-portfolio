@@ -879,11 +879,43 @@ const drop = (
 
 const FLOAT_VARS = ['--float-x', '--float-y'];
 
+type FloatBox = {
+  left: number;
+  width: number;
+  height: number;
+  perchRoom: number;
+};
+
+/* The first top, from `top` down, where the button and the mascot's perch above it clear every control that stays. */
+const belowStaying = (
+  top: number,
+  { left, width, height, perchRoom }: FloatBox,
+  staying: DOMRect[],
+): number => {
+  const spotAt = (at: number): Spot => ({
+    left: left - SOLID_GAP,
+    right: left + width + SOLID_GAP,
+    top: at - perchRoom - SOLID_GAP,
+    bottom: at + height + SOLID_GAP,
+  });
+  const under = staying
+    .filter((stay) => overlaps(spotAt(top), stay))
+    .map((stay) => stay.bottom + SOLID_GAP + perchRoom);
+  return under.length === 0
+    ? top
+    : belowStaying(
+        Math.max(...under),
+        { left, width, height, perchRoom },
+        staying,
+      );
+};
+
 /*
  * Put It Back rises to the top of the screen, centered, with room above it for
- * the mascot and below any header still stuck there; returns where it ends up.
+ * the mascot, below any header still stuck there and clear of every control that
+ * stays; returns where it ends up.
  */
-const floatButton = (): DOMRect => {
+const floatButton = (staying: DOMRect[]): DOMRect => {
   const from = getComputedStyle(button).transform;
   for (const animation of button.getAnimations()) animation.cancel();
   button.removeAttribute('data-floating');
@@ -907,8 +939,12 @@ const floatButton = (): DOMRect => {
       ? header.getBoundingClientRect().bottom
       : 0;
   const perchRoom = climbHeight() + ringReach();
-  const top = Math.max(0, stuck) + EDGE + perchRoom;
   const left = (document.documentElement.clientWidth - own.width) / 2;
+  const top = belowStaying(
+    Math.max(0, stuck) + EDGE + perchRoom,
+    { left, width: own.width, height: own.height, perchRoom },
+    staying,
+  );
   button.style.setProperty('--float-x', `${left - own.left}px`);
   button.style.setProperty('--float-y', `${top - own.top}px`);
   button.setAttribute('data-floating', '');
@@ -1137,7 +1173,16 @@ const fall = (): void => {
   for (const el of fallen) settleNow(el);
   /* Put It Back rises first, centered at its new label's width: the heap fills the screen below it. */
   button.textContent = LABEL_BACK;
-  const lifted = floatButton();
+  const staying = [...document.querySelectorAll(TARGETS)]
+    .filter(
+      (el) =>
+        el !== button &&
+        onScreen(el) &&
+        el.checkVisibility() &&
+        !fallen.some((block) => block.contains(el)),
+    )
+    .map((el) => el.getBoundingClientRect());
+  const lifted = floatButton(staying);
   const toSpot = ({ left, right, top, bottom }: DOMRect): Spot => ({
     left: left - SOLID_GAP,
     right: right + SOLID_GAP,
@@ -1146,15 +1191,7 @@ const fall = (): void => {
   });
   /* Every control that stays, and the mascot waiting at home, are solid: the heap lands on them, never over them. */
   const solid = [
-    ...[...document.querySelectorAll(TARGETS)]
-      .filter(
-        (el) =>
-          el !== button &&
-          onScreen(el) &&
-          el.checkVisibility() &&
-          !fallen.some((block) => block.contains(el)),
-      )
-      .map((el) => toSpot(el.getBoundingClientRect())),
+    ...staying.map(toSpot),
     ...(mascot && onScreen(mascot)
       ? [toSpot(mascot.getBoundingClientRect())]
       : []),

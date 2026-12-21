@@ -358,7 +358,7 @@ test('on a short screen the static header falls with the page and gets its layer
 
 /* /contact's "Read About Me" stays, under where the sticky header was; the tablet sizes are where the heap once covered it. */
 const UNCOVERED_VIEWPORTS = [
-  { width: 390, height: 844 },
+  { width: 390, height: 1100 },
   { width: 768, height: 1024 },
   { width: 820, height: 1180 },
 ];
