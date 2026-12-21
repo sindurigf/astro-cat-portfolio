@@ -208,10 +208,6 @@
     outline-offset: calc(-1 * var(--focus-width));
   }
 
-  .brand-menu .field-control::placeholder {
-    @apply text-subtle opacity-100;
-  }
-
   .brand-code {
     @apply whitespace-break-spaces border-4 border-border bg-surface p-4 font-mono text-label text-text wrap-anywhere;
 

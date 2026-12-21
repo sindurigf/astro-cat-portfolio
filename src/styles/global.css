@@ -465,7 +465,7 @@
    * track, so the reading column stays centered.
    */
   --container-rail: 18rem;
-  /* /brand's menu: its search placeholder needs 20rem to show in full. */
+  /* /brand's menu: room for its search field and the hint above it. */
   --container-brand-rail: 20rem;
   /*
    * The 80px header slab and 12px above and below it. Fixed px so it
