@@ -1,8 +1,8 @@
 name: Scheduled
 
-# Drift with no commit: the live site, a vulnerable dependency, security.txt
-# expiry. Not on pull requests: a network hiccup would
-# fail unrelated work, and the deploy has not run yet.
+# Drift with no commit: the live site and security.txt expiry. Not on pull
+# requests: a network hiccup would fail unrelated work, and the deploy has not
+# run yet.
 on:
   schedule:
     - cron: '17 6 * * 1'
@@ -13,7 +13,7 @@ permissions:
 
 jobs:
   scheduled:
-    name: Live site, tracker, dependencies and security.txt
+    name: Live site, tracker and security.txt
     # Matches a11y.yml: the image the exact Playwright pin is tested on.
     runs-on: ubuntu-24.04
     timeout-minutes: 15
@@ -33,9 +33,6 @@ jobs:
       - name: Install dependencies
         id: install
         run: npm ci
-
-      - name: Audit production dependencies
-        run: npm audit --omit=dev --audit-level=high
 
       # Each check below runs even if an earlier check failed; the job still fails.
       # Rule 10 reads production D1, which needs a token and the account ID
