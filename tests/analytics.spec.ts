@@ -87,7 +87,10 @@ const openAt = async (
     const response = await route.fetch({
       url: `${policy().origin}${pathname}${search}`,
     });
-    await route.fulfill({ response });
+    const headers = response.headers();
+    // Playwright's WebKit counts a speculative prefetch as a navigation that never ends.
+    delete headers['speculation-rules'];
+    await route.fulfill({ response, headers });
   });
   const sent = await fakeCollector(context);
 
