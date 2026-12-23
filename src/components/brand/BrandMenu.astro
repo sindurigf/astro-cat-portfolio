@@ -40,12 +40,18 @@ import {
           <label class="field-label" for={`menu-filter-${width}`}>
             Search
           </label>
+          <p
+            class="mb-2 text-body text-subtle"
+            id={`menu-filter-hint-${width}`}
+          >
+            Search by token, hex, component or rule.
+          </p>
           <input
             class="field-control"
             id={`menu-filter-${width}`}
             type="search"
             autocomplete="off"
-            placeholder="Token, hex, component, rule"
+            aria-describedby={`menu-filter-hint-${width}`}
             data-menu-filter
           />
           <p
