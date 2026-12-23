@@ -16,6 +16,17 @@ export const CSS_PROPERTY_EXCEPTIONS = new Map();
 export const CLASS_HOOKS = new Map();
 
 /*
+ * `GHSA package` for an advisory with no safe fix, each with its reason. An
+ * entry npm no longer reports fails.
+ */
+export const AUDIT_EXCEPTIONS = new Map([
+  [
+    'GHSA-hmmp-q352-cg4j koa',
+    'the dev-only monocart-reporter loads koa only in its CLI report server, which no script runs.',
+  ],
+]);
+
+/*
  * Each entry names what reads the original. An entry that no longer matches
  * fails.
  */

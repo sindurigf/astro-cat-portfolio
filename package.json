@@ -26,6 +26,7 @@
     "check:wording": "node scripts/check-wording.mjs",
     "check:links": "node scripts/check-links.mjs",
     "check:pins": "node scripts/check-pins.mjs",
+    "check:audit": "node scripts/check-audit.mjs",
     "check:pdf": "node scripts/check-pdf.mjs",
     "check:classes": "node scripts/check-classes.mjs",
     "check:csp": "node scripts/check-csp.mjs",

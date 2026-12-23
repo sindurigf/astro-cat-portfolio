@@ -59,6 +59,7 @@ What happens without the `CONTACT_NOTIFY_TO` secret:
 | `npm run check:wording`        | No third-person name, pronoun or role word for the maintainer, and no em dash, in tracked text outside `WORDING_EXCEPTIONS`; `-- --text <file>` checks one file, as CI does for the pull request title and body |
 | `npm run check:links`          | Relative Markdown links and `#heading` anchors resolve; no link names a gitignored path; no network                                                                                                             |
 | `npm run check:pins`           | Actions pinned by SHA, Docker images by digest, MCP servers to an exact version                                                                                                                                 |
+| `npm run check:audit`          | No npm advisory of any severity, dev packages included, outside `AUDIT_EXCEPTIONS`; needs the network, so `npm run check` leaves it out                                                                         |
 | `npm run check:classes`        | Every class in the built HTML has a CSS rule                                                                                                                                                                    |
 | `npm run check:csp`            | `script-src` and `style-src` in `public/_headers` hash exactly the build's inline blocks; `-- --write` fixes them; needs `npm run build`                                                                        |
 | `npm run check:untransformed`  | No built file is byte-identical to a source image outside `SERVED_AS_IS` in `scripts/check-allow-lists.mjs`                                                                                                     |
@@ -166,9 +167,12 @@ Agents never post that review
   a fork without that content adds some or deletes the test. Content that may
   be absent is asserted absent.
 - `.github/workflows/scheduled.yml` runs weekly, never on pull requests:
-  `npm audit --omit=dev --audit-level=high`, `check:live` and
-  `tests/security-txt.spec.ts`. After a deploy:
+  `check:live` and `tests/security-txt.spec.ts`. After a deploy:
   [DEPLOYMENT.md](DEPLOYMENT.md).
+- `.github/workflows/audit.yml` runs `check:audit` daily, never on pull
+  requests. Fix an advisory with an upgrade or an `overrides` entry. One with no
+  fix goes in `AUDIT_EXCEPTIONS` (`scripts/check-allow-lists.mjs`) with the
+  reason it is not reachable.
 - Three accessibility engines run: axe (`tests/a11y.spec.ts`), AccessLint
   (`tests/accesslint.spec.ts`) and HTML_CodeSniffer (`tests/htmlcs.spec.ts`);
   their coverage is in
