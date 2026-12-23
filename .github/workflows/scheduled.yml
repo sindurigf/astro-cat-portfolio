@@ -46,6 +46,10 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
           CHECK_LIVE_SKIP_D1: ${{ (secrets.CLOUDFLARE_API_TOKEN == '' || vars.CLOUDFLARE_ACCOUNT_ID == '') && '1' || '' }}
 
+      - name: Measure the live home page's loading speed
+        if: ${{ !cancelled() && steps.install.outcome == 'success' && vars.CHECK_LIVE == '1' }}
+        run: npm run check:live:speed
+
       - name: Check security.txt has not lapsed
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: npx playwright test tests/security-txt.spec.ts --project=node
