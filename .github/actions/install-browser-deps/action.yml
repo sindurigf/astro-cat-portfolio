@@ -40,7 +40,9 @@ runs:
         BROWSERS: ${{ inputs.browsers }}
       run: |
         # A try cut off mid-unpack leaves packages that make the next apt call fail.
+        # dpkg outlives a killed apt and holds the lock: wait, then kill it.
         repair_dpkg() {
+          timeout 1m bash -c 'while pgrep -x dpkg > /dev/null; do sleep 1; done' || sudo pkill -KILL -x dpkg || true
           sudo dpkg --configure -a || true
           sudo timeout --kill-after=30s 5m apt-get -f install -y || true
         }
