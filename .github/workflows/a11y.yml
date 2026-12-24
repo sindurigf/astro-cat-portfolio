@@ -50,7 +50,7 @@ jobs:
   checks:
     name: Conventions, build, typecheck, format and contact endpoint
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 45
 
     steps:
       - name: Check out
@@ -158,7 +158,7 @@ jobs:
 
       # Chromium only, for the contact error pages; the rest is HTTP.
       - name: Install Chromium
-        timeout-minutes: 12
+        timeout-minutes: 40
         uses: ./.github/actions/install-browser-deps
         with:
           browsers: chromium
@@ -177,8 +177,8 @@ jobs:
     name: Playwright (${{ matrix.shard }}/${{ strategy.job-total }})
     # Not ubuntu-latest: WebKit needs ICU 74, which only 24.04 has.
     runs-on: ubuntu-24.04
-    # Above the slowest shard's run time, so only a hung run hits it.
-    timeout-minutes: 30
+    # Above a 40-minute install plus the slowest shard's tests.
+    timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:
@@ -229,7 +229,7 @@ jobs:
         id: image
         run: echo "version=$ImageVersion" >> "$GITHUB_OUTPUT"
 
-      # install-deps downloads about 125 MB from an apt mirror that sometimes
+      # install-deps downloads about 220 MB from an apt mirror that sometimes
       # crawls at under 300 kB/s. A restore from an older runner image still
       # saves most of it; apt fetches what is missing. Only pushes to main save,
       # so a pull request cannot write a cache that main restores.
@@ -253,7 +253,7 @@ jobs:
 
       # WebKit runs here; locally it needs `npm run test:webkit` (Docker).
       - name: Install Playwright browsers
-        timeout-minutes: 12
+        timeout-minutes: 40
         uses: ./.github/actions/install-browser-deps
         with:
           browsers: chromium firefox webkit
@@ -310,7 +310,7 @@ jobs:
   demo:
     name: Demo build (NOINDEX, SITE_URL, CONTACT_FORM=none)
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 45
 
     steps:
       - name: Check out
@@ -359,7 +359,7 @@ jobs:
           key: ${{ runner.os }}-apt-debs-${{ steps.playwright.outputs.version }}-${{ steps.image.outputs.version }}
 
       - name: Install Chromium
-        timeout-minutes: 12
+        timeout-minutes: 40
         uses: ./.github/actions/install-browser-deps
         with:
           browsers: chromium
