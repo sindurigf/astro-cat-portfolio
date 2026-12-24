@@ -100,6 +100,7 @@
    * Set by src/scripts/failed-frame.ts: the image fades (`opacity` keeps it in
    * the a11y tree) and its alt copy reads on `surface` (13.51), clamped to
    * `--alt-lines`. Inset, not padded: overflow clips at the padding edge.
+   * No `text-pretty`: WebKit 27 lays out a line past the clamp with it.
    */
   .aspect-frame[data-failed] > img,
   .aspect-frame[data-failed] > picture > img {
@@ -107,7 +108,7 @@
   }
 
   .aspect-frame-alt {
-    @apply absolute inset-x-4 top-4 overflow-hidden text-body text-text text-pretty;
+    @apply absolute inset-x-4 top-4 overflow-hidden text-body text-text;
 
     display: -webkit-box;
     -webkit-box-orient: vertical;
