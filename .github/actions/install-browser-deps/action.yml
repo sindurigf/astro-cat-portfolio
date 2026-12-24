@@ -32,17 +32,26 @@ runs:
 
     # A slow or unreachable apt mirror can stall a try: each is cut off and
     # retried once. Root `timeout` can kill a stuck apt and free the dpkg lock.
+    # apt keeps finished downloads, so the second try resumes the first.
     - name: Install deps and browsers
       shell: bash
       env:
         DPKG_RESULT: ${{ steps.dpkg.outputs.result }}
         BROWSERS: ${{ inputs.browsers }}
       run: |
+        # A try cut off mid-unpack leaves packages that make the next apt call fail.
+        # dpkg outlives a killed apt and holds the lock: wait, then kill it.
+        repair_dpkg() {
+          timeout 1m bash -c 'while pgrep -x dpkg > /dev/null; do sleep 1; done' || sudo pkill -KILL -x dpkg || true
+          sudo dpkg --configure -a || true
+          sudo timeout --kill-after=30s 5m apt-get -f install -y || true
+        }
         retry() {
-          for attempt in 1 2; do
-            "$@" && return 0
-            echo "::warning::$* failed or stalled (try $attempt)"
-          done
+          "$@" && return 0
+          echo "::warning::$* failed or stalled (try 1)"
+          repair_dpkg
+          "$@" && return 0
+          echo "::warning::$* failed or stalled (try 2)"
           return 1
         }
         read -ra browsers <<< "$BROWSERS"
@@ -52,6 +61,6 @@ runs:
           retry sudo timeout --kill-after=30s 5m apt-get -f install -y
         fi
         if [ "$DPKG_RESULT" != dpkg ]; then
-          retry sudo env "PATH=$PATH" timeout --kill-after=30s 5m node_modules/.bin/playwright install-deps "${browsers[@]}"
+          retry sudo env "PATH=$PATH" timeout --kill-after=30s 15m node_modules/.bin/playwright install-deps "${browsers[@]}"
         fi
         retry timeout --kill-after=30s 5m node_modules/.bin/playwright install "${browsers[@]}"
