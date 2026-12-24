@@ -53,16 +53,20 @@ npm run build && npx wrangler deploy --dry-run
 - Run `npm run check:live` and `npm run check:live:console`. The live check
   compares the deployed headers, redirects and dashboard-dependent behavior
   with this repository. The console check stubs Plausible, so it counts no visits.
-- To run `check:live` weekly from `.github/workflows/scheduled.yml`, set the
-  repository variable `CHECK_LIVE` to `1`.
+- To run `check:live` and `check:live:speed` weekly from
+  `.github/workflows/scheduled.yml`, set the repository variable `CHECK_LIVE`
+  to `1`.
 - After a change to the hero or to what a page loads, run Lighthouse (mobile:
   412px, 4x CPU, Slow 4G) 5 times on the home page and the changed page, and
   note the median LCP and Total Blocking Time. For a changed control, also note
   INP from a timespan run that uses it. The bar is Google's
   [good](https://web.dev/articles/vitals) line: LCP 2500 ms, INP 200 ms.
-  `tests/performance.spec.ts` covers
-  script and CSS bytes and layout shift; load time depends on the runner, so CI
-  does not test it.
+- `npm run check:live:speed` fails when the median LCP of 5 home page loads is
+  over 2500 ms. Run it again before acting on a failure: timing varies on shared
+  runners, so no pull request runs it. On pull requests
+  `tests/performance.spec.ts` covers script and CSS bytes and layout shift.
+- Compare Lighthouse times only between runs of the same Lighthouse version: a
+  release can change how it simulates a slow phone.
 
 ## Run a demo
 
