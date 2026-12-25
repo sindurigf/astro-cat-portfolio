@@ -67,12 +67,13 @@ const current = (href: string) => ariaCurrent(currentPath, href);
       The desktop nav has no Home item, so this link carries aria-current on `/`.
       aria-label repeats the wordmark exactly (SC 2.5.3): the <wbr> below makes
       Chromium compute "example. com". `justify-self-start` stops it stretching.
+      From `lg` it keeps its width, so a Text Size the row cannot hold scrolls sideways and is taken back.
     */}
     <a
       href={HOME_HREF}
       aria-label={SITE_NAME}
       aria-current={current(HOME_HREF)}
-      class="logo-link flex min-w-0 items-center gap-4 max-xs:gap-2 lg:justify-self-start"
+      class="logo-link flex min-w-0 items-center gap-4 max-xs:gap-2 lg:min-w-auto lg:justify-self-start"
     >
       <span class="logo-tile mark-throw mark-throw-logo flex w-11 shrink-0 justify-center rotate-3">
         {/* alt="": the link's aria-label names it. */}
