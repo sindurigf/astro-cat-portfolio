@@ -1,4 +1,5 @@
 import { expect, test } from './test';
+import { NO_WEBKIT } from './tags';
 
 /** The burrow gag on the 404 page (src/scripts/wrong-page.ts): decoration only. */
 const ROUTE = '/no-such-wrong-page';
@@ -40,4 +41,27 @@ test.describe('wrong page gag', () => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await expect(page.locator(SCENE)).toHaveCount(0, { timeout: 500 });
   });
+
+  test(
+    'the map takes the system colors in forced colors',
+    NO_WEBKIT,
+    async ({ page }) => {
+      await page.emulateMedia({
+        forcedColors: 'active',
+        reducedMotion: 'no-preference',
+      });
+      await page.goto(ROUTE);
+      const map = page.locator(`${SCENE} svg`);
+      await expect(map).toHaveCount(1);
+      const optedOut = await map.evaluate((art) =>
+        [art, ...art.querySelectorAll('*')]
+          .filter((part) => getComputedStyle(part).forcedColorAdjust !== 'auto')
+          .map((part) => part.tagName),
+      );
+      expect(
+        optedOut,
+        'map parts keep their own colors in forced colors',
+      ).toEqual([]);
+    },
+  );
 });
