@@ -26,13 +26,14 @@
 
   /*
    * Invalid by shape, not only color (SC 1.4.1: red and `border` look alike
-   * in luminance): a 4px inset ring inside the 6px edge.
+   * in luminance): a 4px inset ring inside the 6px edge. Red is under 4.5:1 on
+   * `surface`, so the field takes the page ground.
    */
   .field-control[aria-invalid='true'] {
-    @apply border-red inset-shadow-invalid;
+    @apply border-red bg-background inset-shadow-invalid;
   }
 
-  /* In a block the field shares the block's fill, so only its ink edge passes 3:1 (red on gold is 1.48); the ring inside it is ink. */
+  /* In a block the field shares the block's fill, so only its ink edge passes 3:1 (red on gold is 2.82); the ring inside it is ink. */
   :is(.card, .plain-slab, .post-contents):not(
       .surface-gold,
       .surface-gold *,
@@ -42,19 +43,27 @@
     @apply border-border;
   }
 
+  /* A light box of its own: the error red reads on a light fill only. */
   .field-error {
-    @apply mt-3 text-body text-red-text;
+    @apply mt-3 bg-error-fill px-4 py-3 text-body text-red-text;
   }
 
   /* Decoration beside the words: empty alt text. */
   .field-error::before {
     content: '\2715\00a0' / '';
-    @apply font-bold;
+    @apply font-bold text-error-mark;
   }
 
   /* Takes focus on render. */
   .error-summary {
-    @apply mt-8 edge border-red bg-surface p-6;
+    --color-text: var(--color-block-ink);
+
+    @apply mt-8 edge border-red bg-error-fill p-6 text-text;
+  }
+
+  /* Cyan is 1.29 on the light box, so hover and focus inside it are ink, as in a block. */
+  .error-summary > * {
+    --color-cyan: var(--color-gold-link);
   }
 
   .error-summary a {

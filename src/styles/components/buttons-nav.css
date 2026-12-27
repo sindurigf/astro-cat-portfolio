@@ -1,7 +1,7 @@
 @layer components {
   /* A label with no break opportunity, like an email address, still reflows (SC 1.4.10). */
   .btn-primary {
-    @apply lift-control inline-block border-4 border-text bg-block-gold px-8 py-4
+    @apply lift-control inline-block border-4 border-fill-edge bg-block-gold px-8 py-4
       text-button font-bold uppercase tracking-label text-gold-text
       shadow-hard-red-4 wrap-anywhere max-w-full;
   }
@@ -21,7 +21,7 @@
 
   /* A light block: quieter than the gold primary, in the same block language. */
   .btn-secondary {
-    @apply lift-control inline-block border-4 border-block-ink bg-block-light px-8
+    @apply lift-control inline-block border-4 border-fill-edge bg-block-light px-8
       py-4 text-button font-bold uppercase tracking-label text-block-ink
       shadow-hard-red-4 wrap-anywhere max-w-full;
   }
@@ -53,7 +53,7 @@
   /* The menu's bricks; the header's joined bricks share their row's throw and hold still. */
   .press-brick {
     --press-throw: var(--brick-throw);
-    --press-throw-color: var(--color-text);
+    --press-throw-color: var(--color-red);
   }
 
   /*
@@ -214,12 +214,12 @@
   }
 
   /*
-   * Gold tile edged in `text`, the line color of whatever it sits on. Hidden
+   * Gold tile with the edge of every gold fill. Hidden
    * without data-theme, which the head script always sets when JavaScript runs.
    */
   .theme-switch {
     @apply relative grid size-target shrink-0 cursor-pointer place-items-center
-      border-4 border-text;
+      border-4 border-fill-edge;
 
     background-color: var(--solid-fill, var(--color-block-gold));
     color: var(--solid-label, var(--color-gold-text));
@@ -295,14 +295,8 @@
 
   /* Solid bricks may rest in the link hover's fill, so the bar can give them their own. */
   :is(.theme-switch, .nav-cta):not([aria-current]):hover {
-    background-color: var(
-      --solid-hover-fill,
-      var(--hover-fill, var(--color-cyan))
-    );
-    color: var(
-      --solid-hover-label,
-      var(--hover-label, var(--color-background))
-    );
+    background-color: var(--hover-fill, var(--color-cyan));
+    color: var(--hover-label, var(--color-background));
   }
 
   /* The glyph is the theme in use: a moon while dark, a sun while light. */
@@ -356,23 +350,23 @@
   }
 
   /*
-   * A gold slab on dark, a cyan one on light (light-mode.css), thrown like a
-   * card. Link bricks take the page's ground and text, edged in ink; the solid
-   * bricks are ink, and the current link carries a gold underline.
+   * A gold slab on dark, a green one on light, thrown like a card. Link bricks
+   * take the page's ground and text; the solid bricks are ink in both modes. The
+   * current brick swaps its fill and label and carries an underline.
    */
   .header-slab {
     --slab-fill: var(--color-block-gold);
-    /* The logo's and the call to action's throw: red is 1.48 on gold, so ink. */
-    --slab-mark: var(--color-block-ink);
-    --brick-edge: var(--color-block-ink);
+    /* The logo's and the call to action's throw: red is 2.82 on gold, so the block edge. */
+    --slab-mark: var(--color-fill-edge);
+    --brick-edge: var(--color-fill-edge);
     --brick-fill: var(--page-ground);
     --brick-label: var(--page-text);
     --solid-fill: var(--color-block-ink);
     --solid-label: var(--color-block-light);
-    --current-mark: inset 0 calc(var(--underline-thick) * -1) 0
-      var(--color-block-gold);
+    --current-mark: inset 0 calc(var(--underline-thick) * -1) 0 currentColor;
     --menu-fill: var(--solid-fill);
     --menu-label: var(--solid-label);
+    --menu-ring: var(--solid-label);
     --logo-name: var(--color-block-ink);
     --logo-ring: var(--color-gold-link);
     --color-background: var(--slab-fill);
@@ -381,10 +375,10 @@
     --hover-fill: var(--dark-cyan);
     --hover-label: var(--color-gold-text);
     --shadow-brick: var(--brick-throw) var(--brick-throw) 0
-      var(--color-block-ink);
+      var(--color-fill-edge);
     --cta-shadow: var(--brick-throw) var(--brick-throw) 0 var(--slab-mark);
 
-    border: var(--block-edge) solid var(--slab-edge, var(--slab-fill));
+    border: var(--block-edge) solid var(--slab-fill);
     background-color: var(--slab-fill);
 
     @apply px-4 shadow-hard-red-object sm:px-6;
@@ -405,18 +399,16 @@
     --color-background: var(--page-ground);
     --color-text: var(--page-text);
     --color-cyan: var(--page-cyan);
-    /* Unset, so hovers fall back to the page's cyan and ground, and bricks to gold. */
+    /* Unset, so hovers fall back to the page's cyan and ground, and bricks to their own colors. */
     --hover-fill: initial;
     --hover-label: initial;
-    --solid-hover-fill: initial;
-    --solid-hover-label: initial;
     --brick-edge: initial;
     --brick-fill: initial;
     --brick-label: initial;
     --solid-fill: initial;
     --solid-label: initial;
     --current-mark: initial;
-    --shadow-brick: var(--brick-throw) var(--brick-throw) 0 var(--page-text);
+    --shadow-brick: var(--brick-throw) var(--brick-throw) 0 var(--color-red);
   }
 
   /* Rings drawn inside the brick, on its own fill, so they never cross the next one. */
@@ -465,8 +457,12 @@
       }
     }
 
-    & :is(.nav-cta, .theme-switch, .menu-brick, [aria-current]):focus-visible {
+    & :is(.nav-cta, .theme-switch, .menu-brick):focus-visible {
       outline-color: var(--solid-label, var(--color-gold-text));
+    }
+
+    & [aria-current]:focus-visible {
+      outline-color: currentColor;
     }
 
     /* A hovered ring takes the hover label's ink; a current brick has no hover fill. */
@@ -475,10 +471,7 @@
     }
 
     & :is(.theme-switch, .menu-brick):focus-visible:hover {
-      outline-color: var(
-        --solid-hover-label,
-        var(--hover-label, var(--color-background))
-      );
+      outline-color: var(--hover-label, var(--color-background));
     }
   }
 
@@ -487,13 +480,10 @@
     position: relative;
     z-index: 1;
     outline-offset: calc(-1 * (var(--block-edge) + var(--focus-gap)));
-    outline-color: var(--solid-label, var(--color-gold-text));
+    outline-color: currentColor;
 
     &:hover:not([aria-current]) {
-      outline-color: var(
-        --solid-hover-label,
-        var(--hover-label, var(--color-background))
-      );
+      outline-color: var(--hover-label, var(--color-background));
     }
   }
 
@@ -501,31 +491,29 @@
   .menu-brick {
     --color-text: var(--menu-label);
 
-    @apply border-block-ink;
+    @apply border-fill-edge;
 
     background-color: var(--menu-fill);
   }
 
-  .menu-brick:hover {
-    --color-text: var(
-      --solid-hover-label,
-      var(--hover-label, var(--color-background))
-    );
-
-    background-color: var(
-      --solid-hover-fill,
-      var(--hover-fill, var(--color-cyan))
-    );
+  .header-bricks .menu-brick:focus-visible:not(:hover) {
+    outline-color: var(--menu-ring);
   }
 
-  /* Nav and menu links: bricks edged in `text`. tests/edge-contrast.spec.ts. */
-  .nav-sticker {
-    @apply flex min-h-target items-center border-4 bg-background px-2 text-label
-      font-bold uppercase tracking-label text-text lg:px-4;
+  .menu-brick:hover {
+    --color-text: var(--hover-label, var(--color-background));
 
-    border-color: var(--brick-edge, var(--color-text));
-    background-color: var(--brick-fill, var(--color-background));
-    color: var(--brick-label, var(--color-text));
+    background-color: var(--hover-fill, var(--color-cyan));
+  }
+
+  /* Nav and menu links: bricks with the block edge. tests/edge-contrast.spec.ts. */
+  .nav-sticker {
+    @apply flex min-h-target items-center border-4 px-2 text-label
+      font-bold uppercase tracking-label lg:px-4;
+
+    border-color: var(--brick-edge, var(--color-fill-edge));
+    background-color: var(--brick-fill, var(--color-brick));
+    color: var(--brick-label, var(--color-block-ink));
   }
 
   /* The ring takes the label's color, so it reads on whichever fill the brick has. */
@@ -542,10 +530,10 @@
   }
 
   .nav-sticker[aria-current] {
-    @apply border-text;
+    @apply border-fill-edge;
 
-    background-color: var(--solid-fill, var(--color-block-gold));
-    color: var(--solid-label, var(--color-gold-text));
+    background-color: var(--brick-label, var(--color-block-gold));
+    color: var(--brick-fill, var(--color-gold-text));
     box-shadow: var(--current-mark, var(--inset-shadow-current));
   }
 
@@ -563,7 +551,7 @@
    * so source order settles `box-shadow`.
    */
   .nav-cta {
-    @apply border-4 border-text text-label font-bold uppercase tracking-label;
+    @apply border-4 border-fill-edge text-label font-bold uppercase tracking-label;
 
     background-color: var(--solid-fill, var(--color-block-gold));
     color: var(--solid-label, var(--color-gold-text));
@@ -573,7 +561,7 @@
   .mobile-menu-dialog :is(.nav-cta, .btn-secondary) {
     --lift: var(--brick-throw);
 
-    @apply border-text;
+    @apply border-fill-edge;
 
     box-shadow: var(--shadow-brick);
   }
@@ -581,6 +569,8 @@
   .nav-cta[aria-current] {
     --lift: 0px;
 
+    background-color: var(--solid-label, var(--color-block-gold));
+    color: var(--solid-fill, var(--color-gold-text));
     box-shadow: var(--current-mark, var(--inset-shadow-current));
   }
 

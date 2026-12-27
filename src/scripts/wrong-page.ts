@@ -142,8 +142,8 @@ const drawMap = (width: number, height: number): HTMLDivElement => {
   const map = part({
     width: `${width}px`,
     height: `${height}px`,
-    background: 'var(--color-block-light)',
-    border: 'var(--border-width-thin) solid var(--color-block-ink)',
+    background: 'var(--color-light-ground)',
+    border: 'var(--border-width-thin) solid var(--color-light-ink)',
   });
   const art = svg(
     'svg',
@@ -162,7 +162,7 @@ const drawMap = (width: number, height: number): HTMLDivElement => {
         d: `M${x} 0 V${MAP_H}`,
       },
       {
-        stroke: 'var(--color-block-ink)',
+        stroke: 'var(--color-light-ink)',
         'stroke-width': '0.8',
         opacity: '0.35',
       },
@@ -178,7 +178,7 @@ const drawMap = (width: number, height: number): HTMLDivElement => {
         'stroke-dasharray': ROUTE_DASH,
         'stroke-linecap': 'round',
       },
-      { stroke: 'var(--color-light-red-text)', 'stroke-width': '2.2' },
+      { stroke: 'var(--color-light-red)', 'stroke-width': '2.2' },
     ),
     svg(
       'circle',
@@ -187,7 +187,7 @@ const drawMap = (width: number, height: number): HTMLDivElement => {
         cy: '8',
         r: '2.6',
       },
-      { fill: 'var(--color-light-red-text)' },
+      { fill: 'var(--color-light-red)' },
     ),
   );
   map.append(art);
@@ -252,7 +252,7 @@ const play = async (): Promise<void> => {
     width: `${HOLE_WIDTH}px`,
     height: `${HOLE_HEIGHT}px`,
     borderRadius: '50%',
-    background: 'var(--color-block-ink)',
+    background: 'var(--color-light-ink)',
     border: 'var(--border-width-thin) solid var(--color-text)',
   });
   /* Clipped at the hole's centre line, so the mascot rises out of it. */

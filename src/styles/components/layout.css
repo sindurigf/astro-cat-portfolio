@@ -244,7 +244,7 @@
       );
     padding-inline: 0;
     border-width: var(--block-edge);
-    border-color: var(--color-block-ink);
+    border-color: var(--color-fill-edge);
 
     /*
      * The utility, not `var(--shadow-hard-red-object)`: the token resolves on

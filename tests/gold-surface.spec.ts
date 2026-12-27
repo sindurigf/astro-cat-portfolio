@@ -76,7 +76,7 @@ type GoldWalk = {
 };
 
 /**
- * `.btn-primary` on the slab is a 1.00:1 fill whose label still passes at 16.32, so no text
+ * `.btn-primary` on the slab is a 1.00:1 fill whose label still passes at 12.78, so no text
  * rule (nor AccessLint at AAA) sees it. Walks every slab section on the route.
  */
 const walkGoldSections = (page: Page) =>

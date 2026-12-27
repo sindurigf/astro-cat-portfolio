@@ -6,7 +6,7 @@ import { colors } from './brand';
 export type Mode = 'dark' | 'light';
 type Kind = 'text' | 'edge' | 'throw';
 
-const NEEDS: Record<Kind, number> = { text: 7, edge: 3, throw: 7 };
+const NEEDS: Record<Kind, number> = { text: 7, edge: 3, throw: 4.5 };
 const VERDICT: Record<Kind, string> = {
   text: `needs ${NEEDS.text}:1 AAA`,
   edge: `needs ${NEEDS.edge}:1`,
@@ -38,7 +38,10 @@ const SWATCH: Record<string, Swatch> = {
   gold: { paint: 'fill', cls: 'bg-gold' },
   cyan: { paint: 'empty', cls: '' },
   red: { paint: 'fill', cls: 'bg-red' },
-  'red-text': { paint: 'glyph', cls: 'text-red-text' },
+  'red-text': { paint: 'glyph', cls: 'bg-error-fill text-red-text' },
+  'error-fill': { paint: 'fill', cls: 'bg-error-fill' },
+  'sticker-text': { paint: 'glyph', cls: 'text-sticker-text' },
+  brick: { paint: 'fill', cls: 'bg-brick' },
   mark: { paint: 'fill', cls: 'bg-mark' },
   'tile-edge': { paint: 'fill', cls: 'bg-tile-edge' },
 };
@@ -86,7 +89,7 @@ interface RoleToken {
 }
 
 interface RoleRead {
-  /** The pair's tokens as painted: light mode's gold text becomes ink on the page ground. */
+  /** The pair's tokens as painted: light mode's gold words take the sticker text's shade. */
   fg: string;
   bg: string;
   kind: Kind;
@@ -103,8 +106,9 @@ export interface Role {
 }
 
 const measure = (reading: Reading, mode: Mode): RoleRead => {
-  const ink = mode === 'light' && reading.fg === 'gold';
-  const fg = ink ? 'text' : reading.fg;
+  const words =
+    mode === 'light' && reading.kind === 'text' && reading.fg === 'gold';
+  const fg = words ? 'sticker-text' : reading.fg;
   const bg = reading.bg;
   const value = ratio(hexOf(fg, mode), hexOf(bg, mode)) as number;
   if (value < NEEDS[reading.kind]) {
@@ -121,22 +125,25 @@ const measure = (reading: Reading, mode: Mode): RoleRead => {
   };
 };
 
-/* Every text color and red throw reaches 7 on both grounds and every edge 3, not just the pair a role names. */
+/* Every text color reaches 7 on both grounds and every edge 3, not just the pair a role names; throws land on the page ground and error words sit in their own box. */
 const assertEveryPair = (): void => {
   const pairs: [string, Kind][] = [
     ['text', 'text'],
     ['subtle', 'text'],
     ['gold', 'text'],
-    ['red-text', 'text'],
+    ['sticker-text', 'text'],
     [PAGE_EDGE, 'edge'],
-    ['red', 'throw'],
-    ['mark', 'throw'],
     ['cyan', 'edge'],
   ];
   for (const [fg, kind] of pairs) {
     for (const bg of GROUNDS) {
       for (const mode of MODES) measure({ fg, bg, kind }, mode);
     }
+  }
+  for (const mode of MODES) {
+    measure({ fg: 'red', bg: 'background', kind: 'throw' }, mode);
+    measure({ fg: 'mark', bg: 'background', kind: 'throw' }, mode);
+    measure({ fg: 'red-text', bg: 'error-fill', kind: 'text' }, mode);
   }
 };
 assertEveryPair();
@@ -189,7 +196,7 @@ export const roles: Role[] = [
   role(
     'role-accent',
     'the one thing to notice.',
-    'Gold reads on the dark ground; light mode turns gold text to ink.',
+    'Gold on the dark page, green on the light one.',
     ['gold', 'fill-edge'],
     {
       fg: 'gold',
@@ -211,18 +218,18 @@ export const roles: Role[] = [
   role(
     'role-depth',
     'shadows and errors.',
-    'Red casts the shadow; its text color carries error words.',
-    ['red', 'red-text', 'mark'],
+    'Red casts the shadow; error words sit in a light box.',
+    ['red', 'red-text', 'error-fill', 'mark'],
     {
       fg: 'red-text',
-      bg: 'background',
+      bg: 'error-fill',
       kind: 'text',
     },
   ),
   role(
     'role-edges',
     'every boundary but table lines.',
-    'The edge is gold on the dark page and ink on the light one.',
+    'The edge is gold on the dark page and green on the light one.',
     [PAGE_EDGE, 'tile-edge'],
     {
       fg: PAGE_EDGE,

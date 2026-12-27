@@ -101,7 +101,7 @@ export const contrast = contrastRows(tokens).map((row) => ({
 
 /*
  * Light mode's pairings on its ground: the tokens STYLEGUIDE "Light mode"
- * tabulates, measured through light-mode.css. Gold text turns ink by a class,
+ * tabulates, measured through light-mode.css. Gold text turns green by a class,
  * not a token, so that row has no pair here.
  */
 const LIGHT_GROUND = 'background';

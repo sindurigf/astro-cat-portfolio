@@ -54,7 +54,7 @@ out its link.
 
 | Criterion                            | What we do                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 | ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1.4.6 Contrast (Enhanced)            | Every text token at rest clears 7:1 on every ground it is used on, dark, light and gold. `red` is never text; `red-text` is. Ratios: [contrast table](docs/STYLEGUIDE.md#contrast). Under the pointer, sampled controls on every route are hovered and their text measured at 7:1, large text included: dark mode across header, main and footer (`tests/states.spec.ts`), light mode in `<main>` (`tests/light-mode.spec.ts`).                                                                                                                                                                                                                                                                 |
+| 1.4.6 Contrast (Enhanced)            | Every text token at rest clears 7:1 on every ground it is used on, dark, light and gold. `red` is never text; `red-text` is, in its own light box in dark mode. Ratios: [contrast table](docs/STYLEGUIDE.md#contrast). Under the pointer, sampled controls on every route are hovered and their text measured at 7:1, large text included: dark mode across header, main and footer (`tests/states.spec.ts`), light mode in `<main>` (`tests/light-mode.spec.ts`).                                                                                                                                                                                                                              |
 | 1.4.8 Visual Presentation            | `tests/visual-presentation.spec.ts`, every route at 390, 1280 and 1920: a visible `p`, `li` or `dd` of more than one sentence has at most 80 characters a line, line height 1.5 or more and no justification; each `p` followed by a `p` leaves 2.5em of the larger text from its last line box's top to the next one's first. Width at 200%: `tests/reflow.spec.ts`; at the 500% zoom some headings need for 2x, `tests/zoom-lines.spec.ts` keeps every line on screen at 200 and 256px. Colors: browsers can override them (G156); the theme switch offers light and dark (`tests/light-mode.spec.ts`).                                                                                       |
 | 2.2.4 Interruptions                  | Nothing interrupts: no alerts, assertive live regions or automatic refresh.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
 | 2.3.3 Animation from Interactions    | Under `prefers-reduced-motion: reduce` a pressed control does not move into its shadow, the hero field is drawn once and held, and the About cat sits still on the brick under it (`tests/press.spec.ts`, `tests/motion.spec.ts`, `tests/about-cats.spec.ts`).                                                                                                                                                                                                                                                                                                                                                                                                                                  |
@@ -253,11 +253,13 @@ CSS and `tests/contrast-table.spec.ts` fails when it drifts.
 
 ### Dark surfaces
 
-- `text`, `subtle`, `gold`, `cyan` and `red-text` clear 7:1 on `background`
-  and `surface`.
+- `text`, `subtle`, `gold`, `cyan` and `sticker-text` clear 7:1 on `background`
+  and `surface`; `red-text` clears it on `error-fill`, the light box behind
+  every error.
 - `border` carries every boundary but table lines, which
   take `text`; both clear SC 1.4.11.
-- `red` is non-text only; `red-text` carries every red glyph.
+- `red` is non-text only and reaches 4.5:1 on the page ground
+  (`tests/red-contrast.spec.ts`); `red-text` carries error words.
 - The focus ring clears every shadow it could touch
   ([Focus](docs/STYLEGUIDE.md#focus)).
 
@@ -265,7 +267,7 @@ CSS and `tests/contrast-table.spec.ts` fails when it drifts.
 
 A full or thin PageHero slab, the closing band on `/contact`, the quote on
 `/about`, the close row card and any
-`Section surface="gold"` are `#FFC000`. Every dark
+`Section surface="gold"` are `#FFCB1F`. Every dark
 token fails on it, so `.surface-gold` swaps in a near-black set, links stay
 underlined (SC 1.4.1) and the dark buttons are replaced by gold ones:
 [Gold surface](docs/STYLEGUIDE.md#gold-surface).
@@ -283,7 +285,7 @@ With JavaScript, the page turns light when the
 header's Theme menu is on Light, or on System (the default) while
 `prefers-color-scheme` is `light`; System follows a device change at once.
 Light and Dark are remembered. Without JavaScript the page stays dark and the
-switch is hidden. Every text color clears 7:1 on white:
+switch is hidden. Every text color clears 7:1 on its ground:
 [Light mode](docs/STYLEGUIDE.md#light-mode).
 
 ## 6. How it is tested

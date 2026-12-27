@@ -28,6 +28,8 @@ const BLOCK_ROUTES = [
   ...(CONTENTS_POST_ROUTE ? [CONTENTS_POST_ROUTE] : []),
   '/brand',
 ];
+/* Light text to cyan, the smallest shift a hover on the page ground makes. */
+const MIN_HUE_SHIFT = 1.2;
 /* A few links per page cover each block kind in reasonable time. */
 const LINKS_PER_PAGE = 6;
 /* Pages with text links inside blocks; /brand repeats real cards inside clipped stages. */
@@ -293,14 +295,20 @@ for (const colorScheme of ['dark', 'light'] as const) {
                 return {
                   text: ratio(over(parse(cs.color), ground), ground),
                   ring: ratio(over(parse(cs.outlineColor), ground), ground),
-                  state: [cs.color, cs.backgroundColor, cs.textDecorationThickness, getComputedStyle(block).boxShadow].join(' | '),
+                  color: cs.color,
+                  line: cs.textDecorationLine,
+                  filled: !block.matches('.card-ground'),
+                  ground: 'rgb(' + [ground.r, ground.g, ground.b].join(', ') + ')',
                   outside: a.left - reach < b.left || a.top - reach < b.top || a.right + reach > b.right || a.bottom + reach > b.bottom,
                 };
               }`,
             ) as Promise<{
               text: number;
               ring: number;
-              state: string;
+              color: string;
+              line: string;
+              filled: boolean;
+              ground: string;
               outside: boolean;
             }>;
 
@@ -315,10 +323,21 @@ for (const colorScheme of ['dark', 'light'] as const) {
             hovered.text,
             `a hovered link is under ${AAA_TEXT}:1 on its block`,
           ).toBeGreaterThanOrEqual(AAA_TEXT);
+          const shift = (await page.evaluate(`(() => {
+            ${PAGE_HELPERS}
+            const [rest, hovered] = ${JSON.stringify([rest, hovered])};
+            /* An underline that appears is drawn in the text's color. */
+            if (rest.line === 'none' && hovered.line === 'underline') return hovered.text;
+            return Math.max(
+              ratio(parse(rest.color), parse(hovered.color)),
+              ratio(parse(rest.ground), parse(hovered.ground)),
+            );
+          })()`)) as number;
+          /* A link on the page ground turns cyan, a change of hue. */
           expect(
-            hovered.state,
-            'hovering a link in a block changes nothing (SC 1.4.1)',
-          ).not.toBe(rest.state);
+            shift,
+            `hovering a link in a block shifts its text and fill by ${shift.toFixed(2)}:1`,
+          ).toBeGreaterThanOrEqual(rest.filled ? NON_TEXT : MIN_HUE_SHIFT);
           await page.mouse.move(0, 0);
           await link.focus();
           const focused = await read();
