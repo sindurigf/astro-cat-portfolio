@@ -2,6 +2,7 @@ import { expect, test } from './test';
 import { readFileSync } from 'node:fs';
 import { gotoSettled } from './settle';
 import { PAGE_HELPERS } from './contrast';
+import { cssColorToken } from './source';
 import { BRAND_PATH, BRAND_SECTIONS } from '../src/lib/brand-sections';
 import { PART_ACCESSIBILITY } from '../src/lib/brand-a11y';
 
@@ -169,7 +170,7 @@ test.describe('/brand guide', () => {
       await expect(shown().first()).toBeVisible();
       await expect(status).toHaveText(/^\d+ matches?$/);
 
-      await search.fill('#ffc000');
+      await search.fill(cssColorToken('--color-gold'));
       expect(
         await shown().count(),
         'a hex value finds no section',

@@ -18,21 +18,21 @@
   }
 
   /*
-   * Carries its own surface ground, so on a block its red-text stays on that
+   * Carries its own surface ground, so on a block its label stays on that
    * ground (SC 1.4.3).
    * Tilt comes from markup.
    */
   .sticker {
     @apply inline-block border-4 border-border bg-surface px-4 py-2 text-label
-      font-bold uppercase tracking-label text-red-text shadow-hard-mark-4;
+      font-bold uppercase tracking-label text-sticker-text shadow-hard-mark-4;
   }
 
   .surface-gold .sticker {
-    color: var(--color-red-text);
+    color: var(--color-sticker-text);
   }
 
   .chip-sticker {
-    @apply text-red-text;
+    @apply text-sticker-text;
   }
 
   a.chip {
@@ -49,7 +49,7 @@
   }
 
   /*
-   * Current: a flat text-color block without shadow (15.28); the marker
+   * Current: a flat text-color block without shadow (15.08); the marker
    * inverts.
    */
   a.chip[aria-current] {
@@ -58,7 +58,7 @@
     --lift: 0px;
   }
 
-  /* background on text: 15.28. */
+  /* background on text: 15.08. */
   .badge {
     @apply inline-flex items-center bg-text px-2 py-1 text-label font-bold
       uppercase tracking-label text-background;
@@ -84,25 +84,24 @@
     & a.chip {
       --lift: 0px;
 
-      @apply border-block-ink bg-block-light text-block-ink shadow-none;
+      @apply border-fill-edge bg-block-light text-block-ink shadow-none;
     }
 
-    /* The dark mode cyan in both modes: light mode's cyan is a text color, 2.55 under ink. */
+    /* The dark mode cyan under its ink in both modes: light mode's cyan is a text color. */
     & a.chip:not([aria-current]):hover {
-      @apply text-block-ink;
-
       background-color: var(--dark-cyan);
+      color: var(--dark-block-ink);
     }
 
     & a.chip[aria-current] {
       @apply bg-block-gold;
     }
 
-    /* Inside the brick, so it never crosses the next; ink on light, gold or cyan. */
+    /* Inside the brick, so it never crosses the next, in the label's color. */
     & a.chip:focus-visible {
       position: relative;
       z-index: 1;
-      outline-color: var(--color-block-ink);
+      outline-color: currentColor;
       outline-offset: calc(-1 * (var(--block-edge) + var(--focus-gap)));
     }
   }

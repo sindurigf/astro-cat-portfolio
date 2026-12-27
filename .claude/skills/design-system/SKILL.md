@@ -13,7 +13,9 @@ before changing anything it covers.
 
 - An arbitrary value: no raw hex, `text-[32px]` or `shadow-[8px_8px_0]`. Add a
   token to `@theme` instead ([Tokens only](../../../docs/STYLEGUIDE.md#tokens-only)).
-- `red` as text, at any size. `red-text` as a border, shadow or fill.
+- `red` as text, `red-text` as a border, shadow or fill, or any red on
+  gold: throws on gold are `fill-edge`. `red` sits on `background` only, 4.5:1
+  or more, and in dark mode `red-text` on `error-fill` only.
 - `cyan` at rest. It is hover and focus only; inside a block, hover and focus
   are `gold-link`. A still state sample on `/brand` may show its hover color.
 - A gold ground without `.surface-gold`, or `.btn-primary`/`.btn-secondary`
@@ -22,7 +24,7 @@ before changing anything it covers.
 - `border` on a gold or light fill: it takes `fill-edge`, but `.btn-primary` takes `text`. `fill-edge` on a
   dark fill. A card's own edge or fill: cards are blocks (`block-gold`,
   `block-light`, `block-ink`), set in `cards.css`; a `.card-ground` keeps the
-  page's ground and a `text` edge: one filled card per section at most, lists
+  page's ground and a `border` edge: one filled card per section at most, lists
   and text-heavy cards on the ground (homepage and /brand excepted).
 - `bg-gold` for a fill that may sit in a block: it remaps there; use
   `bg-block-gold`.

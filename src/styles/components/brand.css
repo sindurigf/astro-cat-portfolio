@@ -71,22 +71,20 @@
 
   .brand-menu-link {
     @apply flex min-h-target items-center justify-between gap-4 px-4 text-contents
-      font-normal text-text;
+      text-text;
   }
 
   .brand-menu-number {
-    @apply text-label font-normal text-subtle;
+    @apply text-label text-subtle;
   }
 
-  /* The dark mode cyan in both modes: light mode's cyan is a text color, 2.55 under ink. */
+  /* The dark mode cyan under its ink in both modes: light mode's cyan is a text color. */
   .brand-menu-link:hover {
     background-color: var(--dark-cyan);
-    color: var(--color-block-ink);
-    outline-color: var(--color-block-ink);
+    color: var(--dark-block-ink);
+    outline-color: currentColor;
 
-    & .brand-menu-number {
-      color: var(--color-block-ink);
-    }
+    --color-subtle: currentColor;
   }
 
   /* Inside the link, so a ring never crosses the next one. */
@@ -123,11 +121,9 @@
   ).brand-menu-link {
     @apply bg-block-gold font-bold text-block-ink;
 
-    outline-color: var(--color-block-ink);
+    outline-color: currentColor;
 
-    & .brand-menu-number {
-      color: var(--color-block-ink);
-    }
+    --color-subtle: currentColor;
   }
 
   /* Space between sections, twice a section's own gap. */
@@ -352,8 +348,9 @@
 
   :is(:root.light main, main .mode-light)
     .state-hover:not([aria-disabled='true'], .mode-dark *) {
+    border-color: var(--dark-block-ink);
     background-color: var(--dark-cyan);
-    color: var(--color-light-ink);
+    color: var(--dark-block-ink);
   }
 
   /* Doubled class: outweighs the press rule in buttons-nav.css. */
@@ -370,5 +367,66 @@
   .focus-sample {
     outline: var(--focus-width) solid var(--color-cyan);
     outline-offset: calc(var(--focus-gap) + var(--lift, 0px));
+  }
+}
+
+/* The layer of light-mode.css, whose tokens these undo. */
+@layer utilities {
+  /* The dark values, read where light mode never reaches, for a .mode-dark sample on a light page; `--dark-cyan` and `--dark-block-ink` are in light-mode.css. */
+  :root {
+    --dark-background: var(--color-background);
+    --dark-surface: var(--color-surface);
+    --dark-text: var(--color-text);
+    --dark-subtle: var(--color-subtle);
+    --dark-border: var(--color-border);
+    --dark-red: var(--color-red);
+    --dark-red-text: var(--color-red-text);
+    --dark-mark: var(--color-mark);
+    --dark-block-gold: var(--color-block-gold);
+    --dark-gold-muted: var(--color-gold-muted);
+    --dark-fill-edge: var(--color-fill-edge);
+    --dark-block-subtle: var(--color-block-subtle);
+    --dark-brick: var(--color-brick);
+    --dark-error-fill: var(--color-error-fill);
+    --dark-error-mark: var(--color-error-mark);
+    --dark-sticker-text: var(--color-sticker-text);
+    --dark-gold-text: var(--color-gold-text);
+    --dark-gold-link: var(--color-gold-link);
+    --dark-gold-btn-label: var(--color-gold-btn-label);
+    --dark-block-light: var(--color-block-light);
+  }
+
+  :root.light .mode-dark {
+    --color-background: var(--dark-background);
+    --color-surface: var(--dark-surface);
+    --color-text: var(--dark-text);
+    --color-subtle: var(--dark-subtle);
+    --color-border: var(--dark-border);
+    --color-cyan: var(--dark-cyan);
+    --color-red: var(--dark-red);
+    --color-red-text: var(--dark-red-text);
+    --color-gold-border: var(--dark-gold-text);
+    --color-code-fill: var(--color-surface);
+    --color-mark: var(--dark-mark);
+    --page-mark: var(--color-mark);
+    --color-gold: var(--dark-block-gold);
+    --color-block-gold: var(--dark-block-gold);
+    --color-gold-muted: var(--dark-gold-muted);
+    --color-fill-edge: var(--dark-fill-edge);
+    --color-block-ink: var(--dark-block-ink);
+    --color-block-subtle: var(--dark-block-subtle);
+    --color-brick: var(--dark-brick);
+    --color-error-fill: var(--dark-error-fill);
+    --color-error-mark: var(--dark-error-mark);
+    --color-sticker-text: var(--dark-sticker-text);
+    --color-gold-text: var(--dark-gold-text);
+    --color-gold-link: var(--dark-gold-link);
+    --color-gold-btn-label: var(--dark-gold-btn-label);
+    --color-block-light: var(--dark-block-light);
+    --shadow-brick: var(--brick-throw) var(--brick-throw) 0 var(--color-red);
+    --inset-shadow-current: inset 0 0 0 var(--block-edge) var(--color-gold-text);
+    color-scheme: dark;
+    color: var(--color-text);
+    background-color: var(--color-background);
   }
 }

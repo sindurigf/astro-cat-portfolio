@@ -1,37 +1,21 @@
 /*
- * Light mode: `.light` on <html>, set with `data-theme`. <body> changes;
- * ink is #131313, gold fills turn cyan. On white: text 18.58, subtle 9.53,
- * red 15.05, cyan 8.23 (tests/light-mode.spec.ts). Utilities layer beats
+ * Light mode: `.light` on <html>, set with `data-theme`. It mirrors dark mode:
+ * every gold part is green, the light blocks are the dark page color, and red
+ * is only the throw (tests/light-mode.spec.ts). Utilities layer beats
  * `.text-gold`.
  */
 @layer utilities {
-  /* The dark values, read where light mode never reaches, for a .mode-dark sample on a light page. */
+  /* The dark mode cyan and its ink, which hover fills keep in light mode. The other dark values are in brand.css. */
   :root {
-    --dark-background: var(--color-background);
-    --dark-surface: var(--color-surface);
-    --dark-text: var(--color-text);
-    --dark-subtle: var(--color-subtle);
-    --dark-border: var(--color-border);
     --dark-cyan: var(--color-cyan);
-    --dark-red: var(--color-red);
-    --dark-red-text: var(--color-red-text);
-    --dark-gold-border: var(--color-gold-border);
-    --dark-card-edge: var(--color-card-edge);
-    --dark-code-edge: var(--color-code-edge);
-    --dark-code-fill: var(--color-code-fill);
-    --dark-gold-bud: var(--color-gold-bud);
-    --dark-hero-ground: var(--color-hero-ground);
-    --dark-hero-glow: var(--color-hero-glow);
-    --dark-hero-veil: var(--color-hero-veil);
-    --dark-hero-floor: var(--color-hero-floor);
-    --dark-mark: var(--color-mark);
+    --dark-block-ink: var(--color-block-ink);
     /* `mark` as the page sets it, for a throw that hangs out of a block onto the page. */
     --page-mark: var(--color-mark);
-    --dark-hero-veil-edge: var(--color-hero-veil-edge);
-    --dark-hero-floor-edge: var(--color-hero-floor-edge);
-    --dark-hero-muted: var(--color-hero-muted);
-    --dark-block-gold: var(--color-block-gold);
-    --dark-gold-muted: var(--color-gold-muted);
+  }
+
+  /* The ground shows under the footer and past the page's ends. */
+  :root.light {
+    background-color: var(--color-light-ground);
   }
 
   :root.light body,
@@ -40,29 +24,33 @@
     --color-surface: var(--color-light-ground);
     --color-text: var(--color-light-ink);
     --color-subtle: var(--color-light-subtle);
-    --color-border: var(--color-light-ink);
+    --color-border: var(--color-light-gold);
     --color-cyan: var(--color-light-focus);
-    --color-red: var(--color-light-red-text);
+    --color-red: var(--color-light-red);
     --color-red-text: var(--color-light-red-text);
-    --color-gold-border: var(--color-light-ink);
-    --color-card-edge: var(--color-light-ink);
-    --color-code-edge: var(--color-light-code-edge);
-    --color-code-fill: var(--color-block-light);
-    --color-gold-bud: var(--color-light-ink);
-    --color-hero-ground: var(--color-light-ground);
-    --color-hero-glow: var(--dark-block-gold);
-    --color-hero-veil: var(--color-light-ground);
-    --color-hero-veil-edge: var(--color-light-ground);
-    --color-hero-floor: var(--color-light-ground);
-    --color-hero-floor-edge: var(--color-light-ground);
-    --color-hero-muted: var(--color-light-ink);
-    --color-hero-fill: var(--color-block-cyan);
-    --color-mark: var(--color-light-red-text);
-    --page-mark: var(--color-light-red-text);
-    /* The mirror of dark mode's gold: every gold fill turns cyan, ink on it 9.36. */
-    --color-gold: var(--color-block-cyan);
-    --color-block-gold: var(--color-block-cyan);
-    --color-gold-muted: var(--color-light-ink);
+    --color-gold: var(--color-light-gold);
+    --color-gold-text: var(--color-light-block-ink);
+    --color-gold-muted: var(--color-light-block-ink);
+    --color-gold-link: var(--color-light-block-ink);
+    --color-gold-border: var(--color-light-ground);
+    --color-gold-btn-label: var(--color-light-ink);
+    --color-code-fill: var(--color-light-ground);
+    --color-block-gold: var(--color-light-gold);
+    --color-block-light: var(--color-light-ink);
+    --color-block-ink: var(--color-light-block-ink);
+    --color-block-subtle: var(--color-light-block-subtle);
+    --color-fill-edge: var(--color-light-ground);
+    --color-brick: var(--color-light-ink);
+    --color-error-fill: var(--color-light-ground);
+    --color-error-mark: var(--color-light-red-text);
+    --color-sticker-text: var(--color-light-gold-text);
+    --color-mark: var(--color-light-red);
+    --page-mark: var(--color-mark);
+    /* Restated: these resolve their color at the root, where it keeps the dark value. */
+    --shadow-brick: var(--brick-throw) var(--brick-throw) 0 var(--color-red);
+    --inset-shadow-current: inset 0 0 0 var(--block-edge) var(--color-gold-text);
+    --inset-shadow-gold-btn-ring: inset 0 0 0 var(--gold-btn-ring)
+      var(--color-gold-btn-label);
     color-scheme: light;
     color: var(--color-text);
   }
@@ -73,110 +61,56 @@
     background-color: var(--color-background);
   }
 
-  /*
-   * The cyan bar: the dark bar's cyan hover would vanish on it, so links hover
-   * to ink and the ink solid bricks hover to white. Cyan on white is 1.99, so
-   * the slab takes an ink edge. The red throws on cyan at 7.58.
-   */
-  :root.light .header-slab {
-    --slab-edge: var(--color-block-ink);
-    --slab-mark: var(--color-light-red-text);
-    --hover-fill: var(--color-block-ink);
-    --hover-label: var(--color-block-light);
-    --solid-hover-fill: var(--color-light-ground);
-    --solid-hover-label: var(--color-light-ink);
-  }
-
-  /* Hover fills take the dark mode cyan under ink: light mode's cyan is a text color. */
+  /* Hover fills take the dark mode cyan under its ink: light mode's cyan is a text color. */
+  :root.light .header-slab,
   :root.light .header-slab :is(dialog, .theme-menu) {
     --hover-fill: var(--dark-cyan);
-    --hover-label: var(--color-light-ink);
+    --hover-label: var(--dark-block-ink);
   }
 
-  /*
-   * Hover on a cyan fill is ink under white, as on the header slab (18.58). A
-   * contact brick fills ink too; its text and ring follow (cards.css).
-   */
+  :root.light .header-slab {
+    --solid-fill: var(--color-light-ink);
+    --solid-label: var(--color-light-block-ink);
+  }
+
   :is(:root.light main, main .mode-light)
     :is(.btn-primary, .btn-secondary):not([aria-disabled='true']):hover:not(
-      .mode-dark *,
-      .contact-submit,
-      :is(.card, .plain-slab, .post-contents):not(.card-ground) *
-    ),
-  :root.light .contact-brick:hover {
-    background-color: var(--color-block-ink);
-    color: var(--color-block-light);
+      .mode-dark *
+    ) {
+    border-color: var(--dark-block-ink);
+    background-color: var(--dark-cyan);
+    color: var(--dark-block-ink);
   }
 
-  /* Cyan on the white ground card is 1.99, so the submit is ink (18.58) and hovers blue (8.23). */
-  :root.light .contact-submit:not([aria-disabled='true']) {
-    background-color: var(--color-light-ink);
-    color: var(--color-light-ground);
-  }
-
-  :root.light .contact-submit:not([aria-disabled='true']):hover {
-    background-color: var(--color-light-focus);
-  }
-
-  :root.light main .mode-dark {
-    --color-background: var(--dark-background);
-    --color-surface: var(--dark-surface);
-    --color-text: var(--dark-text);
-    --color-subtle: var(--dark-subtle);
-    --color-border: var(--dark-border);
-    --color-cyan: var(--dark-cyan);
-    --color-red: var(--dark-red);
-    --color-red-text: var(--dark-red-text);
-    --color-gold-border: var(--dark-gold-border);
-    --color-card-edge: var(--dark-card-edge);
-    --color-code-edge: var(--dark-code-edge);
-    --color-code-fill: var(--dark-code-fill);
-    --color-gold-bud: var(--dark-gold-bud);
-    --color-hero-ground: var(--dark-hero-ground);
-    --color-hero-glow: var(--dark-hero-glow);
-    --color-hero-veil: var(--dark-hero-veil);
-    --color-hero-floor: var(--dark-hero-floor);
-    --color-hero-veil-edge: var(--dark-hero-veil-edge);
-    --color-hero-floor-edge: var(--dark-hero-floor-edge);
-    --color-mark: var(--dark-mark);
-    --page-mark: var(--dark-mark);
-    --color-hero-muted: var(--dark-hero-muted);
-    --color-hero-fill: initial;
-    --color-gold: var(--dark-block-gold);
-    --color-block-gold: var(--dark-block-gold);
-    --color-gold-muted: var(--dark-gold-muted);
-    color-scheme: dark;
-    color: var(--color-text);
-    background-color: var(--color-background);
-  }
-
-  :is(:root.light main, main .mode-light) .hero-window:not(.mode-dark *) {
-    background-color: var(--color-background);
-  }
-
-  /*
-   * Gold text fails SC 1.4.3 on white, so it is ink with a gold square before
-   * the word.
-   */
+  /* Quiet words on a dark brick of a wall on the green. */
   :is(:root.light main, main .mode-light)
-    :is(.text-gold, .motion-toggle):not(.mode-dark *),
+    .surface-gold
+    .card-block:not(.mode-dark *)
+    > * {
+    --color-gold-muted: var(--color-block-subtle);
+  }
+
+  /* Green words take the shade that reads at 7:1 on the ground; in a block the token is the block's ink. */
+  :is(:root.light main, main .mode-light)
+    :is(.text-gold, .motion-toggle:not(:hover)):not(.mode-dark *),
   :is(:root.light main, main .mode-light)
     :is(.prose, .bullet-list)
     li:not(.mode-dark *)::marker {
-    color: var(--color-text);
+    color: var(--color-sticker-text);
   }
 
+  /* Error words sit on the page ground here, so they need no box of their own. */
   :is(:root.light main, main .mode-light)
-    .label.text-gold:not(.mode-dark *)::before {
-    content: '';
-    background-color: var(--label-mark, var(--color-mark));
-
-    @apply mr-2 inline-block size-2.5;
+    :is(.field-error, .copy-error):not(.mode-dark *) {
+    @apply bg-transparent p-0;
   }
 
-  /* The homepage's second sticker is a black block in light mode. */
-  :is(:root.light main, main .mode-light)
-    .hero-sticker:not(.bg-block-gold):not(.mode-dark *) {
-    @apply border-text bg-text text-background;
+  /* The summary is on the page ground too, so it keeps the page's text and focus colors. */
+  :is(:root.light main, main .mode-light) .error-summary:not(.mode-dark *) {
+    --color-text: var(--color-light-ink);
+  }
+
+  :is(:root.light main, main .mode-light) .error-summary:not(.mode-dark *) > * {
+    --color-cyan: var(--color-light-focus);
   }
 }

@@ -130,10 +130,10 @@ once with no pause control and the cat still with no sleep control.
 ## 5. Focus indicator visibility
 
 The ring is 4px cyan at a 4px offset plus the element's shadow (4px, or 8px for
-the logo tile); `#131313` on gold. The `/contact` bricks draw an ink ring inside
+the logo tile); `#030E19` on gold. The `/contact` bricks draw an ink ring inside
 the brick instead. Look, do not measure.
 
-- [ ] On `#0B0B0B`: header links, footer. → SC 1.4.11, 2.4.7
+- [ ] On `#030E19`: header links, footer. → SC 1.4.11, 2.4.7
 - [ ] On a gold and a light block: a link in a card. → SC 1.4.11, 2.4.7
 - [ ] Chips and footer tiles: the ring sits past the red shadow, follows the
       tilt, and never touches the next chip. → SC 1.4.11, 2.4.7
@@ -145,11 +145,11 @@ the brick instead. Look, do not measure.
       its fill and never crosses the next brick. → SC 1.4.11, 2.4.7
 - [ ] Gold skip link and "Get in Touch": the ring is on the page ground, never
       on gold. → SC 1.4.11
-- [ ] On a gold slab or band: the `#131313` ring is visible. → SC 1.4.11
+- [ ] On a gold slab or band: the `#030E19` ring is visible. → SC 1.4.11
 - [ ] No ring is clipped by a parent or hidden under the header. → SC 2.4.11
 - [ ] Focus is never shown by shadow alone. → SC 2.4.7
 - [ ] The Light theme on `<main>`, the header bar's page parts and the footer: the
-      ring is `--color-light-focus` (`#0047b3`) on white. See §5b. → SC 1.4.11, 2.4.7
+      ring is `--color-light-focus` (`#00566e`) on the page ground. See §5b. → SC 1.4.11, 2.4.7
 
 ## 5a. Header height, roundel and hero edge
 
@@ -196,14 +196,14 @@ its place at 320 and 1280px, its ring, forced colors, the theme set before
 - [ ] By ear: the button is announced "Theme and Text Size", "button", collapsed or
       expanded; open, the group "Theme" and each radio, "System", "Light",
       "Dark", with its checked state. → SC 4.1.2
-- [ ] In light, Tab through `<main>`: every ring reads against white and
-      against its control (`#0047b3`). → SC 1.4.11, 2.4.7
+- [ ] In light, Tab through `<main>`: every ring reads against the page and
+      against its control (`#00566e`). → SC 1.4.11, 2.4.7
 - [ ] A focused tag chip, the current chip, the current nav link in the dark
       header and a primary button: each ring is separate from its block. → SC 1.4.11, 2.4.7
 - [ ] Hover and press a button, a chip and a link: text and edge stay readable
       in each state. → SC 1.4.3, 1.4.11
-- [ ] A gold label shows ink text with its square, gold on white and ink on
-      a gold block; nothing is gold text on white. → SC 1.4.3
+- [ ] A label is green on the page and white on a green block; nothing is
+      gold text. → SC 1.4.3
 - [ ] Repeat §3 at 400% in light: no overlap, no cut-off. → SC 1.4.10
 - [ ] Repeat §5a.2 forced colors in light: the roundel edge and the focus ring
       show. → SC 1.4.11

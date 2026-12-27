@@ -12,7 +12,7 @@
   /*
    * Blocks: every card, the plain hero slab and the post contents, gold with
    * an ink edge. The color tokens are remapped inside, so `text-text` and
-   * `text-gold` read on the fill (ink 11.32, muted 7.88) and what fills with
+   * `text-gold` read on the fill (ink 12.78, muted 11.46) and what fills with
    * `text` on `background`, a badge, inverts to ink. Gold fills use the fixed
    * `block-gold`, so they stay gold.
    */
@@ -27,26 +27,25 @@
     --color-gold: var(--color-block-ink);
     --color-subtle: var(--color-gold-muted);
     --color-red-text: var(--color-gold-link);
+    --color-sticker-text: var(--color-gold-link);
     --color-border: var(--color-block-ink);
-    --color-card-edge: var(--color-block-ink);
-    /* Light mode's square before a gold label: ink on gold, red elsewhere. */
-    --label-mark: var(--color-block-ink);
+    --color-card-edge: var(--color-fill-edge);
 
     position: relative;
     border-width: var(--block-edge);
-    border-color: var(--color-block-ink);
+    border-color: var(--color-fill-edge);
     background-color: var(--color-block-gold);
     color: var(--color-text);
   }
 
-  /* Red is 1.48 on a gold block and 1.88 on a light one, so a control throws ink. */
+  /* Red is 2.82 on a gold block and 3.33 on a light one, so a control throws the block edge. */
   :is(.card, .plain-slab, .post-contents):not(
       .surface-gold,
       .surface-gold *,
       .card-ground
     )
     :is(.btn-primary, .btn-secondary) {
-    --press-throw-color: var(--color-block-ink);
+    --press-throw-color: var(--color-fill-edge);
   }
 
   /* Set on the children, so the block's own throw on the page stays red. */
@@ -56,13 +55,13 @@
       .card-ground
     )
     > * {
-    --color-red: var(--color-block-ink);
-    --color-mark: var(--color-block-ink);
+    --color-red: var(--color-fill-edge);
+    --color-mark: var(--color-fill-edge);
   }
 
   /*
    * Light blocks: every second card in a block, `.card-solid`, the plain hero
-   * slab and the post contents. Ink 14.42, subtle 7.40 on the fill.
+   * slab and the post contents. Ink 15.08, subtle 10.02 on the fill.
    */
   :is(
     .card-solid,
@@ -73,8 +72,7 @@
   ):not(.surface-gold, .surface-gold *, .card-ground) {
     --color-background: var(--color-block-light);
     --color-surface: var(--color-block-light);
-    --label-mark: var(--color-mark);
-    --color-subtle: var(--color-light-subtle);
+    --color-subtle: var(--color-block-subtle);
 
     background-color: var(--color-block-light);
   }
@@ -103,20 +101,18 @@
     --color-cyan: var(--color-gold-link);
   }
 
-  /* A card on the page ground: the page's own colors, a text edge, no fill (/contact). */
+  /* A card on the page ground: the page's own colors and edge, no fill (/contact). */
   .card-ground {
-    --color-border: var(--color-text);
-
     /* Positioned like .card, so it paints over the throw of the brick before it. */
     position: relative;
-    border: var(--block-edge) solid var(--color-text);
+    border: var(--block-edge) solid var(--color-border);
     background-color: var(--color-background);
   }
 
   /* A gold card or column keeps its own colors and takes the block edge. */
   :is(.card, .gold-column).surface-gold:not(.surface-gold *) {
     border-width: var(--block-edge);
-    border-color: var(--color-block-ink);
+    border-color: var(--color-fill-edge);
   }
 
   /* A card inside a block is part of it: no second fill, edge or throw. */
@@ -220,7 +216,7 @@
     }
 
     /*
-     * In a block the hover color moves 11.32 to 11.38, so it underlines
+     * In a block the hover color is at or near the rest color, so it underlines
      * (SC 1.4.1). The label only: an underlined + reads as a plus-minus sign.
      */
     &:hover > :not(.post-contents-marker) {
@@ -299,7 +295,6 @@
    * A whole-brick link in a wall (/contact): it holds still, fills under the
    * pointer and draws its ring inside, so it never crosses the next brick.
    */
-  /* Cyan in dark mode; light mode fills ink instead (light-mode.css). */
   /* Weighted to beat the light block's fill on every second brick. */
   .card-block .card.contact-brick:hover {
     background-color: var(--dark-cyan);
@@ -314,7 +309,7 @@
   /* Ring and children take the brick's hover text color, in either mode. */
   .contact-brick:hover {
     outline-color: currentColor;
-    color: var(--color-block-ink);
+    color: var(--dark-block-ink);
   }
 
   .contact-brick:hover * {

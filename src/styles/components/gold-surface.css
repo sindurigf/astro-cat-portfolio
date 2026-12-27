@@ -8,30 +8,32 @@
     @apply bg-gold text-gold-text;
   }
 
-  /* Red is 1.48 on gold, so every throw cast on it is ink. Set on the children: the slab's own throw lands on the page. */
+  /* Red is 2.82 on gold, so every throw cast on it is the block edge. Set on the children: the slab's own throw lands on the page. */
   .surface-gold > * {
-    --color-red: var(--color-block-ink);
-    --color-mark: var(--color-block-ink);
+    --color-red: var(--color-fill-edge);
+    --color-mark: var(--color-fill-edge);
   }
 
   /* The homepage hero stands on the page ground, page text on it. */
-  :root:not(.light) .v-column .hero-window {
-    --color-red: var(--dark-red);
-    --color-mark: var(--dark-mark);
+  .v-column .hero-window {
     --color-gold: var(--color-background);
-    --color-block-gold: var(--color-block-ink);
     --color-gold-text: var(--color-text);
     --color-gold-muted: var(--color-subtle);
     --color-gold-border: var(--color-text);
     --color-gold-link: var(--color-text);
-    --color-gold-bud: var(--dark-block-gold);
-    --color-hero-muted: var(--dark-block-gold);
-    --color-hero-stalk: var(--dark-block-gold);
+    --color-gold-bud: var(--color-block-gold);
+    --color-hero-muted: var(--color-block-gold);
+    --color-hero-stalk: var(--color-block-gold);
     --color-hero-ground: var(--color-background);
     --color-hero-veil: var(--color-hero-ink-veil-edge);
     --color-hero-veil-edge: var(--color-hero-ink-veil-edge);
     --color-hero-floor: var(--color-hero-ink-floor-edge);
     --color-hero-floor-edge: var(--color-hero-ink-floor-edge);
+  }
+
+  .v-column .hero-window > * {
+    --color-red: var(--page-mark);
+    --color-mark: var(--page-mark);
   }
 
   .surface-gold *,
@@ -63,7 +65,7 @@
   /* A wall on gold: light blocks with the ink edge; each casts the throw. */
   .surface-gold .card-block > * {
     border-width: var(--block-edge);
-    border-color: var(--color-block-ink);
+    border-color: var(--color-fill-edge);
     background-color: var(--color-block-light);
   }
 
@@ -76,7 +78,7 @@
   /* Hover marker: see @layer utilities. */
 
   /*
-   * Wins on specificity and layer. The gap is gold; gold-text is 11.32 against
+   * Wins on specificity and layer. The gap is gold; gold-text is 12.78 against
    * it.
    */
   .surface-gold :focus-visible {
@@ -101,7 +103,7 @@
 
   /*
    * Two-tone ring, since the fill equals the ring color: #FFFFFF inside
-   * (18.58), #131313 outside (11.32). The inner half rides in the press rule's
+   * (19.43), #030E19 outside (12.78). The inner half rides in the press rule's
    * `box-shadow` (buttons-nav.css), so the throw stays beside it.
    */
   :is(.surface-gold, .card) .btn-gold-primary:focus-visible {

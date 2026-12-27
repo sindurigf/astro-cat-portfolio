@@ -194,11 +194,11 @@ test.describe('light mode focus ring stands out from the page, and from the cont
           const fill = parse(cs.backgroundColor);
           const out = [];
           const name = el.tagName.toLowerCase() + '.' + [...el.classList].slice(0, 3).join('.');
-          /* A ring inside the border box is drawn over the control's own fill, composited on the page. */
+          /* A ring inside its control meets the control's ground, never the page's. */
           const inside = parseFloat(cs.outlineOffset) + parseFloat(cs.outlineWidth) <= 0;
-          const ground = inside && fill ? over(fill, page) : page;
-          const toGround = ratio(over(ring, ground), ground);
-          if (toGround < ${RING_MIN}) out.push(name + ' ring on its ground ' + toGround.toFixed(2));
+          const ground = inside ? effectiveBackground(el) : page;
+          const toPage = ratio(over(ring, ground), ground);
+          if (toPage < ${RING_MIN}) out.push(name + ' ring on its ground ' + toPage.toFixed(2));
           if (parseFloat(cs.outlineOffset) < ${RING_GAP_PX} && fill && fill.a === 1) {
             const toFill = ratio(over(ring, fill), fill);
             if (toFill < ${RING_MIN}) out.push(name + ' ring on its fill ' + toFill.toFixed(2));
@@ -278,7 +278,7 @@ test.describe('light mode throws and marker squares stand out from the page (SC 
     const faint = (await page.evaluate(`(() => {
       ${PAGE_HELPERS}
       const probe = document.createElement('i');
-      document.querySelector('main').append(probe);
+      document.querySelector('.hero-window').append(probe);
       const resolve = (token) => {
         probe.style.color = 'var(' + token + ')';
         return parse(getComputedStyle(probe).color);

@@ -126,8 +126,10 @@ Dark is the default. Colors and rules:
   on `:root.light`, shorter than the attribute for the CSS budget.
   `src/styles/light-mode.css`, imported last, overrides a subset of tokens on
   `<body>` while it is set. No `dark:` variants.
-- The whole `<body>` changes; the header bar is gold on dark and cyan on light. The no-JS nav stays dark.
-- `mark` and `tile-edge` hold the mode-independent logo-tile colors.
+- `/brand`'s `.mode-dark` samples take the dark values back in `brand.css`,
+  which no other page loads.
+- The whole `<body>` changes; the header bar is gold on dark and green on light. The no-JS nav stays dark.
+- `tile-edge` is one color in both modes; `mark`, the logo marks' throw, is the mode's red.
 - An inline script in `BaseLayout.astro`'s `<head>` sets `data-theme` from the
   saved choice or `prefers-color-scheme` before the body parses (a
   `MutationObserver` keeps the `light` class in step with it), rereads it on
@@ -464,7 +466,7 @@ in `wrangler.jsonc`).
 
 ## Assets
 
-- **The suffix names the artwork color.** `-dark` is `#131313` artwork (goes
+- **The suffix names the artwork color.** `-dark` is `#030E19` artwork (goes
   on gold or light); `-white` is `#FFFFFF` artwork (goes on dark). The wrong
   pairing renders invisible.
 - `src/assets/`: rendered artwork, through `astro:assets`, WebP, hashed into
@@ -474,24 +476,19 @@ in `wrangler.jsonc`).
   cut-outs, the About cats' drawings, the `favicon.ico` frames). Nothing in it
   ships.
 
-| Path                           | Artwork   | Goes on       | Used by                                      |
-| ------------------------------ | --------- | ------------- | -------------------------------------------- |
-| `artwork/badge-white.png`      | `#FFFFFF` | Dark surfaces | Nothing; source artwork                      |
-| `public/images/og-default.png` | Composite | n/a           | `BaseLayout.astro`, the homepage and the 404 |
-| `public/images/og/*.jpg`       | Composite | n/a           | `BaseLayout.astro`, every other page         |
-
-| Artwork             | on `#0B0B0B` | on `#1A1A1A` | on `#FFFFFF` | on `#FFC000` |
+| Path | Artwork | on `#030E19` | on `#051927` | on `#F1F8FB` | on `#FFCB1F` |
 | ------------------- | ------------ | ------------ | ------------ | ------------ |
-| `-dark`, `#131313`  | 1.06         | 1.07         | **18.58**    | **11.32**    |
-| `-white`, `#FFFFFF` | **19.68**    | **17.40**    | 1.00         | 1.64         |
+| `-dark`, `#030E19` | 1.00 | 1.09 | **18.10** | **12.78** |
+| `-white`, `#FFFFFF` | **19.43** | **17.88** | 1.07 | 1.52 |
 
-- `og-default.png`: 1200x630, the site card: the name, `site.tagline` and `site.name` on the gold panel, the logo
-  cat whole and centered on the dark strip, clear of the cropped edges. Rendered by `npm run og`
+- `og-default.png`: 1200x630, the site card, in the dark mode colors: the name
+  in gold, `site.tagline` and `site.name` on the page ground, and the logo cat
+  whole on the right, clear of the cropped edges. Rendered by `npm run og`
   ([DEVELOPMENT.md](docs/DEVELOPMENT.md#the-sharing-images)). A PNG in `public/`
   because scrapers need a stable URL and format.
 - `public/images/og/<route>.jpg`: every other page's card, drawn by the same
-  script from the built page: the person's name over the page title on gold,
-  and on the strip the first photo in `<main>`, whole, or the logo cat when
+  script from the built page: the person's name over the page title in gold,
+  and on the right the first photo in `<main>`, whole, or the logo cat when
   there is none. `OG_PHOTO_CHOICES` in `src/lib/og-cards.ts` holds per-route
   exceptions, empty as shipped. `cards.json` records each card's title, photo
   and alt; `tests/seo.spec.ts` fails when a page's title or first photo no

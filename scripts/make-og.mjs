@@ -3,8 +3,8 @@
  * Renders the sharing images in Chromium with Lexend and the site tokens:
  * public/images/og-default.png, from the person's name, `site.tagline` and
  * `site.name` in src/site.config.ts, and one card per built page
- * (src/lib/og-cards.ts): the page title on gold, and the page's first photo or
- * the logo cat on the dark strip. Run after `npm run build`.
+ * (src/lib/og-cards.ts): the page title in gold on the dark ground, and the
+ * page's first photo or the logo cat. Run after `npm run build`.
  *
  *   npm run build && npm run og
  */
@@ -41,30 +41,29 @@ const JPEG_QUALITY = 85;
 const WIDTH = 1200;
 const HEIGHT = 630;
 const MAX_NAME_LENGTH = 40;
-/** The name shrinks from this size until it fits the gold panel. */
+/** The name shrinks from this size until it fits its column. */
 const NAME_SIZE = { max: 92, min: 48, step: 2 };
-/** A page title shrinks from this size until it fits the gold panel in three lines. */
+/** A page title shrinks from this size until it fits its column in three lines. */
 const TITLE_SIZE = { max: 96, min: 48, step: 2, maxHeight: 260 };
 const TEXT_WIDTH = 590;
-const STRIP_LEFT = 700;
-/* The mark, shadow included, sits whole and centered on the strip: link previews crop the edges. */
+/* The card's right part, where the mark or a photo sits. */
+const ART_LEFT = 700;
+/* The mark, shadow included, sits whole and centered there: link previews crop the edges. */
 const MARK_BOX = 392;
-const MARK_LEFT = STRIP_LEFT + (WIDTH - STRIP_LEFT - MARK_BOX) / 2;
+const MARK_LEFT = ART_LEFT + (WIDTH - ART_LEFT - MARK_BOX) / 2;
 const MARK_TOP = (HEIGHT - MARK_BOX) / 2;
-/* A whole photo, any ratio, fitted inside this box on the strip, clear of the cropped edges. */
+/* A whole photo, any ratio, fitted inside this box beside the title, clear of the cropped edges. */
 const PHOTO_BOX = { width: 400, height: 490 };
-const PHOTO_LEFT = STRIP_LEFT + (WIDTH - STRIP_LEFT - PHOTO_BOX.width) / 2;
+const PHOTO_LEFT = ART_LEFT + (WIDTH - ART_LEFT - PHOTO_BOX.width) / 2;
 const PHOTO_TOP = (HEIGHT - PHOTO_BOX.height) / 2;
 const PHOTO_EDGE = 4;
 const PHOTO_SHADOW = 10;
 
 const TOKENS = {
   gold: cssColorToken('--color-gold'),
-  goldText: cssColorToken('--color-gold-text'),
   background: cssColorToken('--color-background'),
-  mark: cssColorToken('--color-mark'),
-  fillEdge: cssColorToken('--color-fill-edge'),
-  red: cssColorToken('--color-red'),
+  text: cssColorToken('--color-text'),
+  throw: cssColorToken('--color-red'),
 };
 
 const { person, site } = SITE_CONFIG;
@@ -80,7 +79,7 @@ const dataUri = (path, type) =>
 
 const markSvg = () =>
   `<svg class="mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${MARK_SIZE + SHADOW_OFFSET} ${MARK_SIZE + SHADOW_OFFSET}">` +
-  `<g transform="translate(${SHADOW_OFFSET} ${SHADOW_OFFSET})">${markSilhouette(TOKENS.mark)}</g>` +
+  `<g transform="translate(${SHADOW_OFFSET} ${SHADOW_OFFSET})">${markSilhouette(TOKENS.throw)}</g>` +
   markMarkup((token) => cssColorToken(`--color-${token}`), { id: 'og' }) +
   '</svg>';
 
@@ -92,9 +91,9 @@ const page = (art) => {
   return `<!doctype html><html><head><meta charset="utf-8"><style>
 @font-face{font-family:'Lexend Variable';src:url(data:font/woff2;base64,${font}) format('woff2');font-weight:100 900}
 html,body{margin:0}
-.og{position:relative;width:${WIDTH}px;height:${HEIGHT}px;overflow:hidden;background:${TOKENS.gold};font-family:'Lexend Variable';color:${TOKENS.goldText}}
-.strip{position:absolute;inset:0 0 0 ${STRIP_LEFT}px;background:${TOKENS.background}}
+.og{position:relative;width:${WIDTH}px;height:${HEIGHT}px;overflow:hidden;background:${TOKENS.background};font-family:'Lexend Variable';color:${TOKENS.text}}
 .text{position:absolute;left:80px;top:0;bottom:62px;width:${TEXT_WIDTH}px;display:flex;flex-direction:column}
+.name,.title{color:${TOKENS.gold}}
 .name{margin-top:150px;font-weight:900;line-height:.94;text-transform:uppercase;letter-spacing:.01em;white-space:nowrap}
 .eyebrow{margin-top:120px;font-weight:700;font-size:26px;letter-spacing:.12em;text-transform:uppercase}
 .title{margin-top:24px;font-weight:700;line-height:.98;text-transform:uppercase;letter-spacing:.01em}
@@ -102,9 +101,8 @@ html,body{margin:0}
 .domain{margin-top:auto;font-weight:700;font-size:24px;letter-spacing:.12em;text-transform:uppercase}
 .mark{position:absolute;left:${MARK_LEFT}px;top:${MARK_TOP}px;width:${MARK_BOX}px;height:${MARK_BOX}px;transform:rotate(5deg)}
 .photo{position:absolute;left:${PHOTO_LEFT}px;top:${PHOTO_TOP}px;width:${PHOTO_BOX.width}px;height:${PHOTO_BOX.height}px;display:flex;align-items:center;justify-content:center}
-.photo img{box-sizing:border-box;border:${PHOTO_EDGE}px solid ${TOKENS.fillEdge};box-shadow:${PHOTO_SHADOW}px ${PHOTO_SHADOW}px 0 ${TOKENS.red};rotate:2deg}
+.photo img{box-sizing:border-box;border:${PHOTO_EDGE}px solid ${TOKENS.gold};box-shadow:${PHOTO_SHADOW}px ${PHOTO_SHADOW}px 0 ${TOKENS.throw};rotate:2deg}
 </style></head><body><div class="og">
-<div class="strip"></div>
 ${art}
 <div class="text"><div class="name"></div><div class="eyebrow"></div><div class="title"></div><div class="tag"></div><div class="domain"></div></div>
 </div></body></html>`;

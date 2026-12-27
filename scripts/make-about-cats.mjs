@@ -98,7 +98,7 @@ const filter = (scale) => {
     `${steps}<feMerge result="block">${merge}</feMerge>` +
     `<feFlood flood-color="${paint('red')}"/><feComposite in2="block" operator="in" result="red"/>` +
     `<feFlood flood-color="${paint('gold-text')}"/><feComposite in2="edge" operator="in" result="ink"/>` +
-    `<feFlood flood-color="${paint('light-ground')}"/><feComposite in2="rim" operator="in" result="white"/>` +
+    `<feFlood flood-color="${paint('light-block-ink')}"/><feComposite in2="rim" operator="in" result="white"/>` +
     `<feMerge><feMergeNode in="red"/><feMergeNode in="ink"/><feMergeNode in="white"/><feMergeNode in="SourceGraphic"/></feMerge>` +
     `</filter>`
   );

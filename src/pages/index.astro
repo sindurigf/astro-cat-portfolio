@@ -131,14 +131,13 @@ const statWall = wallClasses({ sm: [[0, 1]] }, STATS.length);
         <HeroField client:load />
 
         {/*
-        Spans, not <p>: WAVE reads short bold paragraphs as headings. No
-        `border-border`: it fails SC 1.4.11 here and would beat `.surface-gold`'s.
+        Spans, not <p>: WAVE reads short bold paragraphs as headings.
       */}
         <div class="hero-marks" aria-hidden="true" lang={MOTTO.lang}>
-          <span class="hero-sticker -rotate-3 bg-block-gold text-gold-text shadow-hard-mark-8">
+          <span class="hero-sticker -rotate-3 border-fill-edge bg-block-gold text-block-ink shadow-hard-mark-8">
             {MOTTO_STICKERS[0]}
           </span>
-          <span class="hero-sticker rotate-3 bg-surface text-red-text shadow-hard-mark-8">
+          <span class="hero-sticker rotate-3 border-border bg-surface text-sticker-text shadow-hard-mark-8">
             {MOTTO_STICKERS[1]}
           </span>
         </div>
