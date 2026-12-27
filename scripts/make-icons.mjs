@@ -41,6 +41,8 @@ const TAB_BORDER = 1;
 const BLOCK_FROM = 1;
 /* The block is swept in steps of 1px of the 512px render, so no step shows. */
 const BLOCK_STEPS = Math.ceil((BLOCK_DEPTH * TAB_MASTER) / ICON_SIZE);
+/* A 512px filter render takes longer than Playwright's 30 s default on a software renderer. */
+const RENDER_TIMEOUT_MS = 180_000;
 
 const svg = (viewBox, inner) =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${viewBox}">${inner}</svg>`;
@@ -105,7 +107,10 @@ const render = async (markup, size, file, { ground, span = 1 } = {}) => {
       markup.replace('<svg ', `<svg width="${side}" height="${side}" `) +
       '</body></html>',
   );
-  const png = await page.screenshot({ omitBackground: !ground });
+  const png = await page.screenshot({
+    omitBackground: !ground,
+    timeout: RENDER_TIMEOUT_MS,
+  });
   if (file) writeFileSync(file, png);
   await page.close();
   return png;
