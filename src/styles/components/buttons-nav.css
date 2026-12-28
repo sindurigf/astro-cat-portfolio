@@ -461,7 +461,8 @@
       outline-color: var(--solid-label, var(--color-gold-text));
     }
 
-    & [aria-current]:focus-visible {
+    /* The ring takes the label's color, so it reads on whichever fill the brick has. */
+    & :is(.nav-sticker, [aria-current]):focus-visible {
       outline-color: currentColor;
     }
 
@@ -514,11 +515,6 @@
     border-color: var(--brick-edge, var(--color-fill-edge));
     background-color: var(--brick-fill, var(--color-brick));
     color: var(--brick-label, var(--color-block-ink));
-  }
-
-  /* The ring takes the label's color, so it reads on whichever fill the brick has. */
-  .header-bricks .nav-sticker:focus-visible {
-    outline-color: currentColor;
   }
 
   .nav-sticker-large {

@@ -193,6 +193,11 @@
     text-decoration-thickness: var(--underline-thick);
   }
 
+  /* Inside the link: outside, the brick's own ring color would lie on the page. */
+  .post-contents a:focus-visible {
+    outline-offset: var(--focus-offset-inset);
+  }
+
   .post-contents li + li {
     @apply edge-t border-border;
   }

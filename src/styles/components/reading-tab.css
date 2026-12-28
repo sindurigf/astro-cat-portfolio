@@ -39,7 +39,9 @@
       @apply bg-cyan text-background;
     }
 
+    /* The label's color, so the ring reads on the hover fill too. */
     &:focus-visible {
+      outline-color: currentColor;
       outline-offset: var(--focus-offset-inset);
     }
   }
@@ -85,7 +87,9 @@
       @apply bg-cyan text-background;
     }
 
+    /* The label's color, so the ring reads on the hover fill too. */
     &:focus-visible {
+      outline-color: currentColor;
       outline-offset: var(--focus-offset-inset);
     }
 
