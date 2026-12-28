@@ -270,6 +270,22 @@ Dashboard settings that change what ships without a file change.
 | Minimum TLS version       | 1.2            | 1.3 alone locks out older devices that cannot update       |
 | Hotlink Protection        | Off            | Refuses images to link previews and feed readers           |
 
+### Missing hashed files
+
+- For minutes during a deploy, a location still on the old version answers 404
+  for the new version's `/_astro/` files
+  ([version skew](https://developers.cloudflare.com/workers/versions-and-deployments/version-skew/)).
+- `public/_headers` cannot match on status, so that 404 also carries
+  `immutable`, and browsers keep it for a year.
+- A response header rule replaces the header. In the zone: Rules, Overview,
+  Create rule, Response Header Transform Rule.
+  - Name: `Never store missing hashed files`
+  - Custom filter expression:
+    `(starts_with(http.request.uri.path, "/_astro/") and http.response.code ge 400)`
+  - Set static, `Cache-Control`, `no-store`
+- Not in the Worker: `/_astro/*` or every 404 would then count toward the Free
+  plan's 100,000 requests a day, and past that the homepage answers 429.
+
 ## Repository settings
 
 - CI (`.github/workflows/a11y.yml`) needs no secrets and no Cloudflare
