@@ -201,6 +201,7 @@ every size (SC 1.4.6, as /accessibility claims); non-text needs 3.0 (SC
 | `error-mark` #030E19         | `error-fill` #E5E2E1   | text       | Heading and mark of an error                              | 7.0   | 15.08 | pass       |
 | `sticker-text` #FFCB1F       | `background` #030E19   | text       | Stickers                                                  | 7.0   | 12.78 | pass       |
 | `sticker-text` #FFCB1F       | `surface` #051927      | text       | A sticker on its own fill                                 | 7.0   | 11.76 | pass       |
+| `block-ink` #030E19          | `error-fill` #E5E2E1   | text       | A sticker on gold                                         | 7.0   | 15.08 | pass       |
 | `block-ink` #030E19          | `brick` #E5E2E1        | text       | Header and menu links                                     | 7.0   | 15.08 | pass       |
 | `block-subtle` #1D3444       | `block-light` #E5E2E1  | text       | Quiet text on a light block                               | 7.0   | 10.02 | pass       |
 | `cyan` #00DCFD               | `background` #030E19   | text       | Hover text; the focus ring (needs 3)                      | 7.0   | 11.71 | pass       |
@@ -290,8 +291,10 @@ set; hex values and ratios are in the generated [Contrast](#contrast) table:
 - No `gold-subtle`: a third step would be indistinguishable from `gold-text`.
   Below `gold-muted`, hierarchy is weight and size.
 - No `cyan`, `red` or `red-text` on gold, not even a shadow: `.surface-gold`
-  turns `red` and `mark` to `fill-edge`, so no red is cast on gold. A
-  `.sticker` carries its own `surface` ground, the page color of its mode.
+  turns `red` and `mark` to `fill-edge`, so no red is cast on gold.
+- A `.sticker` on gold is light in both modes, `error-fill` with a `block-ink`
+  label, or the green `sticker-text` in light mode: a dark one is lost where it
+  crosses onto the dark page.
 - A utility written inside a gold section (`border-border`, `text-subtle`)
   beats the subtree default and is a bug. axe misses it;
   `tests/gold-surface.spec.ts` catches it.

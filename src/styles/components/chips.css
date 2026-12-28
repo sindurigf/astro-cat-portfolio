@@ -27,8 +27,10 @@
       font-bold uppercase tracking-label text-sticker-text shadow-hard-mark-4;
   }
 
+  /* Light in both modes: a dark one is lost where it crosses onto the dark page. */
   .surface-gold .sticker {
-    color: var(--color-sticker-text);
+    background-color: var(--color-error-fill);
+    color: var(--color-block-ink);
   }
 
   .chip-sticker {

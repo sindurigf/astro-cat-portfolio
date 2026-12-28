@@ -44,6 +44,7 @@
     --color-error-fill: var(--color-light-ground);
     --color-error-mark: var(--color-light-red-text);
     --color-sticker-text: var(--color-light-gold-text);
+    --sticker-clip: border-box;
     --color-mark: var(--color-light-red);
     --page-mark: var(--color-mark);
     /* Restated: these resolve their color at the root, where it keeps the dark value. */
@@ -92,7 +93,9 @@
 
   /* Green words take the shade that reads at 7:1 on the ground; in a block the token is the block's ink. */
   :is(:root.light main, main .mode-light)
-    :is(.text-gold, .motion-toggle:not(:hover)):not(.mode-dark *),
+    :is(.text-gold, .motion-toggle:not(:hover), .surface-gold .sticker):not(
+      .mode-dark *
+    ),
   :is(:root.light main, main .mode-light)
     :is(.prose, .bullet-list)
     li:not(.mode-dark *)::marker {
