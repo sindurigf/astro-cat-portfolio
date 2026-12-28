@@ -88,7 +88,8 @@ What happens without the `CONTACT_NOTIFY_TO` secret:
 
 `CHECK_ROOT=<dir>` points `check:tokens`, `css`, `wording`, `pins`, `classes`, `csp`,
 `untransformed`, `title-case`, `images-of-text`, `links` and `audit` at another tree. The `tests/check-*.spec.ts`
-self-tests use it to run each check on a passing and a failing fixture.
+self-tests use it to run each check on a passing and a failing fixture;
+`check-audit.spec.ts` tests its parser directly.
 
 ### WebKit
 
