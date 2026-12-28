@@ -39,7 +39,7 @@
   }
 
   .surface-gold :is(.rotate-3, .-rotate-3).sticker {
-    background-clip: border-box;
+    background-clip: var(--sticker-clip, padding-box);
   }
 
   /* On the hero `text-gold` is the ground and `gold-text` the page text; the pause glyph takes the text color, and the block's ink on its gold hover fill. */

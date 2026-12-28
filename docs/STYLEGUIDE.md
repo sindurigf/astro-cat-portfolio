@@ -201,6 +201,7 @@ every size (SC 1.4.6, as /accessibility claims); non-text needs 3.0 (SC
 | `error-mark` #030E19         | `error-fill` #E5E2E1   | text       | Heading and mark of an error                              | 7.0   | 15.08 | pass       |
 | `sticker-text` #FFCB1F       | `background` #030E19   | text       | Stickers                                                  | 7.0   | 12.78 | pass       |
 | `sticker-text` #FFCB1F       | `surface` #051927      | text       | A sticker on its own fill                                 | 7.0   | 11.76 | pass       |
+| `block-ink` #030E19          | `error-fill` #E5E2E1   | text       | A sticker on gold                                         | 7.0   | 15.08 | pass       |
 | `block-ink` #030E19          | `brick` #E5E2E1        | text       | Header and menu links                                     | 7.0   | 15.08 | pass       |
 | `block-subtle` #1D3444       | `block-light` #E5E2E1  | text       | Quiet text on a light block                               | 7.0   | 10.02 | pass       |
 | `cyan` #00DCFD               | `background` #030E19   | text       | Hover text; the focus ring (needs 3)                      | 7.0   | 11.71 | pass       |
@@ -290,8 +291,10 @@ set; hex values and ratios are in the generated [Contrast](#contrast) table:
 - No `gold-subtle`: a third step would be indistinguishable from `gold-text`.
   Below `gold-muted`, hierarchy is weight and size.
 - No `cyan`, `red` or `red-text` on gold, not even a shadow: `.surface-gold`
-  turns `red` and `mark` to `fill-edge`, so no red is cast on gold. A
-  `.sticker` carries its own `surface` ground, the page color of its mode.
+  turns `red` and `mark` to `fill-edge`, so no red is cast on gold.
+- A `.sticker` on gold is light in both modes, `error-fill` with a `block-ink`
+  label, or the green `sticker-text` in light mode: a dark one is lost where it
+  crosses onto the dark page.
 - A utility written inside a gold section (`border-border`, `text-subtle`)
   beats the subtree default and is a bug. axe misses it;
   `tests/gold-surface.spec.ts` catches it.
@@ -545,8 +548,8 @@ with a comment beside it.
 
 ### Gutter and column
 
-- The gutter is `.page-gutter` (`px-4 sm:px-6`) on the header, `<main>` and
-  `<footer>` only. Never add or remove horizontal padding on a page
+- The gutter is `.page-gutter` (`px-4 sm:px-6`) on the report band, the
+  header, the no-JavaScript navigation, `<main>` and `<footer>` only. Never add or remove horizontal padding on a page
   container: it breaks the 273px box the heading floors are calibrated to.
 - `.band` breaks out of the gutter with negative margins that duplicate
   `.page-gutter`'s four values; change them together.
@@ -1149,8 +1152,9 @@ A heading, a sentence, one way on. Enforced by `tests/empty-states.spec.ts`,
   `autofocus`, no `role="alert"` (focus already announces it; some screen
   readers read an alert twice).
 - A status region exists, empty, before anything is written to it.
-- The only live regions: the contact form's status and the photo viewer's count
-  and caption. Every
+- The only live regions: the contact form's status, the photo viewer's count
+  and caption, Let It Fall's status, the text size status, the Copy button's
+  status and the `/brand` search status. Every
   other state is its own page.
 - The photo viewer decodes before it swaps, then writes `src`, caption and
   count together, so nothing is announced before it is painted.
@@ -1289,7 +1293,8 @@ No rule or divider joins the footer to the page.
   colors), so the throw meets the fill; 3deg tilt, 4px red shadow with
   `lift-control`. They straighten on hover and focus.
 - On hover and focus the top right corner curls: a `--size-sticker-peel`
-  (26px) flap in `::after` over a cut in `::before`, `--peel-in-time` 250ms
+  (26px) `::before` draws the cut and the flap in one gradient (`::after` is
+  the press's hit strip), `--peel-in-time` 250ms
   in, `--peel-out-time` 200ms out, at once under reduced motion. Never
   `clip-path` on the tile itself: it clips the focus ring.
 - One colorway, the `.badge` inversion: `text` fill, `background` glyph
@@ -1311,9 +1316,9 @@ Enforced by `tests/nav-current.spec.ts`, `tests/mobile-menu.spec.ts`,
 
 - An `<aside>` named "Accessibility help" above `<header>`, on the page ground
   in both modes. It scrolls away; the header still sticks.
-- One link, `REPORT_LINK` in `src/lib/nav.ts`: "Report an Accessibility
+- One link, `REPORT_LINK_LABEL` in `src/lib/nav.ts`: "Report an Accessibility
   Problem", to the GitHub issue form (`reportProblemHref` in
-  `src/lib/accessibility-facts.ts`) with Page Address set to the page's
+  `src/lib/report-link.ts`) with Page Address set to the page's
   canonical URL, or Report a Barrier on `/accessibility` while Public
   reporting is a placeholder. Same tab, no new window. Second
   in tab order, after the skip link (SC 2.4.1, 3.2.6).
