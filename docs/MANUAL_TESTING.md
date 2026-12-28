@@ -851,10 +851,10 @@ From the Accessible Astro checklist and
 
 - **Automated:** heading hierarchy and one `h1`, content in landmarks, skip
   link, page titles, forced colors, reduced motion, focus contrast, duplicate
-  IDs (`duplicate-id-aria` runs under `wcag2a`).
+  IDs (`duplicate-id-aria` runs under `wcag2a`), consistent help
+  (`tests/report-band.spec.ts`).
 - **Not applicable:** new-tab links (no `target=`), captions and audio
-  description (no published video), dragging, authentication, redundant entry,
-  consistent help.
+  description (no published video), dragging, authentication, redundant entry.
 - **By construction:** content behind the menu is inert (native `<dialog>`
   with `showModal()`).
 - **Rejected:** "do not link the logo on the homepage" (no WCAG basis).
