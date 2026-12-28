@@ -23,7 +23,7 @@ const shared = {
   previewUrls: true,
 
   // Only what the Worker's code logs: /privacy says page loads are not logged.
-  // Set here, not in the dashboard, which a deploy overwrites.
+  // Set here, not in the dashboard: docs/DEPLOYMENT.md#when-a-deploy-stops.
   observability: {
     logs: {
       enabled: true,
@@ -90,7 +90,7 @@ export default defineConfig(({ mode }) => {
       // TODO(fork): Your Worker's name in Cloudflare.
       name: 'example-site',
 
-      // A deploy replaces domains with this list, dropping dashboard-only ones.
+      // The full list: a deploy drops dashboard-only domains, or stops.
       // TODO(fork): Your domain.
       domains: ['example.com'],
 

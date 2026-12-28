@@ -40,17 +40,31 @@ To check the configuration without deploying:
 npm run build && npm run deploy -- --dry-run
 ```
 
-- Custom domains belong in `cloudflare.config.ts`: a deploy replaces the
-  Worker's domains, removing dashboard-only domains.
+- Custom domains belong in `cloudflare.config.ts`. A deploy removes domains set
+  only in the dashboard, or [stops](#when-a-deploy-stops).
 - Published PDFs are kept out of search: `/*.pdf` in `public/_headers` sends
   `X-Robots-Tag: noindex`, so the page that links a PDF is the search result.
   To have them indexed, delete that rule and the two tests that assert it
   (`tests/headers-rules.spec.ts`, `tests/served-types.spec.ts`).
 - Preview deployments run on workers.dev, outside the zone, so zone features
   (e.g. JavaScript Detections) only show on production.
-- `previewUrls` is set in `cloudflare.config.ts`; a dashboard toggle is reset by the
-  next deploy. Previews are public to anyone with the URL and use production
-  bindings: a message sent from one lands in the production D1 and inbox.
+- `previewUrls` is set in `cloudflare.config.ts`. A deploy resets the dashboard
+  toggle, or [stops](#when-a-deploy-stops). Previews are public to anyone with
+  the URL and use production bindings: a message sent from one lands in the
+  production D1 and inbox.
+
+### When a deploy stops
+
+- `cf` compares the file with the live Worker when Cloudflare records the last
+  change as made in the dashboard, and asks before undoing anything. For a last
+  change made through the API it always asks.
+- Workers Builds has no terminal to ask in, so the build fails before the
+  upload and the old version stays live. Preview uploads stop the same way.
+- A database declared by `name` always counts as a difference, so a dashboard
+  change stops the next build even when every setting matches the file.
+- To continue, copy the change into `cloudflare.config.ts`, then run
+  `npm run build && npm run deploy` in a terminal, read the difference and
+  confirm.
 
 ## After a deploy
 
@@ -173,6 +187,8 @@ npx cf d1 migrations apply <database-id>
 ```
 
 - **`cf d1` commands act on the live database unless given `--local`.**
+- A deploy stops when the database exists outside the EU. A jurisdiction cannot
+  be changed: create an EU database under a new `name` and copy the messages.
 - Until the migrations run, the deployed form answers 503: the table it writes
   to does not exist yet.
 - Run the migrations command before deploying any commit that adds a file to
@@ -203,9 +219,10 @@ Needs Email Routing on the zone, your inbox verified as a destination, and that
 address as a runtime secret:
 
 ```sh
-npx cf workers secrets update CONTACT_NOTIFY_TO --worker <name> \
-  --type secret_text --text <your-address>
+npx cf workers secrets update CONTACT_NOTIFY_TO --worker <name> --type secret_text
 ```
+
+`cf` asks for the address, which keeps it out of the shell history.
 
 In the dashboard it goes under the Worker's Settings > Variables and Secrets,
 not Build (the runtime never sees Build). Without it, messages are still stored,
