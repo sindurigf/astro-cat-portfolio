@@ -444,8 +444,10 @@ Rejected:
   - a changed or removed upper-case numeric constant in `tests/`; a raised or
     removed `*BUDGET*` or `*TOLERANCE*`, a new map key above its fallback, a
     budget multiplied where it is used;
-  - edits to what picks the tests: the Playwright configs, `tests/tags.ts`,
-    `tests/test.ts`, `tests/ports.ts`, `scripts/shard-tests.mjs`, a step
+  - edits to what picks the tests: `playwright.config.ts`,
+    `playwright.worker.config.ts`, `tests/tags.ts`, `tests/test.ts`,
+    `tests/reporters/no-skips.ts`, `tests/ports.ts`,
+    `scripts/shard-tests.mjs`, a step
     dropped from a `test`, `check` or `build` script, a new pre or post hook;
   - a new or edited rejected finding, an edit to the guard, any change under
     `.github/workflows` or `.github/actions`.
@@ -529,8 +531,8 @@ in `wrangler.jsonc`).
   Masters are JPEG, metadata stripped, never cropped on display: tiles, pairs,
   strips, figures, covers and sharing cards show the whole file. Only a post
   card cover is a crop, and the `/blog` sharing card that takes it.
-- Fixed-size photos pass `DENSITIES`; fluid ones pass `WIDTHS` and `sizes`
-  from `src/lib/image-densities.ts`. `WIDTHS` steps at most 1.5x; `sizes` is
+- Photos pass `widths` and `sizes`: `WIDTHS` in `src/lib/image-densities.ts`
+  unless a component needs its own steps. `WIDTHS` steps at most 1.5x; `sizes` is
   the real drawn width. `tests/image-size.spec.ts` fails on stretching,
   more than 1.5x oversize, or `sizes` over 1.1x.
 - Exception: the `/about` cat card photo has two drawn widths, so
