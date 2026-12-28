@@ -33,8 +33,22 @@
    * color shows outside it as a fringe, so it stops at the padding box; a fill
    * clipped under a border of its own color leaves a seam of ground between
    * them, so a matching pair keeps the fill under the border. tests/tilt.spec.ts.
+   * An upright page-colored edge shows the same fringe at fractional zoom.
    */
-  :is(.rotate-3, .-rotate-3) {
+  :is(
+    .rotate-3,
+    .-rotate-3,
+    .card,
+    .gold-column,
+    .btn-primary,
+    .btn-secondary,
+    .section-brick,
+    .press-brick,
+    .post-contents,
+    .footer-name,
+    .hero + *,
+    a.chip
+  ) {
     background-clip: padding-box;
   }
 
