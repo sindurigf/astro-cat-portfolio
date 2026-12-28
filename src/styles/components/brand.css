@@ -384,16 +384,10 @@
     --dark-mark: var(--color-mark);
     --dark-block-gold: var(--color-block-gold);
     --dark-gold-muted: var(--color-gold-muted);
-    --dark-fill-edge: var(--color-fill-edge);
     --dark-block-subtle: var(--color-block-subtle);
-    --dark-brick: var(--color-brick);
-    --dark-error-fill: var(--color-error-fill);
-    --dark-error-mark: var(--color-error-mark);
-    --dark-sticker-text: var(--color-sticker-text);
     --dark-gold-text: var(--color-gold-text);
     --dark-gold-link: var(--color-gold-link);
     --dark-gold-btn-label: var(--color-gold-btn-label);
-    --dark-block-light: var(--color-block-light);
   }
 
   :root.light .mode-dark {
@@ -412,17 +406,18 @@
     --color-gold: var(--dark-block-gold);
     --color-block-gold: var(--dark-block-gold);
     --color-gold-muted: var(--dark-gold-muted);
-    --color-fill-edge: var(--dark-fill-edge);
+    --color-fill-edge: var(--dark-block-ink);
     --color-block-ink: var(--dark-block-ink);
     --color-block-subtle: var(--dark-block-subtle);
-    --color-brick: var(--dark-brick);
-    --color-error-fill: var(--dark-error-fill);
-    --color-error-mark: var(--dark-error-mark);
-    --color-sticker-text: var(--dark-sticker-text);
+    --color-brick: var(--dark-text);
+    --color-error-fill: var(--dark-text);
+    --color-error-mark: var(--dark-block-ink);
+    --color-sticker-text: var(--dark-block-gold);
+    --sticker-clip: padding-box;
     --color-gold-text: var(--dark-gold-text);
     --color-gold-link: var(--dark-gold-link);
     --color-gold-btn-label: var(--dark-gold-btn-label);
-    --color-block-light: var(--dark-block-light);
+    --color-block-light: var(--dark-text);
     --shadow-brick: var(--brick-throw) var(--brick-throw) 0 var(--color-red);
     --inset-shadow-current: inset 0 0 0 var(--block-edge) var(--color-gold-text);
     color-scheme: dark;

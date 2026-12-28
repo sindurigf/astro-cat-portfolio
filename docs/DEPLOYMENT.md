@@ -142,13 +142,13 @@ The Worker's bindings, declared in [`cloudflare.config.ts`](../cloudflare.config
 except `ASSETS`, which the Astro adapter adds, and the secret
 ([pipeline](../ARCHITECTURE.md#the-contact-endpoint)).
 
-| Binding              | Type          | Used by                                           |
-| -------------------- | ------------- | ------------------------------------------------- |
-| `MESSAGES_DB`        | D1            | Contact messages, the retention sweep, resend     |
-| `CONTACT_MAILER`     | Send Email    | Notification email ([setup](#contact-form-email)) |
-| `CONTACT_RATE_LIMIT` | Rate Limiting | Submissions per sender key ([setup](#rate-limit)) |
-| `ASSETS`             | Static assets | `/videos/*` byte ranges                           |
-| `CONTACT_NOTIFY_TO`  | Secret        | Notification recipient                            |
+| Binding              | Type          | Used by                                                  |
+| -------------------- | ------------- | -------------------------------------------------------- |
+| `MESSAGES_DB`        | D1            | Contact messages, the retention sweep, resend            |
+| `CONTACT_MAILER`     | Send Email    | Notification email ([setup](#contact-form-email))        |
+| `CONTACT_RATE_LIMIT` | Rate Limiting | Submissions per sender key ([setup](#rate-limit))        |
+| `ASSETS`             | Static assets | `/videos/*` byte ranges, gzipped `COMPRESSED_PAGE_PATHS` |
+| `CONTACT_NOTIFY_TO`  | Secret        | Notification recipient                                   |
 
 ## D1
 
@@ -273,6 +273,22 @@ Dashboard settings that change what ships without a file change.
 | Zone HSTS                 | Off            | Replaces the `Strict-Transport-Security` in `_headers`     |
 | Minimum TLS version       | 1.2            | 1.3 alone locks out older devices that cannot update       |
 | Hotlink Protection        | Off            | Refuses images to link previews and feed readers           |
+
+### Missing hashed files
+
+- For minutes during a deploy, a location still on the old version answers 404
+  for the new version's `/_astro/` files
+  ([version skew](https://developers.cloudflare.com/workers/versions-and-deployments/version-skew/)).
+- `public/_headers` cannot match on status, so that 404 also carries
+  `immutable`, and browsers keep it for a year.
+- A response header rule replaces the header. In the zone: Rules, Overview,
+  Create rule, Response Header Transform Rule.
+  - Name: `Never store missing hashed files`
+  - Custom filter expression:
+    `(starts_with(http.request.uri.path, "/_astro/") and http.response.code ge 400)`
+  - Set static, `Cache-Control`, `no-store`
+- Not in the Worker: `/_astro/*` or every 404 would then count toward the Free
+  plan's 100,000 requests a day, and past that the homepage answers 429.
 
 ## Repository settings
 

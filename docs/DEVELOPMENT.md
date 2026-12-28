@@ -71,7 +71,7 @@ What happens without the `CONTACT_NOTIFY_TO` secret:
 | `npm run check:csp`            | `script-src` and `style-src` in `public/_headers` hash exactly the build's inline blocks; `-- --write` fixes them; needs `npm run build`                                                                        |
 | `npm run check:untransformed`  | No built file is byte-identical to a source image outside `SERVED_AS_IS` in `scripts/check-allow-lists.mjs`                                                                                                     |
 | `npm run check:title-case`     | Built headings, titles, summaries, `og:title` and button labels are in Chicago title case; needs `npm run build`                                                                                                |
-| `npm run check:exif`           | No EXIF, XMP or IPTC in JPEG, PNG or WebP under `src/assets`, `public` and `artwork`; AVIF is not read                                                                                                          |
+| `npm run check:exif`           | No EXIF, XMP or IPTC in JPEG, PNG or WebP, and no EXIF or XMP in AVIF, under the `ROOTS` in `scripts/check-exif.mjs`; image types it cannot read, such as GIF and HEIC, fail                                    |
 | `npm run check:images-of-text` | No `<text>` or `<tspan>` in an SVG file or inline SVG, no canvas `fillText` or `strokeText` in `src/`; needs `npm run build`                                                                                    |
 | `npm run check:pdf`            | Every PDF in `public/` against PDF/UA-1, veraPDF in Docker                                                                                                                                                      |
 | `npm run check:commits`        | Commit subjects match `type: Sentence.` and carry no AI attribution, against `origin/main`                                                                                                                      |
@@ -81,7 +81,7 @@ What happens without the `CONTACT_NOTIFY_TO` secret:
 | `npm run test:a11y`            | Playwright suite in Chromium and Firefox; CI adds WebKit                                                                                                                                                        |
 | `npm run test:webkit`          | The same suite in WebKit, in Playwright's Docker image                                                                                                                                                          |
 | `npm run test:a11y:ui`         | The same suite in Playwright's UI mode                                                                                                                                                                          |
-| `npm run test:worker`          | Worker specs, local D1: contact endpoint, byte ranges, types, /blog pager, failed sweeps and missing bindings                                                                                                   |
+| `npm run test:worker`          | Worker specs, local D1: contact endpoint, byte ranges, types, /blog pager, page compression, failed sweeps and missing bindings                                                                                 |
 | `npm run test:demo`            | Demo specs against a `NOINDEX` demo build                                                                                                                                                                       |
 | `npm run test:coverage`        | `test:a11y` in Chromium, with line and branch coverage of `src/`                                                                                                                                                |
 | `npm run check:live`           | Production headers and markup against this repository                                                                                                                                                           |
@@ -94,8 +94,9 @@ What happens without the `CONTACT_NOTIFY_TO` secret:
 | `npm run box-cat`              | Render the box cat logo, roundel and footer mascot SVGs in `src/assets/` from `src/lib/box-cat.ts` and the cut-outs in `artwork/cats/`                                                                          |
 
 `CHECK_ROOT=<dir>` points `check:tokens`, `css`, `wording`, `pins`, `classes`, `csp`,
-`untransformed`, `title-case`, `images-of-text` and `links` at another tree. The `tests/check-*.spec.ts`
-self-tests use it to run each check on a passing and a failing fixture.
+`untransformed`, `title-case`, `images-of-text`, `links` and `audit` at another tree. Their self-tests in `tests/`
+use it to run each check on a passing and a failing fixture, except
+`check-audit.spec.ts`, which tests its parser directly.
 
 ### WebKit
 
@@ -262,7 +263,7 @@ src/
   plugins/          Markdown plugins
   scripts/          Browser modules that are not islands
   styles/           global.css (tokens, imports), base, components/, light mode
-  worker.ts         Worker entry: Astro's handler, /videos/* byte ranges, the retention sweep and resend
+  worker.ts         Worker entry: Astro's handler, /videos/* byte ranges, page gzip, the retention sweep and resend
 public/             Static files served from the site root, including _headers
 artwork/            Source artwork the build never reads
 migrations/         D1 schema

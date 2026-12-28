@@ -40,6 +40,7 @@ const PAIRS = [
   ['error-mark', 'error-fill', 'text', 'Heading and mark of an error'],
   ['sticker-text', 'background', 'text', 'Stickers'],
   ['sticker-text', 'surface', 'text', 'A sticker on its own fill'],
+  ['block-ink', 'error-fill', 'text', 'A sticker on gold'],
   ['block-ink', 'brick', 'text', 'Header and menu links'],
   ['block-subtle', 'block-light', 'text', 'Quiet text on a light block'],
   ['cyan', 'background', 'text', 'Hover text; the focus ring (needs 3)'],

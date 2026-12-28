@@ -16,6 +16,7 @@
 #      `npx cf auth login`, or CLOUDFLARE_API_TOKEN with CLOUDFLARE_ACCOUNT_ID;
 #      else exits 2; CHECK_LIVE_SKIP_D1=1 skips it and says so)
 #  11. the default og:image refused to a request referred by another site
+#  12. a missing file under /_astro/ that browsers may store
 # Body rules match anywhere, not inside expected tag shapes: injections vary.
 #
 # Usage: sh scripts/check-live.sh [origin]   (default: src/site.config.ts `site.url`)
@@ -527,6 +528,25 @@ case "$og_result" in
     fail "$OG_IMAGE" "not served when referred by $FOREIGN_REFERER: $og_result; a 403 is Hotlink Protection"
     ;;
 esac
+
+# Rule 12. public/_headers marks these paths immutable, missing ones too, and a
+# deploy can miss a file for minutes: docs/DEPLOYMENT.md#missing-hashed-files.
+MISSING_ASSET=/_astro/check-live-no-such-file.js
+RESPONSES=$((RESPONSES + 1))
+missing_status=$(curl --silent --show-error --max-time "$TIMEOUT_SECONDS" \
+  --user-agent "$USER_AGENT" --dump-header "$TMP/missing.raw" --output /dev/null \
+  --write-out '%{http_code}' "$TARGET$MISSING_ASSET?$CACHE_BUST") ||
+  die "could not fetch $TARGET$MISSING_ASSET"
+tr -d '\r' < "$TMP/missing.raw" > "$TMP/missing.head"
+missing_cache=$(live_header cache-control "$TMP/missing.head" || true)
+if [ "$missing_status" != 404 ]; then
+  fail "$MISSING_ASSET" "status $missing_status, expected 404"
+elif [ "$missing_cache" != no-store ]; then
+  fail "$MISSING_ASSET" "browsers may store this 404: Cache-Control is ${missing_cache:-not sent}, expected no-store"
+  detail "add the response header rule in docs/DEPLOYMENT.md#missing-hashed-files"
+else
+  printf 'ok    %s\n' "$MISSING_ASSET is not stored"
+fi
 
 # Rule 9, with expected_for's glob. From a file: a `for` list would expand `/*`
 # and a pipe's subshell would lose FAILURES.
