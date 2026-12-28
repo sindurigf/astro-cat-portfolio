@@ -635,6 +635,8 @@ in `public/`.
   (`attachCustomHeaders` in `node_modules/miniflare/dist/src/workers/assets/`).
 - `immutable` for a year on `/_astro/*` only: Vite content-hashes those names.
   An unhashed file there stays stale for a year in every browser that has it.
+  A missing one is `no-store`, by a dashboard rule
+  ([DEPLOYMENT](docs/DEPLOYMENT.md#missing-hashed-files)).
 - Everything else gets `Cache-Control: no-transform` alone, so browsers
   revalidate against the ETag. `/favicon.*` and the feeds detach it so
   Cloudflare compresses them; sitemaps and `llms.txt` are too small to gain.
