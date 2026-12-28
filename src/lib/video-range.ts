@@ -11,7 +11,7 @@ import {
 
 /*
  * Workers static assets answer `Range` with 200; Safari and iOS need 206, so
- * `run_worker_first` routes /videos/ here. Not dead code.
+ * `runWorkerFirst` routes /videos/ here. Not dead code.
  */
 
 export const VIDEO_PATH_PREFIX = '/videos/';

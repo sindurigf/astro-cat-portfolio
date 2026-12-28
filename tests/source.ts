@@ -2,7 +2,7 @@ import { globSync, readFileSync } from 'node:fs';
 import { defined } from '../src/lib/defined';
 import { captures } from './captures';
 import { expect } from '@playwright/test';
-import ts from 'typescript';
+import cloudflareConfig from '../cloudflare.config';
 import {
   cssColorToken as readCssColorToken,
   GLOBAL_CSS,
@@ -12,7 +12,6 @@ import { SITE_CONFIG } from '../src/site.config';
 /** Values read from the repository, not copied, so a stale copy cannot pass. */
 const ASTRO_CONFIG = 'astro.config.mjs';
 const CONTENT_CONFIG = 'src/content.config.ts';
-const WRANGLER_CONFIG = 'wrangler.jsonc';
 
 export { GLOBAL_CSS };
 
@@ -61,19 +60,23 @@ export const blogCategories = (): string[] => {
   );
 };
 
-/** wrangler.jsonc: `JSON.parse` rejects its comments and trailing commas; TypeScript's reader does not. */
-export const wranglerConfig = <T>(): T => {
-  const { config, error } = ts.parseConfigFileTextToJson(
-    WRANGLER_CONFIG,
-    readFileSync(WRANGLER_CONFIG, 'utf8'),
-  );
-  if (error) {
-    throw new Error(
-      `${WRANGLER_CONFIG} does not parse: ` +
-        ts.flattenDiagnosticMessageText(error.messageText, '\n'),
-    );
+/* Optional: a fork without the contact form deletes them. */
+interface ContactBindings {
+  CONTACT_MAILER?: { allowedSenderAddresses?: readonly string[] };
+  CONTACT_RATE_LIMIT?: { simple: { limit: number; period: number } };
+}
+
+/** The production Worker's settings, as `cf deploy` reads them. */
+export const workerSettings = () => {
+  const { worker } = cloudflareConfig({
+    mode: 'production',
+    isPreview: false,
+  });
+  if (!('env' in worker)) {
+    throw new Error('cloudflare.config.ts gives production the demo Worker.');
   }
-  return config as T;
+  const env: ContactBindings = worker.env;
+  return { ...worker, env };
 };
 
 const PNG_SIGNATURE = '89504e470d0a1a0a';

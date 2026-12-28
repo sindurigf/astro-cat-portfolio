@@ -8,6 +8,7 @@
 import { fileURLToPath } from 'node:url';
 import { glob, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
+import { CLIENT_DIR } from './build-output.mjs';
 import { assertBuildCurrent } from './build-fingerprint.mjs';
 import { visibleMarkup } from './visible-markup.mjs';
 import { titleCaseMiss } from '../src/lib/labels.ts';
@@ -16,7 +17,7 @@ import { TITLE_CASE_ALLOWED as ALLOWED } from './check-allow-lists.mjs';
 
 const ROOT =
   process.env.CHECK_ROOT ?? fileURLToPath(new URL('..', import.meta.url));
-const DIST = join(ROOT, 'dist/client');
+const DIST = join(ROOT, CLIENT_DIR);
 
 const HEADING = /<h([1-6])\b[^>]*>([\s\S]*?)<\/h\1>/g;
 const TITLE = /<title>([\s\S]*?)<\/title>/g;

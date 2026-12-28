@@ -1,3 +1,4 @@
+import { CLIENT_DIR } from '../scripts/build-output.mjs';
 import { expect, test } from './test';
 import { builtFixture, runCheck, type Files } from './check-fixture';
 import { NODE } from './tags';
@@ -6,7 +7,7 @@ const SCRIPT = 'scripts/check-images-of-text.mjs';
 const CLEAN_PAGE = '<html><body><svg><path d="M0 0"/></svg></body></html>';
 
 const tree = (extra: Files = {}): Files => ({
-  'dist/client/index.html': CLEAN_PAGE,
+  [`${CLIENT_DIR}/index.html`]: CLEAN_PAGE,
   'src/lib/draw.ts': 'export const draw = () => 1;',
   ...extra,
 });
@@ -40,10 +41,10 @@ test.describe('check:images-of-text (WCAG 2.2 AA, SC 1.4.5)', NODE, () => {
   test('fails an inline SVG with <text> in built HTML', () => {
     failing(
       {
-        'dist/client/about/index.html':
+        [`${CLIENT_DIR}/about/index.html`]:
           '<body><svg><text>Hi</text></svg></body>',
       },
-      'dist/client/about/index.html',
+      `${CLIENT_DIR}/about/index.html`,
     );
   });
 
@@ -66,7 +67,7 @@ test.describe('check:images-of-text (WCAG 2.2 AA, SC 1.4.5)', NODE, () => {
       SCRIPT,
       builtFixture(
         tree({
-          'dist/client/index.html': '<body><p>a <text>b</text></p></body>',
+          [`${CLIENT_DIR}/index.html`]: '<body><p>a <text>b</text></p></body>',
         }),
       ),
     );

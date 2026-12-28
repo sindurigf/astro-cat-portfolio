@@ -93,7 +93,7 @@ export default defineConfig({
 
   server: { port: LOCAL_SERVER_PORT },
 
-  /* On-demand routes must also be in wrangler.jsonc `run_worker_first`. */
+  /* On-demand routes must also be in cloudflare.config.ts `runWorkerFirst`. */
   output: 'static',
 
   /* The default warning lets a post named like a category vanish silently. */

@@ -1,3 +1,4 @@
+import { BUILD_DIR } from '../scripts/build-output.mjs';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -35,9 +36,9 @@ const checkEnv = (root: string): NodeJS.ProcessEnv => ({
   CHECK_ROOT: root,
 });
 
-/** A fixture with a current dist/ fingerprint, as `npm run build` leaves it. */
+/** A fixture with a current build fingerprint, as `npm run build` leaves it. */
 export const builtFixture = (files: Files): string => {
-  const root = fixture({ '.gitignore': 'dist/\n', ...files });
+  const root = fixture({ '.gitignore': '.cloudflare/\n', ...files });
   execFileSync('git', ['init', '--quiet'], { cwd: root, ...CHILD_LIMITS });
   const stamp = execFileSync(
     process.execPath,
@@ -48,7 +49,7 @@ export const builtFixture = (files: Files): string => {
     ],
     { cwd: root, env: checkEnv(root), encoding: 'utf8', ...CHILD_LIMITS },
   );
-  writeFiles(root, { 'dist/.build-fingerprint': stamp });
+  writeFiles(root, { [`${BUILD_DIR}/.build-fingerprint`]: stamp });
   return root;
 };
 

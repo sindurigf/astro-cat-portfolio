@@ -1,3 +1,4 @@
+import { CLIENT_DIR } from '../scripts/build-output.mjs';
 import { expect, test } from './test';
 import { builtFixture, runCheck, type Files } from './check-fixture';
 import { TITLE_CASE_ALLOWED } from '../scripts/check-allow-lists.mjs';
@@ -21,7 +22,7 @@ const MARKUP: Record<string, (text: string) => string> = {
 const page = (body: string): string =>
   `<!doctype html><html><head><title>The Shape of Things | ${SITE_CONFIG.site.name}</title></head><body>${body}</body></html>`;
 
-const distFile = (route: string): string => `dist/client${route}index.html`;
+const distFile = (route: string): string => `${CLIENT_DIR}${route}index.html`;
 
 /* Every allowed text on its route, so none reads as stale. */
 const allowedPages = (): Files => {

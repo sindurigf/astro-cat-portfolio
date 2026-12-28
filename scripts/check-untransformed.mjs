@@ -6,13 +6,14 @@ import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { join, relative } from 'node:path';
+import { CLIENT_DIR } from './build-output.mjs';
 import { assertBuildCurrent } from './build-fingerprint.mjs';
 import { filesUnder } from './files-under.mjs';
 import { SERVED_AS_IS } from './check-allow-lists.mjs';
 
 const ROOT =
   process.env.CHECK_ROOT ?? fileURLToPath(new URL('..', import.meta.url));
-const DIST = join(ROOT, 'dist/client');
+const DIST = join(ROOT, CLIENT_DIR);
 const ASSETS = join(ROOT, 'src/assets');
 
 const digest = async (file) =>

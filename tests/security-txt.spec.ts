@@ -37,7 +37,7 @@ const lessThanAYearAfter = (now: Date, expires: Date): boolean => {
 const SAMPLE_CONTACT = 'mailto:security@notexample.com';
 const CONTACT = SECURITY_CONTACT ?? SAMPLE_CONTACT;
 
-/** What the endpoint writes. Not read from dist/: no file is built without a contact. */
+/** What the endpoint writes. Not read from the build: no file is built without a contact. */
 const securityTxt = (): string =>
   securityTxtFor(new URL(configuredSite()), CONTACT);
 

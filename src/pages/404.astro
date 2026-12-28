@@ -10,7 +10,7 @@ import { sitePages } from '../lib/site-pages';
 import wrongPage from '../scripts/wrong-page.ts?worker&url';
 
 /*
- * Served with status 404 via `not_found_handling: "404-page"` in wrangler.jsonc.
+ * Served with status 404 via `notFoundHandling: '404-page'` in cloudflare.config.ts.
  * noCanonical: it answers every dead URL. noindex: /404 itself is a route that
  * answers 200, and would otherwise be indexable.
  */

@@ -89,7 +89,7 @@ test.describe('axe: WCAG 2.2 AA', () => {
   test('route coverage matches the build output', NODE, () => {
     expect(
       routesFromBuild(),
-      'dist/ and tests/routes.ts disagree: a page is missing from PAGE_ROUTES, or the build made a page no post, category or tag accounts for.',
+      'the build and tests/routes.ts disagree: a page is missing from PAGE_ROUTES, or the build made a page no post, category or tag accounts for.',
     ).toEqual([...ROUTES].sort());
   });
 

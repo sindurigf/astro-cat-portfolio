@@ -83,7 +83,7 @@ export interface SiteConfig {
      * The `CONTACT_FORM` build variable overrides it.
      */
     form: ContactForm;
-    /** Must equal `allowed_sender_addresses` in wrangler.jsonc. */
+    /** Must equal `allowedSenderAddresses` in cloudflare.config.ts. */
     notificationSender: string;
   };
   accessibility: {
@@ -139,7 +139,7 @@ const config: SiteConfig = {
   openingFeedTag: 'archaeology',
   contact: {
     form: 'cloudflare-d1',
-    // TODO(fork): The address the contact form sends from, the same as in wrangler.jsonc.
+    // TODO(fork): The address the contact form sends from, the same as in cloudflare.config.ts.
     notificationSender: 'contact-form@example.com',
   },
   accessibility: {

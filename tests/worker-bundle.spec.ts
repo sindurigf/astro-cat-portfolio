@@ -1,5 +1,6 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
+import { SERVER_DIR } from '../scripts/build-output.mjs';
 import { expect, test } from './test';
 import { GLOBAL_CSS, cssColorToken } from './source';
 import { NODE } from './tags';
@@ -8,7 +9,6 @@ import { NODE } from './tags';
  * Everything BaseLayout imports ships in the Worker and is parsed at cold start;
  * a `?raw` stylesheet import changes nothing visible, so this reads the server build.
  */
-const SERVER_DIR = 'dist/server';
 
 // Three markers from different stylesheets in src/styles/, none of them prose or a class name.
 const STYLESHEET_MARKERS = [

@@ -1,7 +1,7 @@
 /*
  * Hashes every file git would commit, not a hand-kept input list that could
  * miss one, plus the installed lockfile, `.env` files, Node version and
- * COVERAGE. Checks reading dist/ refuse a stale build.
+ * COVERAGE. Checks reading the build refuse a stale one.
  */
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
@@ -13,13 +13,14 @@ import {
   readFileSync,
   readlinkSync,
 } from 'node:fs';
-import { readFile, writeFile } from 'node:fs/promises';
+import { readFile, rm, writeFile } from 'node:fs/promises';
 import { join, relative } from 'node:path';
+import { BUILD_DIR } from './build-output.mjs';
 
 const ROOT =
   process.env.CHECK_ROOT ?? fileURLToPath(new URL('..', import.meta.url));
-/* Beside dist/client and dist/server, so it is neither served nor deployed. */
-const STAMP = join(ROOT, 'dist', '.build-fingerprint');
+/* Beside the Worker's folders, so it is neither served nor deployed. */
+const STAMP = join(ROOT, BUILD_DIR, '.build-fingerprint');
 const INSTALLED = 'node_modules/.package-lock.json';
 const ENV_FILE = /^\.env(\..+)?$/;
 const ENV_VARIABLES = ['COVERAGE'];
@@ -65,8 +66,10 @@ export const recordFingerprint = () => {
   return {
     name: 'build-fingerprint',
     hooks: {
-      'astro:config:setup': ({ command }) => {
+      'astro:config:setup': async ({ command }) => {
         if (command === 'build' && process.env.WORKERS_CI !== '1') {
+          /* A build that fails must not leave the last one's stamp. */
+          await rm(STAMP, { force: true });
           taken = fingerprint();
         }
       },
@@ -89,8 +92,8 @@ export const assertBuildCurrent = async (label, buildDir) => {
   if (recorded === fingerprint()) return;
   console.error(
     recorded === null
-      ? `${label}: dist/ has no build fingerprint, run npm run build.`
-      : `${label}: dist/ was built from other files or settings than these, run npm run build.`,
+      ? `${label}: the build has no fingerprint, run npm run build.`
+      : `${label}: the build was made from other files or settings than these, run npm run build.`,
   );
   process.exit(1);
 };

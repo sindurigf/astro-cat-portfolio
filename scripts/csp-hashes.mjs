@@ -1,6 +1,6 @@
 /*
  * The CSP hashes the build needs: one sha256 per distinct inline <script> and
- * <style> body in dist/client. Shared by scripts/check-csp.mjs and
+ * <style> body in the build. Shared by scripts/check-csp.mjs and
  * tests/headers-rules.spec.ts; scripts/check-live.sh reads DATA_SCRIPT_TYPES.
  */
 import { createHash } from 'node:crypto';

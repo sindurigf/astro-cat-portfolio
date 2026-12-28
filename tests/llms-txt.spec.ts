@@ -121,7 +121,7 @@ test.describe('llms.txt', NODE, () => {
         .filter((path) => path.startsWith('/blog/')),
     );
 
-    // POST_ROUTES is itself held to the content directory and to dist/.
+    // POST_ROUTES is itself held to the content directory and to the build.
     const missing = POST_ROUTES.filter((route) => !listed.has(route));
 
     expect(

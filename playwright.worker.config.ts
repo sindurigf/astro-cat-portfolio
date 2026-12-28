@@ -5,7 +5,7 @@ import { INACTIVE_FEATURE_TAGS } from './tests/feature-tags';
 /*
  * Specs that need the Worker, served by `astro preview` with local D1 and rate
  * limiting. Chromium only, for the contact error pages. Migrations run first:
- * local D1 starts empty, and wrangler skips migrations already applied.
+ * local D1 starts empty, and cf skips migrations already applied.
  */
 
 const PORT = TEST_WORKER_PORT;
@@ -34,7 +34,7 @@ export const BUILD_AND_SERVE_TIMEOUT_MS = 300_000;
 /* Small enough that today's posts span pages, so tests/blog-pages.spec.ts sees the pager. */
 export const WORKER_POSTS_PER_PAGE = 1;
 
-/* Secret in production; read with CLOUDFLARE_INCLUDE_PROCESS_ENV. */
+/* A secret in production; the preview server reads it from its environment. */
 export const NOTIFY_TO = 'owner@example.com';
 
 /* Bytes served as a video, so the byte-range tests run while no real video ships. */
@@ -70,13 +70,13 @@ export default defineConfig({
   webServer: {
     /*
      * The fixtures are in public/ only for this build, so the build records
-     * their sizes and ships them to dist/; they, and their folders if left
+     * their sizes and ships them; they, and their folders if left
      * empty, are removed even if the build fails.
      */
     command:
       `mkdir -p public/videos public/files && cp ${VIDEO_FIXTURE} public/videos/ && cp ${PDF_FIXTURE} public/files/` +
-      ` && (npm run build; built=$?; rm -f public/videos/${VIDEO_FIXTURE_NAME} public/files/${PDF_FIXTURE_NAME}; rmdir public/videos public/files 2>/dev/null; exit $built)` +
-      ' && npx wrangler d1 migrations apply MESSAGES_DB --local' +
+      ` && (npm run build -- --mode test; built=$?; rm -f public/videos/${VIDEO_FIXTURE_NAME} public/files/${PDF_FIXTURE_NAME}; rmdir public/videos public/files 2>/dev/null; exit $built)` +
+      ' && npm run migrate:local' +
       ` && npm run preview -- --port ${PORT} --ignore-lock`,
     url: BASE_URL,
 
@@ -86,7 +86,6 @@ export default defineConfig({
      */
     env: {
       ASTRO_PREVIEW_BACKGROUND: '1',
-      CLOUDFLARE_INCLUDE_PROCESS_ENV: 'true',
       CONTACT_NOTIFY_TO: NOTIFY_TO,
       POSTS_PER_PAGE: String(WORKER_POSTS_PER_PAGE),
     },
