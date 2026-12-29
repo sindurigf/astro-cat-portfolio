@@ -258,7 +258,7 @@ test.describe('the contact endpoint', WITH_CONTACT_FORM, () => {
       throw new Error(
         `Local D1 still holds ${MESSAGES_ASIDE}, left by an interrupted 503 ` +
           'test. Restore it with: npx cf d1 raw ' +
-          `${LOCAL_DATABASE_ID} --local --sql "DROP TABLE messages; ALTER TABLE ${MESSAGES_ASIDE} RENAME TO messages"`,
+          `${LOCAL_DATABASE_ID} --local --sql "DROP TABLE IF EXISTS messages; ALTER TABLE ${MESSAGES_ASIDE} RENAME TO messages"`,
       );
     }
     /* A run stores about twenty messages; kept, they trip HOURLY_NOTIFY_LIMIT on a rerun within the hour. */
