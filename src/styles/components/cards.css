@@ -11,7 +11,7 @@
 
   /*
    * Blocks: every card, the plain hero slab and the post contents, gold with
-   * an ink edge. The color tokens are remapped inside, so `text-text` and
+   * an edge in the page's color. The color tokens are remapped inside, so `text-text` and
    * `text-gold` read on the fill (ink 12.78, muted 11.46) and what fills with
    * `text` on `background`, a badge, inverts to ink. Gold fills use the fixed
    * `block-gold`, so they stay gold.
@@ -33,7 +33,7 @@
 
     position: relative;
     border-width: var(--block-edge);
-    border-color: var(--color-fill-edge);
+    border-color: var(--color-outer-edge);
     background-color: var(--color-block-gold);
     color: var(--color-text);
   }
@@ -61,7 +61,7 @@
 
   /*
    * Light blocks: every second card in a block, `.card-solid`, the plain hero
-   * slab and the post contents. Ink 15.08, subtle 10.02 on the fill.
+   * slab and the post contents. Ink 18.61, subtle 12.36 on the fill.
    */
   :is(
     .card-solid,
@@ -109,10 +109,10 @@
     background-color: var(--color-background);
   }
 
-  /* A gold card or column keeps its own colors and takes the block edge. */
+  /* A gold card or column keeps its own colors and takes the outer edge. */
   :is(.card, .gold-column).surface-gold:not(.surface-gold *) {
     border-width: var(--block-edge);
-    border-color: var(--color-fill-edge);
+    border-color: var(--color-outer-edge);
   }
 
   /* A card inside a block is part of it: no second fill, edge or throw. */
@@ -302,10 +302,10 @@
    */
   /* Weighted to beat the light block's fill on every second brick. */
   .card-block .card.contact-brick:hover {
-    background-color: var(--dark-cyan);
+    background-color: var(--brick-hover);
   }
 
-  /* The brick sits on the ground: its ring is the page's focus color, ink on the cyan hover fill. */
+  /* The brick sits on the ground: its ring is the page's focus color, ink on the hover fill. */
   .contact-brick:focus-visible {
     outline-color: var(--color-cyan);
     outline-offset: calc(-1 * (var(--block-edge) + var(--focus-gap)));
@@ -314,7 +314,7 @@
   /* Ring and children take the brick's hover text color, in either mode. */
   .contact-brick:hover {
     outline-color: currentColor;
-    color: var(--dark-block-ink);
+    color: var(--brick-hover-ink);
   }
 
   .contact-brick:hover * {

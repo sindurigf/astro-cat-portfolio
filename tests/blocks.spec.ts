@@ -9,7 +9,7 @@ import { DESKTOP_VIEWPORT, NARROW_WIDTH, PHONE_VIEWPORT } from './wcag';
 
 /**
  * Blocks (src/styles/components/cards.css): cards, the plain hero slab and the
- * post contents, ink or light with a 4px edge, or a `.card-ground` on the page
+ * post contents, gold or light with a page-colored edge, or a `.card-ground` on the page
  * ground. Each is measured as a ground of its own.
  */
 const BLOCK =
@@ -86,7 +86,7 @@ for (const colorScheme of ['dark', 'light'] as const) {
     test.use({ colorScheme });
 
     for (const route of BLOCK_ROUTES) {
-      test(`${route}: every block's edge reaches ${NON_TEXT}:1 and its text ${AAA_TEXT}:1`, async ({
+      test(`${route}: every block's fill, edge or throw reaches ${NON_TEXT}:1 and its text ${AAA_TEXT}:1`, async ({
         page,
       }) => {
         await gotoSettled(page, route);
@@ -111,6 +111,7 @@ for (const colorScheme of ['dark', 'light'] as const) {
             const edgeRatio = Math.max(
               fill && fill.a === 1 ? ratio(fill, page) : 1,
               width > 0 && edge && edge.a > 0 ? ratio(over(edge, page), page) : 1,
+              throwRatio(block, page),
             );
             if (edgeRatio < ${NON_TEXT}) problems.push(describe(block) + ' edge at ' + edgeRatio.toFixed(2));
             for (const el of block.querySelectorAll('*')) {
@@ -133,7 +134,7 @@ for (const colorScheme of ['dark', 'light'] as const) {
         ).toBeGreaterThan(0);
         expect(
           found.problems,
-          `${route} has a block edge under ${NON_TEXT}:1 or text under ${AAA_TEXT}:1`,
+          `${route} has a block whose fill, edge and throw are all under ${NON_TEXT}:1, or text under ${AAA_TEXT}:1`,
         ).toEqual([]);
       });
     }

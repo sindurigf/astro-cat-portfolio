@@ -40,6 +40,12 @@ const lightOf = (() => {
   };
 })();
 
+/** The hex a sentence on the page gives beside a color's name. */
+export const paintedHex = {
+  dark: hexOf,
+  light: lightOf,
+} as const;
+
 /** One table row: the trimmed cell at a column index, failing by name past the row's end. */
 type Row = (column: number) => string;
 
@@ -105,8 +111,7 @@ export const contrast = contrastRows(tokens).map((row) => ({
 
 /*
  * Light mode's pairings on its ground: the tokens STYLEGUIDE "Light mode"
- * tabulates, measured through light-mode.css. Gold text turns green by a class,
- * not a token, so that row has no pair here.
+ * tabulates, measured through light-mode.css.
  */
 const LIGHT_GROUND = 'background';
 const lightTable = tableAfter('Light mode').flatMap((cell) =>

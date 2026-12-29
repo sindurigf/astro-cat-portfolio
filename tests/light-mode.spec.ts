@@ -95,15 +95,18 @@ test.describe('light mode keeps every control edge visible', () => {
           // A photo link is identified by its photo, which the fill only backs.
           controls += 1;
           if (el.querySelector('img')) continue;
-          const ground = compositeBackground(el.parentElement, el.getBoundingClientRect());
+          // A card's title link is drawn by its card (cards.css), so the card is the shape and its throw counts.
+          const shape = el.matches('.card-link') ? (el.closest('.card') ?? el) : el;
+          const box = getComputedStyle(shape);
+          const ground = compositeBackground(shape.parentElement, shape.getBoundingClientRect());
           if (!ground) {
             faint.push(describe(el) + ' on a ground that cannot be read');
             continue;
           }
-          const fill = parse(style.backgroundColor);
+          const fill = parse(box.backgroundColor);
           const edges = ['Top', 'Right', 'Bottom', 'Left']
-            .filter((side) => parseFloat(style['border' + side + 'Width']) > 0)
-            .map((side) => parse(style['border' + side + 'Color']))
+            .filter((side) => parseFloat(box['border' + side + 'Width']) > 0)
+            .map((side) => parse(box['border' + side + 'Color']))
             .filter((c) => c && c.a > 0);
           const hasFill = fill && fill.a > 0;
           if (!hasFill && edges.length === 0) {
@@ -114,6 +117,7 @@ test.describe('light mode keeps every control edge visible', () => {
           const ratios = [
             ...(hasFill ? [ratio(over(fill, ground), ground)] : []),
             ...edges.map((c) => ratio(over(c, ground), ground)),
+            ...(shape === el ? [] : [throwRatio(shape, ground)]),
           ];
           if (Math.max(...ratios) < ${NON_TEXT}) {
             faint.push(describe(el) + ' best edge ' + Math.max(...ratios).toFixed(2));
@@ -245,11 +249,10 @@ test.describe('light mode throws and marker squares stand out from the page (SC 
           if (found.length === 0) continue;
           const ground = compositeBackground(el.parentElement, box);
           if (!ground) continue;
-          for (const t of found) {
-            throws += 1;
-            const r = ratio(over(t.color, ground), ground);
-            if (r < ${NON_TEXT}) faint.push(describe(el) + ' throw ' + r.toFixed(2));
-          }
+          throws += found.length;
+          // A sheet in the ground's shade is outlined by the layer under it, so the strongest layer counts.
+          const r = Math.max(...found.map((t) => ratio(over(t.color, ground), ground)));
+          if (r < ${NON_TEXT}) faint.push(describe(el) + ' throw ' + r.toFixed(2));
         }
         for (const el of document.querySelectorAll('main .label')) {
           const mark = getComputedStyle(el, '::before');

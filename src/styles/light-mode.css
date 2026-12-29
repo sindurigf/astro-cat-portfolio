@@ -1,14 +1,13 @@
 /*
- * Light mode: `.light` on <html>, set with `data-theme`. It mirrors dark mode:
- * every gold part is green, the light blocks are the dark page color, and red
- * is only the throw (tests/light-mode.spec.ts). Utilities layer beats
- * `.text-gold`.
+ * Light mode: `.light` on <html>, set with `data-theme`. Every gold fill is sky
+ * blue under dark words, as gold is in dark mode; the light blocks are dark
+ * under light words; red is only the throw (tests/light-mode.spec.ts).
  */
 @layer utilities {
-  /* The dark mode cyan and its ink, which hover fills keep in light mode. The other dark values are in brand.css. */
+  /* A brick's fill and words under the pointer, set at the root, as blocks remap both colors. */
   :root {
-    --dark-cyan: var(--color-cyan);
-    --dark-block-ink: var(--color-block-ink);
+    --brick-hover: var(--color-cyan);
+    --brick-hover-ink: var(--color-block-ink);
     /* `mark` as the page sets it, for a throw that hangs out of a block onto the page. */
     --page-mark: var(--color-mark);
   }
@@ -24,34 +23,24 @@
     --color-surface: var(--color-light-ground);
     --color-text: var(--color-light-ink);
     --color-subtle: var(--color-light-subtle);
-    --color-border: var(--color-light-gold);
+    --color-border: var(--color-light-ink);
     --color-cyan: var(--color-light-focus);
     --color-red: var(--color-light-red);
     --color-red-text: var(--color-light-red-text);
-    --color-gold: var(--color-light-gold);
-    --color-gold-text: var(--color-light-block-ink);
-    --color-gold-muted: var(--color-light-block-ink);
-    --color-gold-link: var(--color-light-block-ink);
-    --color-gold-border: var(--color-light-ground);
-    --color-gold-btn-label: var(--color-light-ink);
+    --color-gold: var(--color-light-ink);
     --color-code-fill: var(--color-light-ground);
     --color-block-gold: var(--color-light-gold);
     --color-block-light: var(--color-light-ink);
-    --color-block-ink: var(--color-light-block-ink);
     --color-block-subtle: var(--color-light-block-subtle);
-    --color-fill-edge: var(--color-light-ground);
+    --color-outer-edge: var(--color-light-ground);
     --color-brick: var(--color-light-ink);
-    --color-error-fill: var(--color-light-ground);
     --color-error-mark: var(--color-light-red-text);
-    --color-sticker-text: var(--color-light-gold-text);
-    --sticker-clip: border-box;
+    --color-sticker-text: var(--color-light-ink);
     --color-mark: var(--color-light-red);
     --page-mark: var(--color-mark);
     /* Restated: these resolve their color at the root, where it keeps the dark value. */
     --shadow-brick: var(--brick-throw) var(--brick-throw) 0 var(--color-red);
-    --inset-shadow-current: inset 0 0 0 var(--block-edge) var(--color-gold-text);
-    --inset-shadow-gold-btn-ring: inset 0 0 0 var(--gold-btn-ring)
-      var(--color-gold-btn-label);
+    --brick-hover: var(--color-light-gold);
     color-scheme: light;
     color: var(--color-text);
   }
@@ -62,44 +51,79 @@
     background-color: var(--color-background);
   }
 
-  /* Hover fills take the dark mode cyan under its ink: light mode's cyan is a text color. */
-  :root.light .header-slab,
-  :root.light .header-slab :is(dialog, .theme-menu) {
-    --hover-fill: var(--dark-cyan);
-    --hover-label: var(--dark-block-ink);
+  /* The dark blocks: light words, an edge in the page's color. */
+  :is(:root.light, .mode-light)
+    :is(
+      .btn-secondary,
+      .nav-sticker:not([aria-current]),
+      .chip-row a.chip:not([aria-current]),
+      .surface-gold .card-block > *,
+      .card-solid,
+      .post-contents,
+      .plain-slab:not(.plain-slab-gold),
+      .card-block > :nth-child(even)
+    ):not(.mode-dark *, .surface-gold, .card-ground) {
+    --color-block-ink: var(--color-light-block-ink);
+    --color-fill-edge: var(--color-light-ground);
+    --color-gold-text: var(--color-light-block-ink);
+    --color-gold-link: var(--color-light-block-ink);
+    --color-gold-muted: var(--color-light-block-subtle);
+    --color-gold-border: var(--color-light-ground);
+    --color-gold-btn-label: var(--color-light-ink);
+
+    /* Printers drop the fill by default, which leaves the light words on paper. */
+    print-color-adjust: exact;
   }
 
-  :root.light .header-slab {
-    --solid-fill: var(--color-light-ink);
-    --solid-label: var(--color-light-block-ink);
+  /* A blue fill inside a dark block goes back to dark words. */
+  :is(:root.light, .mode-light) .card .bg-block-gold:not(.mode-dark *) {
+    --color-block-ink: var(--color-light-ink);
+    --color-gold-text: var(--color-light-ink);
   }
 
-  :is(:root.light main, main .mode-light)
-    :is(.btn-primary, .btn-secondary):not([aria-disabled='true']):hover:not(
-      .mode-dark *
-    ) {
-    border-color: var(--dark-block-ink);
-    background-color: var(--dark-cyan);
-    color: var(--dark-block-ink);
-  }
-
-  /* Quiet words on a dark brick of a wall on the green. */
-  :is(:root.light main, main .mode-light)
+  /* On the blue a throw is dark: the page's color is 1.76 there. */
+  :is(:root.light, .mode-light)
     .surface-gold
-    .card-block:not(.mode-dark *)
-    > * {
-    --color-gold-muted: var(--color-block-subtle);
+    .card-block
+    > *:not(.mode-dark *) {
+    --color-red: var(--color-light-ink);
+
+    color: var(--color-gold-text);
   }
 
-  /* Green words take the shade that reads at 7:1 on the ground; in a block the token is the block's ink. */
-  :is(:root.light main, main .mode-light)
-    :is(.text-gold, .motion-toggle:not(:hover), .surface-gold .sticker):not(
+  /* The menu's dark bricks: the edge follows the label when a hover fills them blue. */
+  :root.light .mobile-menu-dialog .nav-sticker:not([aria-current]):hover {
+    border-color: var(--color-light-ink);
+  }
+
+  /* Its edge is the mark's color here, so a ring inside it doubles the line. */
+  :root.light .mobile-menu-dialog .nav-cta[aria-current] {
+    box-shadow: none;
+  }
+
+  /* Blue at rest in the menu, so it turns dark. */
+  :root.light .mobile-menu-dialog .nav-cta {
+    --hover-fill: var(--color-light-ink);
+    --hover-label: var(--color-light-block-ink);
+  }
+
+  :is(:root.light, .mode-light)
+    :is(.btn-secondary, .chip-row a.chip:not([aria-current])):not(
+      [aria-disabled='true'],
       .mode-dark *
-    ),
-  :is(:root.light main, main .mode-light)
-    :is(.prose, .bullet-list)
-    li:not(.mode-dark *)::marker {
-    color: var(--color-sticker-text);
+    ):is(:hover, .state-hover) {
+    border-color: var(--color-light-ink);
+    background-color: var(--color-light-gold);
+    color: var(--color-light-ink);
+  }
+
+  :is(:root.light, .mode-light)
+    .btn-primary:not([aria-disabled='true'], .mode-dark *):is(
+      :hover,
+      .state-hover
+    ) {
+    background-color: var(--color-light-ink);
+    color: var(--color-light-block-ink);
   }
 
   /* Error words sit on the page ground here, so they need no box of their own. */
@@ -108,12 +132,10 @@
     @apply bg-transparent p-0;
   }
 
-  /* The summary is on the page ground too, so it keeps the page's text and focus colors. */
-  :is(:root.light main, main .mode-light) .error-summary:not(.mode-dark *) {
-    --color-text: var(--color-light-ink);
-  }
-
-  :is(:root.light main, main .mode-light) .error-summary:not(.mode-dark *) > * {
-    --color-cyan: var(--color-light-focus);
+  /* Block blue is 1.76 on the page, so the hero's drawing takes a darker one. */
+  :root.light .v-column .hero-window {
+    --color-gold-bud: var(--color-light-bloom);
+    --color-hero-muted: var(--color-light-bloom);
+    --color-hero-stalk: var(--color-light-bloom);
   }
 }

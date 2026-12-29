@@ -4,6 +4,9 @@
  * (public/_redirects).
  */
 
+import { paintedHex } from './brand';
+import { EDGE_HEX } from './brand-roles';
+
 export const BRAND_PATH = '/brand/';
 
 type BrandGroup = 'Foundations' | 'Components' | 'Resources';
@@ -106,7 +109,7 @@ export const BRAND_SECTIONS: readonly BrandSection[] = [
     anchor: 'shadows',
     title: 'Borders and Shadows',
     group: 'Foundations',
-    lead: 'Borders are gold on the dark page and green on the light one. Filled cards have a 4px edge in the page color. Borders are 6px on panels and fields and 4px on controls and photos. Shadows are solid offset copies of the shape, with no blur. Corners are square.',
+    lead: `Borders are gold ${EDGE_HEX.dark} in dark mode and near-black ${EDGE_HEX.light} in light mode. Filled cards have a 4px edge in the page's color. Borders are 6px on panels and fields and 4px on controls and photos. Shadows are solid offset copies of the shape, with no blur. Corners are square.`,
     rule: 'Hard shadows, no blur, square cards.',
     description:
       'Borders, hard shadows and square corners: the width of each edge, every shadow and what casts it.',
@@ -177,7 +180,7 @@ export const BRAND_SECTIONS: readonly BrandSection[] = [
     anchor: 'heroes',
     title: 'Heroes',
     group: 'Components',
-    lead: 'Every page opens on one hero. Most pages open on a slab: gold or light gray in dark mode, green or near-black in light mode.',
+    lead: 'Every page opens on one hero. Most pages open on a slab: gold or ivory in dark mode, blue or near-black in light mode.',
     rule: 'One hero per page, owning the h1.',
     description:
       'The page heroes: the full, compact, thin and plain slabs, and the box cat roundel on their edge.',
@@ -208,7 +211,7 @@ export const BRAND_SECTIONS: readonly BrandSection[] = [
     anchor: 'cards',
     title: 'Cards',
     group: 'Components',
-    lead: 'Cards are gold or light gray in dark mode, and green or near-black in light mode. Others have the page color and a 4px edge.',
+    lead: `Cards are gold ${paintedHex.dark('block-gold')} or ivory ${paintedHex.dark('block-light')} in dark mode, and blue ${paintedHex.light('block-gold')} or near-black ${paintedHex.light('block-light')} in light mode. Others have the page color and a 4px edge.`,
     rule: 'Only the title is a link.',
     description:
       'The gold card, the light card, stepped card blocks, post cards and fact strips.',

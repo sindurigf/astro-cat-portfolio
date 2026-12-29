@@ -16,7 +16,7 @@ import { MARK_SIZE, markMarkup } from '../src/lib/brand-mark.ts';
 const paint = (token) => cssColorToken(`--color-${token}`);
 const GROUND = paint('background');
 const INK = paint('gold-text');
-const RIM = paint('light-block-ink');
+const RIM = paint('cat-white');
 const BLOCK = paint('mark');
 
 /* The icon cat, a Canva AI drawing cut out of its background. */

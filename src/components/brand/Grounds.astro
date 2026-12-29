@@ -1,4 +1,5 @@
 ---
+import { paintedHex } from '../../lib/brand';
 import ComponentRow from './ComponentRow.astro';
 ---
 
@@ -19,7 +20,7 @@ import ComponentRow from './ComponentRow.astro';
   <ComponentRow
     id="ground-surface"
     use="text fields, the Theme menu and tag chips."
-    rule="Surface is a shade lighter than the page in dark mode and the page color in light mode. The header bar is a gold slab in dark mode and a green one in light mode."
+    rule={`Surface is ${paintedHex.dark('surface')} in dark mode and the page color ${paintedHex.light('surface')} in light mode. The header bar is a gold slab in dark mode and a blue one in light mode.`}
   >
     <div class="edge border-border bg-surface p-card-tight sm:p-card">
       <p class="mb-paragraph text-body text-text">Text on the surface.</p>
@@ -32,7 +33,7 @@ import ComponentRow from './ComponentRow.astro';
   <ComponentRow
     id="ground-gold"
     use="a page's opening and its closing block."
-    rule="Gold-text on gold, gold-muted for dates and other details, the gold buttons; in light mode the slab is green under white text."
+    rule={`Gold-text on gold, gold-muted for dates and other details, the gold buttons; in light mode the slab is blue ${paintedHex.light('block-gold')} under near-black ${paintedHex.light('gold-text')} text.`}
   >
     <div class="surface-gold edge border-border p-card-tight sm:p-card">
       <p class="text-body">Text on the gold slab.</p>
@@ -47,7 +48,7 @@ import ComponentRow from './ComponentRow.astro';
   <ComponentRow
     id="ground-solid"
     use="one card that leads a group."
-    rule="The third surface: light gray under dark text in dark mode, near-black under white text in light mode."
+    rule={`The third surface: ivory ${paintedHex.dark('block-light')} under dark text in dark mode, near-black ${paintedHex.light('block-light')} under ivory text in light mode.`}
   >
     <div class="card card-solid">
       <p class="text-body">Text on the light card.</p>

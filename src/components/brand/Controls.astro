@@ -1,4 +1,5 @@
 ---
+import { paintedHex } from '../../lib/brand';
 import ThemeSwitch from '../ThemeSwitch.astro';
 import ComponentRow from './ComponentRow.astro';
 import DoDont from './DoDont.astro';
@@ -66,7 +67,7 @@ const MOTION_EXAMPLES = [
   <ComponentRow
     id="focus-ring"
     use="showing where the keyboard is."
-    rule="A 4px ring on every control: cyan in dark mode, dark teal in light mode. In a block it takes the block's text color. Some controls, such as header links, take their own. Never removed."
+    rule={`A 4px ring on every control: cyan ${paintedHex.dark('cyan')} in dark mode, blue ${paintedHex.light('cyan')} in light mode. In a block it takes the block's text color. Some controls, such as header links, take their own. Never removed.`}
   >
     <a href="#focus-ring" class="btn-secondary">
       Tab to This Button

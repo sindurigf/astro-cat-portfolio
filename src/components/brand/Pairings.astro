@@ -1,7 +1,7 @@
 ---
 import ComponentRow from './ComponentRow.astro';
 import ContrastTable from '../ContrastTable.astro';
-import { contrast, lightContrast } from '../../lib/brand';
+import { contrast, lightContrast, paintedHex } from '../../lib/brand';
 import { brandSection } from '../../lib/brand-sections';
 
 /* The pairings every page is read in, shown before the full list. */
@@ -44,7 +44,9 @@ const lightReadingPairs = lightContrast.filter(isReading);
         </div>
       </details>
       <p class="mt-6 text-body text-text">
-        In light mode, gold text on the page and gold blocks are green.
+        In light mode, gold text on the page is near-black{' '}
+        {paintedHex.light('gold')}, and gold blocks are blue{' '}
+        {paintedHex.light('block-gold')}.
       </p>
     </div>
   </ComponentRow>
