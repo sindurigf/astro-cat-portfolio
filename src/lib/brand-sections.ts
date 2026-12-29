@@ -106,7 +106,7 @@ export const BRAND_SECTIONS: readonly BrandSection[] = [
     anchor: 'shadows',
     title: 'Borders and Shadows',
     group: 'Foundations',
-    lead: 'Borders are gold on the dark page and green on the light one. Cards and blocks have a 4px edge in the page color. Borders are 6px on panels and fields and 4px on controls and photos. Shadows are solid offset copies of the shape, with no blur. Corners are square.',
+    lead: 'Borders are gold on the dark page and green on the light one. Filled cards have a 4px edge in the page color. Borders are 6px on panels and fields and 4px on controls and photos. Shadows are solid offset copies of the shape, with no blur. Corners are square.',
     rule: 'Hard shadows, no blur, square cards.',
     description:
       'Borders, hard shadows and square corners: the width of each edge, every shadow and what casts it.',
@@ -236,10 +236,10 @@ export const BRAND_SECTIONS: readonly BrandSection[] = [
     anchor: 'photos',
     title: 'Photos',
     group: 'Components',
-    lead: 'Photos have a 4px frame, except in a strip or a pair. Those open full size.',
+    lead: 'Photos have a 4px frame, except those that open full size.',
     rule: 'Never cropped, never text over a photo. A post card cover is the one crop, at 4:3.',
     description:
-      'Photos: never cropped and never under text. Photos in a strip or a pair open full size. A post card cover is the one crop, at 4:3.',
+      'Photos: never cropped and never under text. Some open full size. A post card cover is the one crop, at 4:3.',
     parts: [{ id: 'photo-strip', name: 'Photo Strip' }],
   },
   {
