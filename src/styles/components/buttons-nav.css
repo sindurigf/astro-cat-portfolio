@@ -3,7 +3,7 @@
   :is(.btn-primary, .btn-secondary) {
     @apply lift-control inline-block border-4 border-fill-edge px-8 py-4
       text-button font-bold uppercase tracking-label
-      shadow-hard-red-4 wrap-anywhere max-w-full;
+      shadow-hard-red-4 wrap-anywhere max-w-full text-balance;
   }
 
   .btn-primary {
@@ -11,16 +11,8 @@
   }
 
   /* A summary styled as a button: older Safari draws its own triangle otherwise. */
-  summary:is(
-      .btn-primary,
-      .btn-secondary,
-      .btn-gold-secondary
-    )::-webkit-details-marker {
+  summary[class*='btn-']::-webkit-details-marker {
     display: none;
-  }
-
-  :is(.btn-primary, .btn-secondary, .btn-gold-primary, .btn-gold-secondary) {
-    @apply text-balance;
   }
 
   /* A light block: quieter than the gold primary, in the same block language. */
@@ -41,7 +33,13 @@
    * The press rule below draws the shadow from these.
    */
   /* Kept apart from `a.chip`, whose weight would beat `.press-brick` below. */
-  :is(.btn-primary, .btn-secondary, .btn-gold-secondary, .footer-sticker),
+  :is(
+    .btn-primary,
+    .btn-secondary,
+    .btn-gold-secondary,
+    .footer-sticker,
+    .press-brick
+  ),
   a.chip {
     --press-throw: var(--lift-control);
     --press-throw-color: var(--color-red);
@@ -58,14 +56,13 @@
   /* The menu's bricks; the header's joined bricks share their row's throw and hold still. */
   .press-brick {
     --press-throw: var(--brick-throw);
-    --press-throw-color: var(--color-red);
   }
 
   /*
    * The press: a control lifts off its throw under the pointer, slams onto it at
-   * once and slides back. The throw's far corner never moves, and the shadow has
-   * the same layers in every state, so it slides instead of fading. Reduced motion
-   * keeps only the dropped throw. The logo tile's press is in @layer utilities.
+   * once, squashed flat, and springs back. The throw's far corner never moves,
+   * and the shadow has the same layers in every state, so it slides instead of
+   * fading. Reduced motion keeps only the dropped throw. The logo tile's press is in @layer utilities.
    * tests/press.spec.ts.
    */
   :is(
@@ -84,7 +81,8 @@
       var(--press-throw) var(--press-throw) 0 var(--press-outline, 0px)
         var(--press-throw-color);
 
-    &:active {
+    /* `.state-pressed` is /brand's still sample of it (brand.css). */
+    &:is(:active, .state-pressed) {
       box-shadow:
         var(--press-ring, 0 0 transparent),
         0 0 0 transparent,
@@ -111,27 +109,31 @@
     }
 
     @media (prefers-reduced-motion: no-preference) {
-      transition-property: translate, box-shadow;
-      transition-duration: var(--press-travel);
-      transition-timing-function: linear;
+      transform-origin: var(--press-origin, bottom);
+      transition:
+        translate var(--press-travel) linear,
+        box-shadow var(--press-travel) linear,
+        scale var(--press-spring);
 
       &:active {
         --drop: calc(var(--press-throw) + var(--press-outline, 0px));
 
         translate: var(--drop) var(--drop);
+        scale: var(--press-squash);
         transition-duration: 0s;
       }
 
       /*
        * The `::after`s fill the strip the control leaves, past its border, so
-       * a pointer at its edge keeps hover and a press there lands on it.
+       * a pointer at its edge keeps hover and a press there lands on it. The
+       * squash lowers the top too, by a share of the height the 36% covers.
        */
       &:active::after {
         --vacated: calc(var(--press-edge) + var(--drop) + var(--press-lift));
 
         content: '';
         position: absolute;
-        inset: calc(var(--vacated) * -1) 0 0 calc(var(--vacated) * -1);
+        inset: calc(-36% - var(--vacated) * 2) 0 0 calc(var(--vacated) * -1);
       }
 
       /* No lift on touch, where :hover sticks after a tap. */
@@ -153,30 +155,11 @@
    * `fixed` keeps its place mid-click.
    */
   @media (prefers-reduced-motion: no-preference) {
-    :where(
-      .btn-primary,
-      .btn-secondary,
-      a.chip,
-      .footer-sticker,
-      .press-brick,
-      .btn-gold-primary,
-      .btn-gold-secondary
-    ):where(:active) {
+    :where([class*='btn-'], a.chip, .footer-sticker, .press-brick):where(
+      :hover,
+      :active
+    ) {
       position: relative;
-    }
-
-    @media (hover: hover) {
-      :where(
-        .btn-primary,
-        .btn-secondary,
-        a.chip,
-        .footer-sticker,
-        .press-brick,
-        .btn-gold-primary,
-        .btn-gold-secondary
-      ):where(:hover) {
-        position: relative;
-      }
     }
   }
 

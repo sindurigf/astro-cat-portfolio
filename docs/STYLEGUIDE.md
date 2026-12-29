@@ -687,10 +687,11 @@ file per area.
   The header's joined bricks and a chip row's chips share their row's throw
   and hold still. No move under reduced motion. `tests/press.spec.ts` presses
   each.
-- Travel: the press lands at once; the lift and the release slide at an even
-  speed in `--press-travel` (80ms). The shadow has the same layers in
-  every state, so
-  it slides instead of fading (`buttons-nav.css`).
+- Travel: the press lands at once, squashed to `--press-squash` from its bottom
+  edge; the lift and the release slide at an even speed in `--press-travel`
+  (80ms), while the shape springs past full size and settles in
+  `--press-spring` (350ms). The logo tile keeps its shape. The shadow has the same
+  layers in every state, so it slides instead of fading (`buttons-nav.css`).
 - Unavailable: `aria-disabled="true"`, never `disabled`. Dashed `border`
   (the dash says unavailable, the gold keeps the shape), `bg-background`,
   `subtle` label, no shadow; still focusable. An `aria-disabled`
@@ -1254,7 +1255,8 @@ Enforced by `tests/footer.spec.ts`.
   they stand still. Hidden without JavaScript
   (`tests/let-it-fall.spec.ts`).
 - the motto, `site.motto` (a `div` with its `lang`, not a heading), as display
-  type on a gold band, the mascot (the box cat, `alt=""`) standing on its last letter
+  type on a gold band that fills the window's width and ends the page, the motto
+  on the page column, the mascot (the box cat, `alt=""`) standing on its last letter
 
 ### Text size
 
@@ -1456,8 +1458,8 @@ Enforced by `tests/nav-current.spec.ts`, `tests/mobile-menu.spec.ts`,
 - Anything moving automatically for over five seconds needs a pause control
   (SC 2.2.2): the homepage hero field and each About cat.
 - Nothing flashes more than three times per second (SC 2.3.1).
-- Controls lift off their shadow under a hovering pointer and press into it at
-  once ([Control states](#control-states)); no movement under reduced motion.
+- Controls lift off their shadow under a hovering pointer, press into it squashed
+  and spring back ([Control states](#control-states)); no movement under reduced motion.
 - No marquee.
 - Pattern (`src/components/ui/HeroField.vue`, its logic in
   `src/composables/use-hero-field.ts`): start the animation on mount,
