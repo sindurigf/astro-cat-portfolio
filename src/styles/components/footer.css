@@ -61,9 +61,8 @@
   }
 
   /*
-   * Tilt as a custom property so hover can straighten any tile (see
-   * tests/tilt.spec.ts). Color in components so base `a:hover` cannot recolor
-   * the icon.
+   * Tilt as a custom property so hover can straighten any tile. Color in
+   * components so base `a:hover` cannot recolor the icon.
    */
   .footer-sticker {
     position: relative;

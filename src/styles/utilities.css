@@ -32,7 +32,7 @@
    * A tilted box softens its border's edges. A fill under a border of another
    * color shows outside it as a fringe, so it stops at the padding box; a fill
    * clipped under a border of its own color leaves a seam of ground between
-   * them, so a matching pair keeps the fill under the border. tests/tilt.spec.ts.
+   * them, so a matching pair keeps the fill under the border.
    * An upright page-colored edge shows the same fringe at fractional zoom.
    */
   :is(

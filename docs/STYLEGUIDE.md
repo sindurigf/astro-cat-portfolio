@@ -612,7 +612,7 @@ with a comment beside it.
 - A tilted box with a drawn edge clips its fill to the padding box when the
   edge and fill differ, or the fill shows outside the softened edge as a
   fringe; when they match, the fill runs under the edge, or the ground shows
-  between them as a seam (`tests/tilt.spec.ts`, every route, both modes).
+  between them as a seam.
 
 | Utility                     | Casts it                                                                                                                                                                                                      |
 | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -1399,14 +1399,14 @@ Enforced by `tests/nav-current.spec.ts`, `tests/mobile-menu.spec.ts`,
   ring is inside the brick: `currentColor` on a link brick, the label color on
   a solid brick, the hover label's ink on a hovered brick.
 - The bar takes `.gold-column`'s margins, so it starts and ends where the gold
-  hero does at every width (`tests/header-fit.spec.ts`).
+  hero does at every width.
 - The menu follows the same rule on the page ground: `fill-edge` edges, each brick
   its own 6px throw, the current page gold.
 
 ### By height
 
 - Sticky, 104px (`--spacing-header`), under the report band: the 80px bar and
-  12px above and below; `tests/header-fit.spec.ts` holds both.
+  12px above and below; `tests/header-fit.spec.ts` holds the 104px.
 - Once the page scrolls past it, the header goes slim
   (`src/scripts/header-compact.ts`): 80px (`--spacing-header-compact`), a 68px
   bar, the logo tile at three quarters, bricks still 44px with their throw. A
