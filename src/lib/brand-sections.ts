@@ -73,7 +73,7 @@ export const BRAND_SECTIONS: readonly BrandSection[] = [
     anchor: 'contrast',
     title: 'Contrast',
     group: 'Foundations',
-    lead: "Measured from the color values in the site's code. Text needs 4.5, edges and icons 3.",
+    lead: "Measured from the color values in the site's code. Text needs 7, edges and icons 3.",
     rule: 'Text at 7 or more; edges and icons at 3.',
     description:
       "Contrast ratios for every approved color pairing, measured from the website's own color values, in dark and light mode.",
@@ -177,7 +177,7 @@ export const BRAND_SECTIONS: readonly BrandSection[] = [
     anchor: 'heroes',
     title: 'Heroes',
     group: 'Components',
-    lead: 'Every page opens on one hero. A main page opens on the full gold slab.',
+    lead: 'Every page opens on one hero. A main page opens on the full slab, gold in dark mode and green in light mode.',
     rule: 'One hero per page, owning the h1.',
     description:
       'The page heroes: the full gold slab, the compact and thin slabs and the plain hero, and the box cat roundel on their edge.',
@@ -208,7 +208,7 @@ export const BRAND_SECTIONS: readonly BrandSection[] = [
     anchor: 'cards',
     title: 'Cards',
     group: 'Components',
-    lead: 'One card shape: a gold or light block.',
+    lead: 'Cards are gold or light gray in dark mode, and green or near-black in light mode. Others have the page color and a 4px edge.',
     rule: 'Only the title is a link.',
     description:
       'The gold card, the light card, stepped card blocks, post cards and fact strips.',
@@ -236,7 +236,7 @@ export const BRAND_SECTIONS: readonly BrandSection[] = [
     anchor: 'photos',
     title: 'Photos',
     group: 'Components',
-    lead: 'Every photo sits in a frame and opens full size.',
+    lead: 'Every photo sits in a frame. Photos in a strip open full size.',
     rule: 'Never cropped, never text over a photo. A post card cover is the one crop, at 4:3.',
     description:
       'Photos: each one in a frame, never cropped, never under text, and each one opens full size. A post card cover is the one crop, at 4:3.',
