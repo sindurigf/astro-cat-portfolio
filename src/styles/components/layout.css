@@ -121,10 +121,6 @@
     margin-top: calc(var(--spacing-roundel) / 2 + --spacing(8));
   }
 
-  .page-hero-plain .hero-intro:empty {
-    margin-top: calc(var(--spacing-roundel) / 2);
-  }
-
   /*
    * The roundel's throw: the box front, the art's own file masked below the
    * box's top, in the mark color of the ground it sits on. The fractions are the
@@ -216,7 +212,7 @@
    */
   .v-column {
     position: relative;
-    background-color: var(--color-gold);
+    background-color: var(--color-block-gold);
     /*
      * Rule, clearance and the given name's line box above its letters. Here, not
      * @theme, because it reads the column's own --text-hero-h1.
@@ -232,7 +228,7 @@
   /*
    * Every whole-section gold area: starts at the rail, ends
    * --hero-column-screen-clear from the screen edge or at the rail, whichever
-   * is further out. Drawn like a block: the 4px ink edge and the red throw.
+   * is further out. Drawn like a block: the 4px page edge and the red throw.
    * `.header-slab` repeats these margins so the header ends where the hero does.
    */
   .gold-column {
@@ -244,13 +240,18 @@
       );
     padding-inline: 0;
     border-width: var(--block-edge);
-    border-color: var(--color-fill-edge);
+    border-color: var(--color-outer-edge);
 
     /*
      * The utility, not `var(--shadow-hard-red-object)`: the token resolves on
-     * :root, where light mode's <main> colors do not reach.
+     * :root, where light mode's <body> colors do not reach.
      */
     @apply shadow-hard-red-object;
+  }
+
+  /* The footer's fill starts where the page ends and would cover the throw. */
+  main > .gold-column:last-child {
+    margin-block-end: --spacing(4);
   }
 
   /*
@@ -308,8 +309,8 @@
     margin: calc(var(--block-edge) * -1);
     margin-block-start: 0;
     border-width: var(--block-edge);
-    border-color: var(--color-block-ink);
-    background-color: var(--color-gold);
+    border-color: var(--color-outer-edge);
+    background-color: var(--color-block-gold);
 
     @apply shadow-hard-red-object;
   }
@@ -389,6 +390,6 @@
 /* Utilities layer: replaces the heading's `text-text` utility. */
 @layer utilities {
   .section-brick {
-    @apply edge inline-block border-fill-edge bg-block-gold px-6 py-3 text-gold-text shadow-hard-red-object;
+    @apply edge inline-block border-outer-edge bg-block-gold px-6 py-3 text-gold-text shadow-hard-red-object;
   }
 }

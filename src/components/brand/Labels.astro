@@ -1,4 +1,5 @@
 ---
+import { paintedHex } from '../../lib/brand';
 import ComponentRow from './ComponentRow.astro';
 import { brandHref } from '../../lib/brand-sections';
 import { getSortedPosts, tagLabel } from '../../lib/blog';
@@ -39,7 +40,7 @@ const META = 'text-body text-subtle';
     <ComponentRow
       id="tag-chips"
       use="a post's tags, under the post."
-      rule="Gold words in dark mode, green words in light mode, tilted alternately; each leads to the tag's page."
+      rule={`Gold ${paintedHex.dark('gold')} words in dark mode, near-black ${paintedHex.light('gold')} words in light mode, tilted alternately; each leads to the tag's page.`}
     >
       <ul role="list" class="flex flex-wrap gap-6">
         <li>
@@ -55,7 +56,7 @@ const META = 'text-body text-subtle';
   <ComponentRow
     id="badges"
     use="a short fact on a card that is not a link, such as Current."
-    rule="Light gray with near-black words in dark mode, near-black with pale words in light mode. Never a link: a link in a row is a chip."
+    rule={`Ivory ${paintedHex.dark('block-light')} with near-black words in dark mode, near-black ${paintedHex.light('block-light')} with ivory words in light mode. Never a link: a link in a row is a chip.`}
   >
     <span class="badge">Current</span>
   </ComponentRow>
@@ -63,7 +64,7 @@ const META = 'text-body text-subtle';
   <ComponentRow
     id="stickers"
     use="a small label pinned to a card's edge."
-    rule="Gold words in dark mode, green words in light mode, with a mark shadow. On a gold block it is light gray with near-black words; on a green one it is pale with green words. Slightly tilted; one per card."
+    rule={`Gold ${paintedHex.dark('gold')} words in dark mode, near-black ${paintedHex.light('gold')} words in light mode, with a mark shadow. On a card it is ivory ${paintedHex.dark('block-light')} with near-black words. On a near-black card it is near-black with ivory words. Slightly tilted; one per card.`}
   >
     <span class="sticker -rotate-3">Continue Reading</span>
     <p class:list={[META, 'mt-6']}>

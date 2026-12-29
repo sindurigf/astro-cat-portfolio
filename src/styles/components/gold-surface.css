@@ -5,7 +5,7 @@
    * tests/gold-surface.spec.ts measures every gold section.
    */
   .surface-gold {
-    @apply bg-gold text-gold-text;
+    @apply bg-block-gold text-gold-text;
   }
 
   /* Red is 2.82 on gold, so every throw cast on it is the block edge. Set on the children: the slab's own throw lands on the page. */
@@ -16,7 +16,8 @@
 
   /* The homepage hero stands on the page ground, page text on it. */
   .v-column .hero-window {
-    --color-gold: var(--color-background);
+    background-color: var(--color-background);
+
     --color-gold-text: var(--color-text);
     --color-gold-muted: var(--color-subtle);
     --color-gold-border: var(--color-text);
@@ -42,7 +43,7 @@
     border-color: var(--color-gold-border);
   }
 
-  /* The outer edge meets the page, so it takes the page's `border`. */
+  /* A bare gold area's outer edge meets the page, so it takes the page's `border`. */
   .surface-gold:not(.surface-gold *) {
     border-color: var(--color-border);
   }
@@ -87,52 +88,47 @@
 
   /*
    * Scoped to .surface-gold and blocks, so it renders unstyled elsewhere. Label,
-   * fill and `gold-text` edge pass SC 1.4.3 and 1.4.11 on both; its throw is ink.
+   * fill and `gold-text` edge pass SC 1.4.3 and 1.4.11 on both.
    */
-  :is(.surface-gold, .card) .btn-gold-primary {
-    @apply inline-block border-4 border-gold-text bg-gold-text
-      px-8 py-4 text-button font-bold uppercase
-      tracking-label text-gold-btn-label shadow-hard-mark-4 lift-control;
+  :is(
+    :is(.surface-gold, .card) .btn-gold-primary,
+    :is(.surface-gold, .card:where(:not(.card-ground))) .btn-gold-secondary
+  ) {
+    @apply inline-block border-4 border-gold-text px-8 py-4 text-button
+      font-bold uppercase tracking-label no-underline;
   }
 
-  .surface-gold .btn-gold-secondary {
-    @apply inline-block border-4 border-gold-text bg-transparent
-      px-8 py-4 text-button font-bold uppercase
-      tracking-label text-gold-text;
+  :is(.surface-gold, .card) .btn-gold-primary {
+    @apply bg-gold-text text-gold-btn-label;
+
+    --lift: calc(var(--brick-throw) + var(--border-width-thin));
+  }
+
+  /* A linked chip is a small secondary. */
+  :is(.surface-gold, .card:where(:not(.card-ground)))
+    :is(.btn-gold-secondary, a.chip:where(:not(.chip-row *))) {
+    @apply lift-control border-gold-text bg-gold-btn-label text-gold-text
+      no-underline;
   }
 
   /*
-   * Two-tone ring, since the fill equals the ring color: #FFFFFF inside
-   * (19.43), #030E19 outside (12.78). The inner half rides in the press rule's
+   * Two-tone ring, since the fill equals the ring color: #FDFAF0 inside
+   * (18.61), #030E19 outside (12.78). The inner half rides in the press rule's
    * `box-shadow` (buttons-nav.css), so the throw stays beside it.
    */
   :is(.surface-gold, .card) .btn-gold-primary:focus-visible {
     --press-ring: var(--inset-shadow-gold-btn-ring);
   }
 
-  /* No underline: the box already marks it as a control (SC 1.4.1). */
-  :is(.surface-gold, .card) a.btn-gold-primary,
-  .surface-gold a.btn-gold-secondary {
-    text-decoration: none;
-  }
-
-  /*
-   * Keeps its dark fill and `text` label; edge `gold-text` like
-   * the gold buttons.
-   */
-  .surface-gold a.chip {
-    @apply border-gold-text text-text no-underline;
-  }
-
   :is(.surface-gold, .card) a.btn-gold-primary:hover {
     color: var(--color-gold-btn-label);
   }
 
-  /* Without the lift, hover takes the secondary's empty rest fill; the inner ring has no fill left to sit on. */
+  /* Without the lift, hover takes the secondary's rest fill, where the inner ring would not show. */
   @media (prefers-reduced-motion: reduce) and (hover: hover) {
     .surface-gold a.btn-gold-primary:hover:not(:active) {
       --press-ring: 0 0 transparent;
-      background-color: transparent;
+      background-color: var(--color-gold-btn-label);
       color: var(--color-gold-text);
     }
   }
@@ -145,8 +141,15 @@
     text-underline-offset: var(--underline-offset);
   }
 
-  /* Fills like the primary at rest; the ring stays clear of the fill across the gold gap. */
-  .surface-gold :is(a, summary).btn-gold-secondary:hover {
+  /* Hover takes the primary's rest fill and sheet. */
+  :is(.surface-gold, .card:where(:not(.card-ground)))
+    :is(
+      :is(a, summary).btn-gold-secondary,
+      a.chip:not([aria-current], .chip-row *)
+    ):hover {
+    --press-outline: var(--border-width-thin);
+    --press-sheet: var(--color-gold-btn-label);
+
     background-color: var(--color-gold-text);
     color: var(--color-gold-btn-label);
   }

@@ -39,24 +39,20 @@
     .rotate-3,
     .-rotate-3,
     .card,
+    .card-block > *,
     .gold-column,
     .btn-primary,
     .btn-secondary,
     .section-brick,
     .press-brick,
     .post-contents,
-    .footer-name,
     .hero + *,
     a.chip
   ) {
     background-clip: padding-box;
   }
 
-  .surface-gold :is(.rotate-3, .-rotate-3).sticker {
-    background-clip: var(--sticker-clip, padding-box);
-  }
-
-  /* On the hero `text-gold` is the ground and `gold-text` the page text; the pause glyph takes the text color, and the block's ink on its gold hover fill. */
+  /* On the hero the pause glyph takes the page's text color, and the block's ink on its gold hover fill. */
   .v-column .hero-window .motion-toggle:not(:hover) {
     color: var(--color-text);
   }
@@ -171,7 +167,7 @@
    * Utilities layer beats a tied rule (tests/gold-link.spec.ts).
    */
   .surface-gold a:not(.btn-gold-primary, .btn-gold-secondary, .chip):hover {
-    color: var(--color-gold);
+    color: var(--color-block-gold);
     background-color: var(--color-gold-link);
     box-shadow: 0 0 0 var(--gold-marker-pad) var(--color-gold-link);
   }

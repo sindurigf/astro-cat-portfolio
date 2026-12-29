@@ -6,7 +6,8 @@ import { DESKTOP_VIEWPORT, PHONE_VIEWPORT } from './wcag';
 
 /*
  * A drawn edge must read against the ground it sits on (SC 1.4.11), unless
- * its own fill already does. A transparent edge is a choice, not a lost one.
+ * its own fill already does. A transparent edge is a choice, not a lost one, and
+ * so is a page-colored one on a block whose throw reads.
  */
 const SIDES = ['Top', 'Right', 'Bottom', 'Left'] as const;
 
@@ -30,7 +31,9 @@ const lostEdges = (page: Page): Promise<string[]> =>
         if (parseFloat(style['border' + side + 'Width']) <= 0) return false;
         const edge = parse(style['border' + side + 'Color']);
         if (!edge || edge.a === 0) return false;
-        return ratio(over(edge, ground), ground) < NON_TEXT;
+        const drawn = ratio(over(edge, ground), ground);
+        if (drawn === 1 && throwRatio(element, ground) >= NON_TEXT) return false;
+        return drawn < NON_TEXT;
       });
       if (lost.length === 0) continue;
       const edge = parse(style['border' + lost[0] + 'Color']);
@@ -96,6 +99,23 @@ for (const colorScheme of ['dark', 'light'] as const) {
           ).toEqual([]);
         });
       }
+
+      test('a hovered menu link keeps an edge or fill that reads', async ({
+        page,
+      }) => {
+        await gotoSettled(page, '/about/');
+        const phone = viewport === PHONE_VIEWPORT;
+        if (phone) await page.getByRole('button', { name: 'Menu' }).click();
+        const menu = phone
+          ? page.getByRole('dialog', { name: 'Menu' })
+          : page.getByRole('banner');
+        await menu.getByRole('link', { name: 'Blog' }).hover();
+        await expect
+          .poll(() => lostEdges(page), {
+            message: `a hovered link's edge and fill are both under ${NON_TEXT}:1 against the ground`,
+          })
+          .toEqual([]);
+      });
 
       /* An invalid field keeps the card's fill, so its edge alone marks the field. */
       test('/contact/ with every field invalid', async ({ page }) => {

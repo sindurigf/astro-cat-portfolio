@@ -4,8 +4,8 @@ import { NON_TEXT, PAGE_HELPERS } from './contrast';
 
 /*
  * One edge role per ground (docs/STYLEGUIDE.md, Borders): SC 1.4.11 for
- * controls on the page and on a gold fill; a card is a block whose fill or ink
- * edge reads against the page.
+ * controls on the page and on a gold fill; a card is a block whose fill, edge or
+ * throw reads against the page.
  */
 const ROUTE = '/';
 const PLAIN_CARD =
@@ -22,6 +22,7 @@ const FOOTER_TILE = 'footer .footer-sticker';
 interface Edges {
   cardEdgeRatio: number | null;
   cardFillRatio: number | null;
+  cardThrowRatio: number | null;
   controlRatio: number | null;
   fillEdgeRatios: Record<string, number | null>;
   tileFillRatio: number | null;
@@ -61,6 +62,7 @@ const readEdges = (page: Page): Promise<Edges> =>
       tileFillRatio: tileFill && tileGround ? ratio(tileFill, tileGround) : null,
       cardEdgeRatio: edge && cardGround ? ratio(over(edge, cardGround), cardGround) : null,
       cardFillRatio: fill && cardGround ? ratio(fill, cardGround) : null,
+      cardThrowRatio: cardGround ? throwRatio(card, cardGround) : null,
       /* A control is delimited by a drawn edge or by its own fill, whichever reads (SC 1.4.11). */
       controlRatio: controlGround
         ? Math.max(
@@ -91,8 +93,12 @@ for (const colorScheme of ['dark', 'light'] as const) {
       await gotoSettled(page, ROUTE);
       const edges = await readEdges(page);
       expect(
-        Math.max(edges.cardFillRatio ?? 1, edges.cardEdgeRatio ?? 1),
-        `a card's fill or edge should reach ${NON_TEXT}:1 against the page`,
+        Math.max(
+          edges.cardFillRatio ?? 1,
+          edges.cardEdgeRatio ?? 1,
+          edges.cardThrowRatio ?? 1,
+        ),
+        `a card's fill, edge or throw should reach ${NON_TEXT}:1 against the page`,
       ).toBeGreaterThanOrEqual(NON_TEXT);
       expect(
         edges.controlRatio,

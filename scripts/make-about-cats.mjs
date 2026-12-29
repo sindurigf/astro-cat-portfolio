@@ -2,7 +2,8 @@
 /*
  * Renders the About cats' frames from the cut-out drawings in
  * artwork/about-cats/ as die-cut stickers, packed into one AVIF sheet per cat
- * (src/assets/about-cats-<cat>.avif), and writes where each frame sits to
+ * and mode (src/assets/about-cats-<cat>.avif, and -light.avif for light mode),
+ * and writes where each frame sits, the same in both, to
  * src/lib/about-cats-sheet.ts. Rerun after changing a drawing or a frame size.
  *
  *   npm run about-cats
@@ -17,6 +18,11 @@ import { FRAMES, frameHeight } from '../src/lib/about-cats-frames.ts';
 
 const CATS = ['rudra'];
 const paint = (token) => cssColorToken(`--color-${token}`);
+/* Each mode's file ending and the tokens its block and edge take. */
+const MODES = [
+  { suffix: '', block: 'red', edge: 'gold-text' },
+  { suffix: '-light', block: 'light-red', edge: 'light-ink' },
+];
 /* Die-cut layers in drawn px: white rim, ink edge, and the red block behind, offset down-right. */
 const RIM = 2;
 const EDGE = 1;
@@ -79,7 +85,7 @@ const frontPawShare = async (art) => {
   return left / info.width;
 };
 
-const filter = (scale) => {
+const filter = (scale, mode) => {
   const r = (n) => n * scale;
   const steps = Array.from(
     { length: BLOCK },
@@ -96,9 +102,9 @@ const filter = (scale) => {
     `<feMorphology in="mask" operator="dilate" radius="${r(RIM)}" result="rim"/>` +
     `<feMorphology in="mask" operator="dilate" radius="${r(OUTER)}" result="edge"/>` +
     `${steps}<feMerge result="block">${merge}</feMerge>` +
-    `<feFlood flood-color="${paint('red')}"/><feComposite in2="block" operator="in" result="red"/>` +
-    `<feFlood flood-color="${paint('gold-text')}"/><feComposite in2="edge" operator="in" result="ink"/>` +
-    `<feFlood flood-color="${paint('light-block-ink')}"/><feComposite in2="rim" operator="in" result="white"/>` +
+    `<feFlood flood-color="${paint(mode.block)}"/><feComposite in2="block" operator="in" result="red"/>` +
+    `<feFlood flood-color="${paint(mode.edge)}"/><feComposite in2="edge" operator="in" result="ink"/>` +
+    `<feFlood flood-color="${paint('cat-white')}"/><feComposite in2="rim" operator="in" result="white"/>` +
     `<feMerge><feMergeNode in="red"/><feMergeNode in="ink"/><feMergeNode in="white"/><feMergeNode in="SourceGraphic"/></feMerge>` +
     `</filter>`
   );
@@ -108,7 +114,9 @@ const browser = await chromium.launch();
 try {
   const page = await browser.newPage({ deviceScaleFactor: DENSITY });
   const sheet = {};
-  for (const cat of CATS) {
+  for (const [cat, mode] of CATS.flatMap((cat) =>
+    MODES.map((mode) => [cat, mode]),
+  )) {
     const arts = [];
     for (const frame of FRAMES) {
       const art = await checkArt(cat, frame);
@@ -123,7 +131,7 @@ try {
       await page.setViewportSize({ width: tw, height: th });
       await page.setContent(
         `<!doctype html><html><body style="margin:0;background:transparent">` +
-          `<svg xmlns="http://www.w3.org/2000/svg" width="${tw}" height="${th}"><defs>${filter(1)}</defs>` +
+          `<svg xmlns="http://www.w3.org/2000/svg" width="${tw}" height="${th}"><defs>${filter(1, mode)}</defs>` +
           `<image x="${PAD}" y="${PAD}" width="${w.toFixed(2)}" height="${h.toFixed(2)}" href="${href}" filter="url(#cut)"/></svg>` +
           `</body></html>`,
       );
@@ -163,7 +171,7 @@ try {
     });
     const width = cellW * COLUMNS;
     const height = rowH.reduce((a, b) => a + b, 0);
-    const file = `src/assets/about-cats-${cat}.avif`;
+    const file = `src/assets/about-cats-${cat}${mode.suffix}.avif`;
     await sharp({
       create: {
         width,

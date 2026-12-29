@@ -149,7 +149,7 @@ the brick instead. Look, do not measure.
 - [ ] No ring is clipped by a parent or hidden under the header. → SC 2.4.11
 - [ ] Focus is never shown by shadow alone. → SC 2.4.7
 - [ ] The Light theme on `<main>`, the header bar's page parts and the footer: the
-      ring is `--color-light-focus` (`#00566e`) on the page ground. See §5b. → SC 1.4.11, 2.4.7
+      ring is `--color-light-focus` (`#005780`) on the page ground. See §5b. → SC 1.4.11, 2.4.7
 
 ## 5a. Header height, roundel and hero edge
 
@@ -196,14 +196,14 @@ its place at 320 and 1280px, its ring, forced colors, the theme set before
 - [ ] By ear: the button is announced "Theme and Text Size", "button", collapsed or
       expanded; open, the group "Theme" and each radio, "System", "Light",
       "Dark", with its checked state. → SC 4.1.2
-- [ ] In light, Tab through `<main>`: every ring reads against the page and
-      against its control (`#00566e`). → SC 1.4.11, 2.4.7
+- [ ] In light, Tab through `<main>`: every ring reads against its ground and
+      its control: `#005780` on the page, `#030E19` on sky blue, `#FDFAF0` on the dark. → SC 1.4.11, 2.4.7
 - [ ] A focused tag chip, the current chip, the current nav link in the dark
       header and a primary button: each ring is separate from its block. → SC 1.4.11, 2.4.7
 - [ ] Hover and press a button, a chip and a link: text and edge stay readable
       in each state. → SC 1.4.3, 1.4.11
-- [ ] A label is green on the page and white on a green block; nothing is
-      gold text. → SC 1.4.3
+- [ ] A label is dark on the page and on a blue block, and ivory on a dark
+      one; nothing is gold text. → SC 1.4.3
 - [ ] Repeat §3 at 400% in light: no overlap, no cut-off. → SC 1.4.10
 - [ ] Repeat §5a.2 forced colors in light: the roundel edge and the focus ring
       show. → SC 1.4.11

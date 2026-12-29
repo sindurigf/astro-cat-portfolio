@@ -197,7 +197,6 @@
     position: relative;
     container-type: inline-size;
     padding: --spacing(4) --spacing(6) --spacing(3);
-    border-top: var(--block-edge) solid var(--color-fill-edge);
     background-color: var(--color-block-gold);
     color: var(--color-gold-text);
   }

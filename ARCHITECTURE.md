@@ -128,7 +128,7 @@ Dark is the default. Colors and rules:
   `<body>` while it is set. No `dark:` variants.
 - `/brand`'s `.mode-dark` samples take the dark values back in `brand.css`,
   which no other page loads.
-- The whole `<body>` changes; the header bar is gold on dark and green on light. The no-JS nav stays dark.
+- The whole `<body>` changes; the header bar is gold on dark and blue on light. The no-JS nav stays dark.
 - `tile-edge` is one color in both modes; `mark`, the logo marks' throw, is the mode's red.
 - An inline script in `BaseLayout.astro`'s `<head>` sets `data-theme` from the
   saved choice or `prefers-color-scheme` before the body parses (a
@@ -478,10 +478,10 @@ in `cloudflare.config.ts`).
   cut-outs, the About cats' drawings, the `favicon.ico` frames). Nothing in it
   ships.
 
-| Path | Artwork | on `#030E19` | on `#051927` | on `#F1F8FB` | on `#FFCB1F` |
+| Path, artwork       | on `#030E19` | on `#051927` | on `#FDFAF0` | on `#FFCB1F` |
 | ------------------- | ------------ | ------------ | ------------ | ------------ |
-| `-dark`, `#030E19` | 1.00 | 1.09 | **18.10** | **12.78** |
-| `-white`, `#FFFFFF` | **19.43** | **17.88** | 1.07 | 1.52 |
+| `-dark`, `#030E19`  | 1.00         | 1.09         | **18.61**    | **12.78**    |
+| `-white`, `#FFFFFF` | **19.43**    | **17.88**    | 1.04         | 1.52         |
 
 - `og-default.png`: 1200x630, the site card, in the dark mode colors: the name
   in gold, `site.tagline` and `site.name` on the page ground, and the logo cat

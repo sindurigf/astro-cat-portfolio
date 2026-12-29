@@ -2,7 +2,7 @@ import type { BlogCategory } from '../content.config';
 
 /* Every category takes the gold register (docs/STYLEGUIDE.md row 5), so none drifts apart. */
 export const CATEGORY_LABEL = 'text-gold';
-/* The edge on gold is the glyph's color: ink in dark mode (12.78), white in light mode (7.27). */
+/* The edge on gold is the glyph's color: ink on gold (12.78) and on light mode's blue (10.56). */
 export const CATEGORY_TILE = 'bg-block-gold text-gold-text border-gold-text';
 
 interface Category {

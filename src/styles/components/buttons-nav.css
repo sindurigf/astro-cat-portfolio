@@ -1,9 +1,13 @@
 @layer components {
   /* A label with no break opportunity, like an email address, still reflows (SC 1.4.10). */
-  .btn-primary {
-    @apply lift-control inline-block border-4 border-fill-edge bg-block-gold px-8 py-4
-      text-button font-bold uppercase tracking-label text-gold-text
+  :is(.btn-primary, .btn-secondary) {
+    @apply lift-control inline-block border-4 border-fill-edge px-8 py-4
+      text-button font-bold uppercase tracking-label
       shadow-hard-red-4 wrap-anywhere max-w-full;
+  }
+
+  .btn-primary {
+    @apply bg-block-gold text-gold-text;
   }
 
   /* A summary styled as a button: older Safari draws its own triangle otherwise. */
@@ -21,9 +25,7 @@
 
   /* A light block: quieter than the gold primary, in the same block language. */
   .btn-secondary {
-    @apply lift-control inline-block border-4 border-fill-edge bg-block-light px-8
-      py-4 text-button font-bold uppercase tracking-label text-block-ink
-      shadow-hard-red-4 wrap-anywhere max-w-full;
+    @apply bg-block-light text-block-ink;
   }
 
   /*
@@ -39,14 +41,17 @@
    * The press rule below draws the shadow from these.
    */
   /* Kept apart from `a.chip`, whose weight would beat `.press-brick` below. */
-  :is(.btn-primary, .btn-secondary, .footer-sticker),
+  :is(.btn-primary, .btn-secondary, .btn-gold-secondary, .footer-sticker),
   a.chip {
     --press-throw: var(--lift-control);
     --press-throw-color: var(--color-red);
   }
 
-  :is(.surface-gold, .card) .btn-gold-primary {
-    --press-throw: var(--lift-control);
+  /* On a sheet in the label's color, outlined in the button's: a plain throw would merge with the fill. */
+  .btn-gold-primary {
+    --press-throw: var(--brick-throw);
+    --press-outline: var(--border-width-thin);
+    --press-sheet: var(--color-gold-btn-label);
     --press-throw-color: var(--color-mark);
   }
 
@@ -58,8 +63,8 @@
 
   /*
    * The press: a control lifts off its throw under the pointer, slams onto it at
-   * once and slides back. The throw's far corner never moves, and the shadow is
-   * one layer in every state, so it slides instead of fading. Reduced motion
+   * once and slides back. The throw's far corner never moves, and the shadow has
+   * the same layers in every state, so it slides instead of fading. Reduced motion
    * keeps only the dropped throw. The logo tile's press is in @layer utilities.
    * tests/press.spec.ts.
    */
@@ -69,15 +74,20 @@
     a.chip:not(.chip-row *),
     .footer-sticker,
     .press-brick,
-    :is(.surface-gold, .card) .btn-gold-primary
+    .btn-gold-primary,
+    .btn-gold-secondary
   ):not([aria-disabled='true'], [aria-current]) {
     box-shadow:
       var(--press-ring, 0 0 transparent),
-      var(--press-throw) var(--press-throw) 0 var(--press-throw-color);
+      var(--press-throw) var(--press-throw) 0
+        calc(var(--press-outline, 0px) * -1) var(--press-sheet, transparent),
+      var(--press-throw) var(--press-throw) 0 var(--press-outline, 0px)
+        var(--press-throw-color);
 
     &:active {
       box-shadow:
         var(--press-ring, 0 0 transparent),
+        0 0 0 transparent,
         0 0 0 var(--press-throw-color);
     }
 
@@ -87,12 +97,16 @@
      */
     @media (hover: hover) {
       &:hover:not(:active) {
-        --lift: calc(var(--press-throw) + var(--press-lift));
+        --raise: calc(var(--press-throw) + var(--press-lift));
+        --lift: calc(var(--raise) + var(--press-outline, 0px));
 
         translate: var(--press-rise) var(--press-rise);
         box-shadow:
           var(--press-ring, 0 0 transparent),
-          var(--lift) var(--lift) 0 var(--press-throw-color);
+          var(--raise) var(--raise) 0 calc(var(--press-outline, 0px) * -1)
+            var(--press-sheet, transparent),
+          var(--raise) var(--raise) 0 var(--press-outline, 0px)
+            var(--press-throw-color);
       }
     }
 
@@ -102,7 +116,9 @@
       transition-timing-function: linear;
 
       &:active {
-        translate: var(--press-throw) var(--press-throw);
+        --drop: calc(var(--press-throw) + var(--press-outline, 0px));
+
+        translate: var(--drop) var(--drop);
         transition-duration: 0s;
       }
 
@@ -111,9 +127,7 @@
        * a pointer at its edge keeps hover and a press there lands on it.
        */
       &:active::after {
-        --vacated: calc(
-          var(--press-edge) + var(--press-throw) + var(--press-lift)
-        );
+        --vacated: calc(var(--press-edge) + var(--drop) + var(--press-lift));
 
         content: '';
         position: absolute;
@@ -145,7 +159,8 @@
       a.chip,
       .footer-sticker,
       .press-brick,
-      .btn-gold-primary
+      .btn-gold-primary,
+      .btn-gold-secondary
     ):where(:active) {
       position: relative;
     }
@@ -157,7 +172,8 @@
         a.chip,
         .footer-sticker,
         .press-brick,
-        .btn-gold-primary
+        .btn-gold-primary,
+        .btn-gold-secondary
       ):where(:hover) {
         position: relative;
       }
@@ -350,7 +366,7 @@
   }
 
   /*
-   * A gold slab on dark, a green one on light, thrown like a card. Link bricks
+   * A gold slab on dark, a blue one on light, thrown like a card. Link bricks
    * take the page's ground and text; the solid bricks are ink in both modes. The
    * current brick swaps its fill and label and carries an underline.
    */
@@ -362,7 +378,7 @@
     --brick-fill: var(--page-ground);
     --brick-label: var(--page-text);
     --solid-fill: var(--color-block-ink);
-    --solid-label: var(--color-block-light);
+    --solid-label: var(--color-gold-btn-label);
     --current-mark: inset 0 calc(var(--underline-thick) * -1) 0 currentColor;
     --menu-fill: var(--solid-fill);
     --menu-label: var(--solid-label);
@@ -372,13 +388,13 @@
     --color-background: var(--slab-fill);
     --color-text: var(--color-block-ink);
     --color-cyan: var(--color-gold-link);
-    --hover-fill: var(--dark-cyan);
-    --hover-label: var(--color-gold-text);
+    --hover-fill: var(--brick-hover);
+    --hover-label: var(--brick-hover-ink);
     --shadow-brick: var(--brick-throw) var(--brick-throw) 0
       var(--color-fill-edge);
     --cta-shadow: var(--brick-throw) var(--brick-throw) 0 var(--slab-mark);
 
-    border: var(--block-edge) solid var(--slab-fill);
+    border: var(--block-edge) solid transparent;
     background-color: var(--slab-fill);
 
     @apply px-4 shadow-hard-red-object sm:px-6;
@@ -399,9 +415,7 @@
     --color-background: var(--page-ground);
     --color-text: var(--page-text);
     --color-cyan: var(--page-cyan);
-    /* Unset, so hovers fall back to the page's cyan and ground, and bricks to their own colors. */
-    --hover-fill: initial;
-    --hover-label: initial;
+    /* Unset, so bricks fall back to their own colors. */
     --brick-edge: initial;
     --brick-fill: initial;
     --brick-label: initial;
@@ -568,6 +582,12 @@
     background-color: var(--solid-label, var(--color-block-gold));
     color: var(--solid-fill, var(--color-gold-text));
     box-shadow: var(--current-mark, var(--inset-shadow-current));
+  }
+
+  /* The current mark lies where the ring goes, so focus swaps the brick's fill and label. */
+  .header-slab :is(.nav-cta, .nav-sticker)[aria-current]:focus-visible {
+    background-color: var(--color-gold-text);
+    color: var(--color-block-gold);
   }
 
   /*

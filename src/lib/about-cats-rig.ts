@@ -300,11 +300,14 @@ export const hitBox = (id: CatId, frame: Frame) => {
   };
 };
 
-/** Loads the cat's frames, once: called when its band first comes into view, so an unseen cat costs no download. */
-export const loadSheet = (rig: CatRig): void => {
+/** Loads the cat's frames from `src`: first called when its band comes into view, so an unseen cat costs no download. */
+export const loadSheet = (rig: CatRig, src: string): void => {
   const { image } = rig.layer;
-  if (!image.hasAttribute('href')) set(image, 'href', rig.sheet.src);
+  if (image.getAttribute('href') !== src) set(image, 'href', src);
 };
+
+export const sheetLoaded = (rig: CatRig): boolean =>
+  rig.layer.image.hasAttribute('href');
 
 /** Shows `frame` in `layer`, its ground line at y = 0 and centered on x = 0. */
 const drawFrame = (rig: CatRig, layer: Layer, frame: Frame): void => {

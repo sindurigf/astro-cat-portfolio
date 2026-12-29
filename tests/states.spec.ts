@@ -315,9 +315,13 @@ for (const scheme of ['dark', 'light'] as const) {
         const fill = (el) => over(parse(getComputedStyle(el).backgroundColor), ground);
         const own = fill(current);
         const style = getComputedStyle(current);
-        const edge = parseFloat(style.borderTopWidth) > 0
-          ? ratio(over(parse(style.borderTopColor), ground), ground)
-          : 1;
+        /* The edge is a border or an inset ring: "rgb(…) 0px 0px 0px 4px inset". */
+        const ring = /^(rgba?\\([^)]*\\)) 0px 0px 0px [1-9][\\d.]*px inset/.exec(style.boxShadow);
+        const edges = [
+          parseFloat(style.borderTopWidth) > 0 && style.borderTopColor,
+          ring && ring[1],
+        ].filter(Boolean);
+        const edge = Math.max(1, ...edges.map((color) => ratio(over(parse(color), ground), ground)));
         return {
           fromSibling: ratio(own, fill(sibling)),
           boundary: Math.max(ratio(own, ground), edge),
@@ -416,7 +420,7 @@ test('a focused chip ring stays clear of the chips beside it', async ({
 
 for (const scheme of ['dark', 'light'] as const) {
   test(
-    `the contact submit's fill stands off its block, ${scheme} (SC 1.4.11)`,
+    `the contact submit's fill or edge stands off its block, ${scheme} (SC 1.4.11)`,
     WITH_CONTACT_FORM,
     async ({ page }) => {
       await page.emulateMedia({ colorScheme: scheme });
@@ -425,9 +429,12 @@ for (const scheme of ['dark', 'light'] as const) {
       const against = (await page.evaluate(`(() => {
       ${PAGE_HELPERS}
       const button = document.querySelector('${CONTACT_SUBMIT}');
-      const fill = parse(getComputedStyle(button).backgroundColor);
+      const style = getComputedStyle(button);
       const block = compositeBackground(button.closest('.card'));
-      return fill && block ? ratio(over(fill, block), block) : null;
+      const sides = [style.backgroundColor, style.borderTopColor].map(parse);
+      return block && sides.every(Boolean)
+        ? Math.max(...sides.map((side) => ratio(over(side, block), block)))
+        : null;
     })()`)) as number | null;
       expect(
         against,
@@ -435,7 +442,7 @@ for (const scheme of ['dark', 'light'] as const) {
       ).not.toBe(null);
       expect(
         against!,
-        'the button fill against the block it sits in',
+        'the button fill and edge against the block it sits in',
       ).toBeGreaterThanOrEqual(NON_TEXT);
     },
   );

@@ -26,10 +26,10 @@ export const AUDIT_EXCEPTIONS = new Map([]);
  * fails.
  */
 export const SERVED_AS_IS = new Map([
-  [
-    'about-cats-rudra.avif',
+  ...['about-cats-rudra.avif', 'about-cats-rudra-light.avif'].map((name) => [
+    name,
     'the About cat draws its frames from it with SVG <image>; it is an AVIF atlas already.',
-  ],
+  ]),
   [
     'box-cat-logo.svg',
     'Header.astro and 404.astro import it with `?url`: one file with its picture inside, cached once for every page.',

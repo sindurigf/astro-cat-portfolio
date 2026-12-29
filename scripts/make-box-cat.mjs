@@ -58,7 +58,7 @@ const SPOTS = [
   },
 ];
 
-const rimFilter = `<filter id="rim" x="-20%" y="-20%" width="140%" height="140%"><feMorphology in="SourceAlpha" operator="dilate" radius="${RIM}" result="rim"/><feFlood flood-color="${paint('light-block-ink')}"/><feComposite in2="rim" operator="in"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>`;
+const rimFilter = `<filter id="rim" x="-20%" y="-20%" width="140%" height="140%"><feMorphology in="SourceAlpha" operator="dilate" radius="${RIM}" result="rim"/><feFlood flood-color="${paint('cat-white')}"/><feComposite in2="rim" operator="in"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>`;
 
 /** Fails before writing anything if a cut-out is missing, opaque or too small for its spot. */
 async function checkArt({ art, h }, drawn) {

@@ -3,7 +3,8 @@ export const PART_ACCESSIBILITY: Readonly<Record<string, string>> = {
   'primary-button':
     '4px focus ring, 44px target, and unavailable stays focusable with aria-disabled.',
   'secondary-button': 'Same ring, target and unavailable state as the primary.',
-  'gold-buttons': 'The focus ring turns dark on gold and white on green.',
+  'gold-buttons':
+    'The focus ring is near-black on gold, blue and ivory, and ivory on near-black.',
   'text-links': 'Underlined at rest, so color is never the only cue.',
   'standalone-links': 'A 44px minimum height keeps the target large enough.',
   card: 'Text on the gold block reads at 7:1 or more.',
@@ -14,7 +15,8 @@ export const PART_ACCESSIBILITY: Readonly<Record<string, string>> = {
   'pause-control': 'The name says what pressing it will do.',
   'sleep-control': 'The name says what pressing it will do.',
   'theme-switch': 'Shows the theme in use; the menu marks the choice.',
-  'focus-ring': 'Never removed: 4px with a gap on every control.',
+  'focus-ring':
+    'Every control shows where the keyboard is, with a ring or a color change.',
   form: 'Visible labels, required fields said in words, and a submit that is never disabled.',
   'hero-full': "The page's only h1.",
   chips: 'The current chip carries a marker, never color alone.',

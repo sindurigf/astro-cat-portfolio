@@ -50,6 +50,24 @@ export const PAGE_HELPERS = `
     a: 1,
   });
 
+  /* A filled block's hard throw against its ground, else 1: a control or an unfilled card needs its own edge. */
+  const throwRatio = (element, ground) => {
+    const fill = parse(getComputedStyle(element).backgroundColor);
+    const isBlock = element.matches(
+      ':is(.card, .gold-column, .post-contents, .section-brick, .hero + .band):not(.card-ground, a, button)',
+    );
+    if (!isBlock || !fill || fill.a < 1 || ratio(fill, ground) === 1) return 1;
+    /* A wall casts the throw from a wrapper of the block's own size. */
+    const size = (el) => { const r = el.getBoundingClientRect(); return [r.x, r.y, r.width, r.height].map(Math.round).join(); };
+    const drops = [element, element.parentElement]
+      .filter((el) => size(el) === size(element))
+      .flatMap((el) => getComputedStyle(el).boxShadow.split(/,(?![^(]*\\))/))
+      .filter((layer) => !layer.includes('inset') && /[1-9][\\d.]*px/.test(layer))
+      .map(parse)
+      .filter(Boolean);
+    return Math.max(1, ...drops.map((color) => ratio(over(color, ground), ground)));
+  };
+
   const paintsUnder = (node, box) => {
     const host = node.getBoundingClientRect();
     const edge = getComputedStyle(node);
