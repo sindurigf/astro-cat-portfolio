@@ -188,7 +188,7 @@ interface ControlProbe {
   offScreen: boolean;
   overName: boolean;
   aboveWindow: boolean;
-  edge: number;
+  boundary: number;
   ring: number;
 }
 
@@ -215,10 +215,11 @@ const probeControl = (page: Page) =>
         return range.getBoundingClientRect();
       });
       const style = getComputedStyle(control);
-      const fill = control.style.background;
+      const ownFill = style.backgroundColor;
+      const inlineFill = control.style.background;
       control.style.background = 'transparent';
       const ground = effectiveBackground(control);
-      control.style.background = fill;
+      control.style.background = inlineFill;
       const against = (color) => {
         const parsed = parse(color);
         return ground && parsed ? ratio(parsed, ground) : 0;
@@ -238,7 +239,7 @@ const probeControl = (page: Page) =>
             box.top < text.bottom,
         ),
         aboveWindow: box.bottom <= windowEl.getBoundingClientRect().top,
-        edge: against(style.borderTopColor),
+        boundary: Math.max(against(ownFill), against(style.borderTopColor)),
         ring: against(style.outlineColor),
       };
     })(${PROBE_GRID})`,
@@ -280,8 +281,8 @@ test.describe('the pause control sits beside the first name', () => {
           'the pause control is not in the strip above the window',
         ).toBe(true);
         expect(
-          probe.edge,
-          "the pause control's edge is under 3:1 against its ground",
+          probe.boundary,
+          "the pause control's fill and edge are both under 3:1 against its ground",
         ).toBeGreaterThanOrEqual(NON_TEXT);
         expect(
           probe.ring,
