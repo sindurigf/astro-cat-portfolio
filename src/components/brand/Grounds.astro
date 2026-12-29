@@ -18,10 +18,10 @@ import ComponentRow from './ComponentRow.astro';
 
   <ComponentRow
     id="ground-surface"
-    use="cards, inputs and anything raised off the page."
-    rule="Cards are gold or light blocks with a 4px ink edge and a red shadow. The header bar is a gold block on the dark page and a cyan block with an ink edge on the light page."
+    use="text fields, the Theme menu and tag chips."
+    rule="Surface is a shade lighter than the page in dark mode and the page color in light mode. The header bar is a gold slab in dark mode and a green one in light mode."
   >
-    <div class="card">
+    <div class="edge border-border bg-surface p-card-tight sm:p-card">
       <p class="mb-paragraph text-body text-text">Text on the surface.</p>
       <p class="text-body text-subtle">
         Subtle text for dates and other details.
@@ -47,7 +47,7 @@ import ComponentRow from './ComponentRow.astro';
   <ComponentRow
     id="ground-solid"
     use="one card that leads a group."
-    rule="The light third surface; only background-colored text passes on it."
+    rule="The third surface: light gray under dark text in dark mode, near-black under white text in light mode."
   >
     <div class="card card-solid">
       <p class="text-body">Text on the light card.</p>
