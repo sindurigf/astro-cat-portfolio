@@ -102,9 +102,7 @@ const { section } = Astro.props;
 {section === 'cards' && (
   <div class="card">
     <div class="card-title">Card Title</div>
-    <div class="mt-4 text-body text-text">
-      One ink edge, one shadow, the gold fill.
-    </div>
+    <div class="mt-4 text-body text-text">One edge, one shadow, one fill.</div>
   </div>
 )}
 {section === 'forms' && (
@@ -117,7 +115,7 @@ const { section } = Astro.props;
 )}
 {section === 'photos' && (
   <div class="text-body text-subtle">
-    Every photo sits in a 4px frame and opens full size.
+    Photos have a 4px frame, except those that open full size.
   </div>
 )}
 {section === 'text' && (

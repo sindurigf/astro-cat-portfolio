@@ -73,7 +73,7 @@ export const BRAND_SECTIONS: readonly BrandSection[] = [
     anchor: 'contrast',
     title: 'Contrast',
     group: 'Foundations',
-    lead: "Measured from the color values in the site's code. Text needs 4.5, edges and icons 3.",
+    lead: "Measured from the color values in the site's code. Text needs 7, edges and icons 3.",
     rule: 'Text at 7 or more; edges and icons at 3.',
     description:
       "Contrast ratios for every approved color pairing, measured from the website's own color values, in dark and light mode.",
@@ -106,7 +106,7 @@ export const BRAND_SECTIONS: readonly BrandSection[] = [
     anchor: 'shadows',
     title: 'Borders and Shadows',
     group: 'Foundations',
-    lead: 'Borders are gold on the dark page and green on the light one. Cards and blocks have a 4px edge in the page color. Borders are 6px on panels and fields and 4px on controls and photos. Shadows are solid offset copies of the shape, with no blur. Corners are square.',
+    lead: 'Borders are gold on the dark page and green on the light one. Filled cards have a 4px edge in the page color. Borders are 6px on panels and fields and 4px on controls and photos. Shadows are solid offset copies of the shape, with no blur. Corners are square.',
     rule: 'Hard shadows, no blur, square cards.',
     description:
       'Borders, hard shadows and square corners: the width of each edge, every shadow and what casts it.',
@@ -177,10 +177,10 @@ export const BRAND_SECTIONS: readonly BrandSection[] = [
     anchor: 'heroes',
     title: 'Heroes',
     group: 'Components',
-    lead: 'Every page opens on one hero. A main page opens on the full gold slab.',
+    lead: 'Every page opens on one hero. Most pages open on a slab: gold or light gray in dark mode, green or near-black in light mode.',
     rule: 'One hero per page, owning the h1.',
     description:
-      'The page heroes: the full gold slab, the compact and thin slabs and the plain hero, and the box cat roundel on their edge.',
+      'The page heroes: the full, compact, thin and plain slabs, and the box cat roundel on their edge.',
     parts: [
       { id: 'hero-full', name: 'Page Hero' },
       { id: 'roundel', name: 'Roundel' },
@@ -208,7 +208,7 @@ export const BRAND_SECTIONS: readonly BrandSection[] = [
     anchor: 'cards',
     title: 'Cards',
     group: 'Components',
-    lead: 'One card shape: a gold or light block.',
+    lead: 'Cards are gold or light gray in dark mode, and green or near-black in light mode. Others have the page color and a 4px edge.',
     rule: 'Only the title is a link.',
     description:
       'The gold card, the light card, stepped card blocks, post cards and fact strips.',
@@ -236,10 +236,10 @@ export const BRAND_SECTIONS: readonly BrandSection[] = [
     anchor: 'photos',
     title: 'Photos',
     group: 'Components',
-    lead: 'Every photo sits in a frame and opens full size.',
+    lead: 'Photos have a 4px frame, except those that open full size.',
     rule: 'Never cropped, never text over a photo. A post card cover is the one crop, at 4:3.',
     description:
-      'Photos: each one in a frame, never cropped, never under text, and each one opens full size. A post card cover is the one crop, at 4:3.',
+      'Photos: never cropped and never under text. Some open full size. A post card cover is the one crop, at 4:3.',
     parts: [{ id: 'photo-strip', name: 'Photo Strip' }],
   },
   {
