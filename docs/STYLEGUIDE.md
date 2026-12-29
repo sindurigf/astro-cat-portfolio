@@ -663,7 +663,7 @@ file per area.
 | `.abbr-trigger`, `.abbr-tip`            | An abbreviation's first use (`src/components/Abbr.astro`): dotted underline; the expansion is a popover in a `surface` box flush below it; inline in brackets where popovers are missing. Punctuation right after it goes in `after`, so a line never starts with it                         |
 | `.page-gutter`, `max-w-page`, `.band`   | [Gutter and column](#gutter-and-column)                                                                                                                                                                                                                                                      |
 | `.skip-link`                            | Skip link, visible on focus                                                                                                                                                                                                                                                                  |
-| `.motion-toggle`                        | 44px SC 2.2.2 pause control; position from a second class                                                                                                                                                                                                                                    |
+| `.motion-toggle`                        | 44px SC 2.2.2 pause control: `block-light` fill, `background` glyph and edge; position from a second class                                                                                                                                                                                   |
 | `.theme-switch`, `.theme-menu`          | 44px gold brick showing the theme in use (moon, sun), named "Theme" (from `md` until the edge tab, "Theme and Text Size"); opens a popover `surface` box, 6px `border` edge, red throw, a "Theme" fieldset of System, Light and Dark radios in 44px rows, `text` accent                      |
 | `.prose`                                | Rendered Markdown (no typography plugin)                                                                                                                                                                                                                                                     |
 | `.aspect-frame`                         | Every photo: [Photo frames](#photo-frames-and-the-failed-photo-state)                                                                                                                                                                                                                        |
@@ -1023,6 +1023,7 @@ None. Gold buttons lift and press like every control
 - Beside the first name at every size (`.hero-motion-toggle`): right edge on
   the window's, `--spacing(4)` above its top rule. The window can be too low to
   hold it clear of the name.
+- It takes the other mode's colors, light in dark mode and dark in light mode.
 - It sits on the page, not the gold, so its focus ring is the page's `cyan`.
 - A first name long enough to reach it would sit under it:
   `tests/hero-fit.spec.ts` measures the letters against its box.

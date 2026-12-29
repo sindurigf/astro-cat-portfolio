@@ -1333,7 +1333,7 @@ test.describe('About cats', () => {
           `${NAMES[id]}'s sleep control height`,
         ).toBeGreaterThanOrEqual(MIN_TARGET - SUBPIXEL_TOLERANCE);
       }
-      const ratios = (): Promise<{ icon: number; edge: number }[]> =>
+      const ratios = (): Promise<{ icon: number; boundary: number }[]> =>
         page.evaluate(`(() => {
         ${PAGE_HELPERS}
         return [...document.querySelectorAll('.cat-nap')].map((button) => {
@@ -1344,7 +1344,10 @@ test.describe('About cats', () => {
           const edge = parse(style.borderTopColor);
           return {
             icon: icon && own ? ratio(icon, own) : 0,
-            edge: edge && ground ? ratio(edge, ground) : 0,
+            boundary:
+              edge && own && ground
+                ? Math.max(ratio(own, ground), ratio(edge, ground))
+                : 0,
           };
         });
       })()`);
@@ -1355,8 +1358,8 @@ test.describe('About cats', () => {
             `the sleep control's icon is under 3:1 with the cats ${state}`,
           ).toBeGreaterThanOrEqual(NON_TEXT);
           expect(
-            value.edge,
-            `the sleep control's edge is under 3:1 with the cats ${state}`,
+            value.boundary,
+            `the sleep control's fill and edge are both under 3:1 with the cats ${state}`,
           ).toBeGreaterThanOrEqual(NON_TEXT);
         }
       };

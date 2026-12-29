@@ -52,12 +52,13 @@
     background-clip: padding-box;
   }
 
-  /* On the hero the pause glyph takes the page's text color, and the block's ink on its gold hover fill. */
+  /* The gold surface recolors every edge inside it, and the hero its gold text. */
   .v-column .hero-window .motion-toggle:not(:hover) {
-    color: var(--color-text);
+    border-color: var(--color-background);
   }
 
   .v-column .hero-window .motion-toggle:hover {
+    border-color: var(--color-fill-edge);
     color: var(--color-block-ink);
   }
 
