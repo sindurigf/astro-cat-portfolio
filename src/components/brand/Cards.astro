@@ -14,7 +14,7 @@ const { targetStandard, conformanceStatus } = accessibilityFacts;
   <ComponentRow
     id="card"
     use="a block of related content that stands apart from the page."
-    rule="A gold block: gold fill, a 4px ink edge and a red shadow, in both modes. One size of title in every card."
+    rule="A gold block: gold in dark mode and green in light mode, with a red shadow and a 4px edge in the page's color. One size of title in every card."
   >
     <div class="card">
       <h3 class="card-title">Card Title</h3>
@@ -27,7 +27,7 @@ const { targetStandard, conformanceStatus } = accessibilityFacts;
   <ComponentRow
     id="card-solid"
     use="a card that stands apart from a gold one outside a card block."
-    rule="A light block: the light fill, the same ink edge and red shadow. Text on it is ink."
+    rule="A light block: light gray with dark text in dark mode, near-black with white text in light mode. It has a red shadow and a 4px edge in the page's color."
   >
     <div class="card card-solid">
       <h3 class="card-title">Light Card Title</h3>
@@ -38,7 +38,7 @@ const { targetStandard, conformanceStatus } = accessibilityFacts;
   <ComponentRow
     id="card-block"
     use="cards that sit together as one joined group."
-    rule="Cards share one wall and alternate the two card colors. The wall climbs to the right and casts one shadow along its outline."
+    rule="Cards share one wall. Each has one of the two card colors or the page color. The wall climbs to the right and casts one shadow along its outline."
   >
     <div class="card-block">
       <div class="card">

@@ -177,10 +177,10 @@ export const BRAND_SECTIONS: readonly BrandSection[] = [
     anchor: 'heroes',
     title: 'Heroes',
     group: 'Components',
-    lead: 'Every page opens on one hero. A main page opens on the full slab, gold in dark mode and green in light mode.',
+    lead: 'Every page opens on one hero. Most pages open on a slab: gold or light gray in dark mode, green or near-black in light mode.',
     rule: 'One hero per page, owning the h1.',
     description:
-      'The page heroes: the full gold slab, the compact and thin slabs and the plain hero, and the box cat roundel on their edge.',
+      'The page heroes: the full, compact, thin and plain slabs, and the box cat roundel on their edge.',
     parts: [
       { id: 'hero-full', name: 'Page Hero' },
       { id: 'roundel', name: 'Roundel' },
@@ -236,10 +236,10 @@ export const BRAND_SECTIONS: readonly BrandSection[] = [
     anchor: 'photos',
     title: 'Photos',
     group: 'Components',
-    lead: 'Every photo sits in a frame. Photos in a strip open full size.',
+    lead: 'Photos have a 4px frame, except in a strip or a pair. Those open full size.',
     rule: 'Never cropped, never text over a photo. A post card cover is the one crop, at 4:3.',
     description:
-      'Photos: each one in a frame, never cropped, never under text, and each one opens full size. A post card cover is the one crop, at 4:3.',
+      'Photos: never cropped and never under text. Photos in a strip or a pair open full size. A post card cover is the one crop, at 4:3.',
     parts: [{ id: 'photo-strip', name: 'Photo Strip' }],
   },
   {

@@ -7,7 +7,7 @@ export const PART_ACCESSIBILITY: Readonly<Record<string, string>> = {
   'text-links': 'Underlined at rest, so color is never the only cue.',
   'standalone-links': 'A 44px minimum height keeps the target large enough.',
   card: 'Text on the gold block reads at 7:1 or more.',
-  'card-solid': 'Ink text on the light fill reads at 7:1 or more.',
+  'card-solid': 'Text on the block reads at 7:1 or more.',
   'post-card': 'One tab stop: only the title is a link.',
   'fact-strip':
     'A description list, so each label stays paired with its value.',
