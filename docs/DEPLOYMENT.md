@@ -77,7 +77,9 @@ npm run build && npm run deploy -- --dry-run
 - `npm run check:live:speed` fails when the median LCP of 5 home page loads is
   over 2500 ms. Run it again before acting on a failure: timing varies on shared
   runners, so no pull request runs it. On pull requests
-  `tests/performance.spec.ts` covers script and CSS bytes and layout shift.
+  `tests/page-weight.spec.ts` covers
+  [page weight](../ARCHITECTURE.md#page-weight), `tests/performance.spec.ts`
+  layout shift.
 - Compare Lighthouse times only between runs of the same Lighthouse version: a
   release can change how it simulates a slow phone.
 
@@ -247,8 +249,7 @@ Off by default. To turn it on:
   [`src/scripts/analytics.ts`](../src/scripts/analytics.ts), not from the
   dashboard's tracking toggles.
 - The tracker and the click tracker add about 7.8 KB of script to every
-  page. `tests/performance.spec.ts` allows them `ANALYTICS_SCRIPT_BUDGET` on
-  top of each route's own budget, which does not change.
+  page. They count toward its [weight](../ARCHITECTURE.md#page-weight).
 - `@plausible-analytics/tracker` is pinned to an exact version and gets its
   own Dependabot pull request. Before a bump,
   read its changelog for new fields, storage or hosts:

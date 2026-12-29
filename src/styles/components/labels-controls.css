@@ -4,7 +4,7 @@
     display: none;
   }
 
-  /* Plain declarations, not @apply: the shared rule keeps /brand under its style budget. */
+  /* Plain declarations, not @apply: the shared rule saves CSS bytes. */
   :is(.label, .meta) {
     font-size: var(--text-label);
     line-height: var(--text-label--line-height);

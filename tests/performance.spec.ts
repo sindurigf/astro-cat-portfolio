@@ -1,100 +1,16 @@
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
 import { expect, test, type Page } from './test';
 import { gotoSettled } from './settle';
-import { builtHtml, DIST_DIR, ROUTES } from './routes';
+import { ROUTES } from './routes';
 import { LAYOUT_SHIFT, layoutShiftOf } from './layout-shift';
-import { CHROMIUM_ONLY, NODE } from './tags';
-import { ANALYTICS_ON } from '../src/lib/analytics-site';
+import { CHROMIUM_ONLY } from './tags';
 
 /*
  * Only measures that are machine-independent: load time depends on the runner,
  * so it is checked with Lighthouse on the live site (docs/DEPLOYMENT.md).
  */
 
-/* Decoded script bytes. `/` carries Vue, `/about` the cats; `/brand` is one page with every part's script. */
-const ROUTE_SCRIPT_BUDGETS: Readonly<Record<string, number>> = {
-  '/': 97_000,
-  '/about': 125_000,
-  '/brand': 15_000,
-};
-const PAGE_SCRIPT_BUDGET = 14_000;
-/* On every route once `analytics` is set: the Plausible tracker and the click tracker. */
-const ANALYTICS_SCRIPT_BUDGET = 8_000;
-
-const scriptBudget = (route: string): number =>
-  (ROUTE_SCRIPT_BUDGETS[route] ?? PAGE_SCRIPT_BUDGET) +
-  (ANALYTICS_ON ? ANALYTICS_SCRIPT_BUDGET : 0);
-
-/* Decoded bytes of the stylesheets a page links plus its inline `<style>`. */
-const PAGE_STYLE_BUDGET = 121_000;
-
-const STYLESHEET_HREF = /<link\b[^>]*\brel="stylesheet"[^>]*\bhref="([^"]+)"/g;
-const INLINE_STYLE = /<style\b[^>]*>([\s\S]*?)<\/style>/g;
-
-const styleBytes = (html: string): number => {
-  const linked = [...html.matchAll(STYLESHEET_HREF)].map(
-    ([, href]) => readFileSync(join(DIST_DIR, href ?? '')).length,
-  );
-  const inline = [...html.matchAll(INLINE_STYLE)].map(([, css]) =>
-    Buffer.byteLength(css ?? ''),
-  );
-  return [...linked, ...inline].reduce((sum, bytes) => sum + bytes, 0);
-};
-
-const scriptsFetched = async (
-  page: Page,
-  route: string,
-): Promise<readonly { readonly file: string; readonly bytes: number }[]> => {
-  const pending: Promise<{ file: string; bytes: number }>[] = [];
-  page.on('response', (response) => {
-    if (response.request().resourceType() !== 'script') return;
-    pending.push(
-      response.body().then((body) => ({
-        file: new URL(response.url()).pathname,
-        bytes: body.length,
-      })),
-    );
-  });
-  /* One cold load: a reload would count every script twice. */
-  await gotoSettled(page, route, { webFont: false });
-  return Promise.all(pending);
-};
-
-test.describe('style weight', NODE, () => {
-  test('no page ships more CSS than its budget', () => {
-    const pages = [...builtHtml()].map(([route, html]) => ({
-      route,
-      bytes: styleBytes(html),
-    }));
-    expect(pages.length, 'no built page was measured').toBeGreaterThan(0);
-    expect(
-      pages.every((page) => page.bytes > 0),
-      'a page links no stylesheet the build wrote, so its CSS went unmeasured.',
-    ).toBe(true);
-    expect(
-      pages
-        .filter((page) => page.bytes > PAGE_STYLE_BUDGET)
-        .map((page) => `${page.route} ${page.bytes} of ${PAGE_STYLE_BUDGET}`),
-      'these pages ship more CSS than their budget.',
-    ).toEqual([]);
-  });
-});
-
-test.describe('page weight and stability', CHROMIUM_ONLY, () => {
+test.describe('layout stability', CHROMIUM_ONLY, () => {
   for (const route of ROUTES) {
-    test(`${route} stays within its script budget`, async ({ page }) => {
-      const scripts = await scriptsFetched(page, route);
-      const total = scripts.reduce((sum, script) => sum + script.bytes, 0);
-      const budget = scriptBudget(route);
-
-      expect(
-        total,
-        `${route} fetched ${total} bytes of script against a budget of ${budget}:\n` +
-          scripts.map((s) => `  ${s.file} ${s.bytes}`).join('\n'),
-      ).toBeLessThanOrEqual(budget);
-    });
-
     /* Zero, not Lighthouse's 0.1: every route measures 0. */
     test(`${route} does not shift while it loads`, async ({ page }) => {
       await page.addInitScript(LAYOUT_SHIFT);
