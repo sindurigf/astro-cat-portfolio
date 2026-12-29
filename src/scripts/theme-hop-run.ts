@@ -88,7 +88,7 @@ const dropCord = (button: DOMRect): HTMLElement => {
     height: KNOB_SIZE,
     translate: '-50% 0',
     borderRadius: '50%',
-    background: 'var(--color-gold)',
+    background: 'var(--color-block-gold)',
   });
   cord.append(knob);
   document.body.append(cord);

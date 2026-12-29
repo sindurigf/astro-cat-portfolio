@@ -78,10 +78,9 @@
     @apply text-label text-subtle;
   }
 
-  /* The dark mode cyan under its ink in both modes: light mode's cyan is a text color. */
   .brand-menu-link:hover {
-    background-color: var(--dark-cyan);
-    color: var(--dark-block-ink);
+    background-color: var(--brick-hover);
+    color: var(--brick-hover-ink);
     outline-color: currentColor;
 
     --color-subtle: currentColor;
@@ -346,19 +345,13 @@
     @apply bg-cyan text-background;
   }
 
-  :is(:root.light main, main .mode-light)
-    .state-hover:not([aria-disabled='true'], .mode-dark *) {
-    border-color: var(--dark-block-ink);
-    background-color: var(--dark-cyan);
-    color: var(--dark-block-ink);
-  }
-
   /* Doubled class: outweighs the press rule in buttons-nav.css. */
   :is(.btn-primary, .btn-secondary).state-pressed.state-pressed:not(
       [aria-disabled='true']
     ) {
     box-shadow:
       var(--press-ring, 0 0 transparent),
+      0 0 0 transparent,
       0 0 0 var(--press-throw-color);
     translate: var(--press-throw) var(--press-throw);
   }
@@ -372,22 +365,21 @@
 
 /* The layer of light-mode.css, whose tokens these undo. */
 @layer utilities {
-  /* The dark values, read where light mode never reaches, for a .mode-dark sample on a light page; `--dark-cyan` and `--dark-block-ink` are in light-mode.css. */
+  /* The dark values, read where light mode never reaches, for a .mode-dark sample on a light page. Tokens with the same dark value share one. */
   :root {
     --dark-background: var(--color-background);
+    --dark-cyan: var(--color-cyan);
+    --dark-block-ink: var(--color-block-ink);
     --dark-surface: var(--color-surface);
     --dark-text: var(--color-text);
     --dark-subtle: var(--color-subtle);
-    --dark-border: var(--color-border);
     --dark-red: var(--color-red);
     --dark-red-text: var(--color-red-text);
     --dark-mark: var(--color-mark);
     --dark-block-gold: var(--color-block-gold);
     --dark-gold-muted: var(--color-gold-muted);
     --dark-block-subtle: var(--color-block-subtle);
-    --dark-gold-text: var(--color-gold-text);
     --dark-gold-link: var(--color-gold-link);
-    --dark-gold-btn-label: var(--color-gold-btn-label);
   }
 
   :root.light .mode-dark {
@@ -395,11 +387,11 @@
     --color-surface: var(--dark-surface);
     --color-text: var(--dark-text);
     --color-subtle: var(--dark-subtle);
-    --color-border: var(--dark-border);
+    --color-border: var(--dark-block-gold);
     --color-cyan: var(--dark-cyan);
     --color-red: var(--dark-red);
     --color-red-text: var(--dark-red-text);
-    --color-gold-border: var(--dark-gold-text);
+    --color-gold-border: var(--dark-block-ink);
     --color-code-fill: var(--color-surface);
     --color-mark: var(--dark-mark);
     --page-mark: var(--color-mark);
@@ -407,19 +399,21 @@
     --color-block-gold: var(--dark-block-gold);
     --color-gold-muted: var(--dark-gold-muted);
     --color-fill-edge: var(--dark-block-ink);
+    --color-outer-edge: var(--dark-block-ink);
     --color-block-ink: var(--dark-block-ink);
     --color-block-subtle: var(--dark-block-subtle);
     --color-brick: var(--dark-text);
     --color-error-fill: var(--dark-text);
     --color-error-mark: var(--dark-block-ink);
     --color-sticker-text: var(--dark-block-gold);
-    --sticker-clip: padding-box;
-    --color-gold-text: var(--dark-gold-text);
+    --color-gold-text: var(--dark-block-ink);
     --color-gold-link: var(--dark-gold-link);
-    --color-gold-btn-label: var(--dark-gold-btn-label);
+    --color-gold-btn-label: var(--dark-text);
     --color-block-light: var(--dark-text);
     --shadow-brick: var(--brick-throw) var(--brick-throw) 0 var(--color-red);
     --inset-shadow-current: inset 0 0 0 var(--block-edge) var(--color-gold-text);
+    --brick-hover: var(--dark-cyan);
+    --brick-hover-ink: var(--dark-block-ink);
     color-scheme: dark;
     color: var(--color-text);
     background-color: var(--color-background);

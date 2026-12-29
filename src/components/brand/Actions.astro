@@ -1,4 +1,5 @@
 ---
+import { paintedHex } from '../../lib/brand';
 import ComponentRow from './ComponentRow.astro';
 import DoDont from './DoDont.astro';
 import StateRow from './StateRow.astro';
@@ -10,7 +11,7 @@ const META = 'text-body text-subtle';
   <ComponentRow
     id="primary-button"
     use="the one main action in a section."
-    rule="One per section. At rest it casts a red shadow; under the pointer it fills cyan and lifts off its shadow; pressed, it sinks into it."
+    rule={`One per section. At rest it casts a red shadow; under the pointer it lifts off its shadow and fills cyan ${paintedHex.dark('cyan')} in dark mode or near-black ${paintedHex.light('block-light')} in light mode; pressed, it sinks into it.`}
   >
     <a href="#primary-button" class="btn-primary">
       Primary Action
@@ -42,7 +43,7 @@ const META = 'text-body text-subtle';
   <ComponentRow
     id="secondary-button"
     use="an action beside the primary one."
-    rule="Same shape as the primary: light gray in dark mode, near-black in light mode; never two primaries side by side."
+    rule={`Same shape as the primary: ivory ${paintedHex.dark('block-light')} in dark mode, near-black ${paintedHex.light('block-light')} in light mode; never two primaries side by side.`}
   >
     <p class="flex flex-wrap gap-6">
       <a href="#primary-button" class="btn-primary">
@@ -60,7 +61,7 @@ const META = 'text-body text-subtle';
   <ComponentRow
     id="gold-buttons"
     use="actions on a gold slab or a page's closing block."
-    rule="Only this pair goes on a gold block: a solid primary and an outlined secondary, near-black on gold and white on green. The focus ring takes the same color."
+    rule="Only this pair goes on a filled card. On gold, blue and ivory, the primary is near-black on an ivory sheet and the secondary is ivory with a near-black edge. On near-black, the two colors swap."
   >
     <div class="surface-gold edge border-border p-card-tight sm:p-card">
       <p class="flex flex-wrap gap-6">

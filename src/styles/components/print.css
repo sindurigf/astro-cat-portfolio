@@ -9,5 +9,11 @@
     .skip-link {
       display: none !important;
     }
+
+    /* Printers drop fills by default, which leaves light words on white paper. */
+    .badge,
+    .btn-gold-primary {
+      print-color-adjust: exact;
+    }
   }
 }

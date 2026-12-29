@@ -10,9 +10,11 @@ import {
   clamp,
   createCatRig,
   loadSheet,
+  sheetLoaded,
   type Sheet,
 } from '../lib/about-cats-rig';
 import rudraSheet from '../assets/about-cats-rudra.avif';
+import rudraLight from '../assets/about-cats-rudra-light.avif';
 import type { CatId, Ledge } from '../lib/about-cats-types';
 import { EXTENT_WARMUPS } from '../lib/about-cats-moves';
 import {
@@ -25,6 +27,16 @@ import {
 const SHEETS: Record<CatId, Sheet> = {
   rudra: rudraSheet,
 };
+
+/* The same frames in the same places, with light mode's shadow and edge. */
+const LIGHT_SHEETS: Record<CatId, Sheet> = {
+  rudra: rudraLight,
+};
+
+const sheetFor = (id: CatId): string =>
+  (document.documentElement.classList.contains('light')
+    ? LIGHT_SHEETS
+    : SHEETS)[id].src;
 
 /* Where each cat starts on its card, 0 to 1, and which way it faces. */
 const PLACES: Record<CatId, { start: number; facing: 1 | -1 }> = {
@@ -493,13 +505,20 @@ const setUp = (): void => {
         const spot = catSpots.find(
           (cat) => cat.id === spotCat(entry.target)?.id,
         );
-        if (spot) loadSheet(spot.rig);
+        if (spot) loadSheet(spot.rig, sheetFor(spot.id));
         sheetObserver.unobserve(entry.target);
       }
     },
     { rootMargin: SHEET_AHEAD },
   );
   for (const { spot } of cats) sheetObserver.observe(spot);
+  new MutationObserver(() => {
+    for (const { rig, id } of catSpots)
+      if (sheetLoaded(rig)) loadSheet(rig, sheetFor(id));
+  }).observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ['class'],
+  });
   loop.observe(
     cats.map((cat) => cat.spot),
     {

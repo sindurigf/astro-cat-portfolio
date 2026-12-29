@@ -2,6 +2,7 @@
 import Breadcrumbs from '../Breadcrumbs.astro';
 import CloseRow from '../CloseRow.astro';
 import ComponentRow from './ComponentRow.astro';
+import { paintedHex } from '../../lib/brand';
 import { BRAND_PATH, brandHref } from '../../lib/brand-sections';
 
 const PAGER_PAGES = [1, 2] as const;
@@ -83,7 +84,7 @@ const CONTENTS = [
   <ComponentRow
     id="close-row"
     use="the last block of a page: what to read next and one action."
-    rule="A card, gold in dark mode and green in light mode, with a sticker, a link to read on and one solid button."
+    rule="A card, gold in dark mode and blue in light mode, with a sticker, a link to read on and one dark button."
   >
     <div class="px-4 sm:px-6">
       <CloseRow
@@ -99,7 +100,7 @@ const CONTENTS = [
   <ComponentRow
     id="footer-links"
     use="the site's pages and policies, in the footer."
-    rule="Label type; pages in text, policies in subtle. Under the pointer: cyan in dark mode, dark teal in light mode."
+    rule={`Label type; pages in text, policies in subtle. Under the pointer: cyan ${paintedHex.dark('cyan')} in dark mode, blue ${paintedHex.light('cyan')} in light mode.`}
   >
     <nav aria-label="Example footer links" class="footer-pages mt-0">
       <ul role="list" class="flex flex-wrap gap-x-6">

@@ -33,7 +33,7 @@
     -webkit-text-size-adjust: 100%;
     /*
      * UA-painted parts (scrollbar, selection, form controls). `dark` alone:
-     * light mode sets `light` on <main> only. BaseLayout's <meta> repeats it
+     * light mode sets `light` on <body> only. BaseLayout's <meta> repeats it
      * for before this file loads.
      */
     color-scheme: dark;
