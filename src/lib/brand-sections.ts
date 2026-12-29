@@ -162,9 +162,9 @@ export const BRAND_SECTIONS: readonly BrandSection[] = [
     title: 'Controls',
     group: 'Components',
     lead: 'Small controls for motion, theme and focus.',
-    rule: 'Every control shows the cyan ring.',
+    rule: 'Every control shows a focus ring.',
     description:
-      'The small controls: pause and sleep controls for motion, the theme switch with its System, Light and Dark choice, and the cyan focus ring.',
+      'The small controls: pause and sleep controls for motion, the theme switch with its System, Light and Dark choice, and the focus ring.',
     parts: [
       { id: 'pause-control', name: 'Pause Control' },
       { id: 'sleep-control', name: 'Sleep Control' },
