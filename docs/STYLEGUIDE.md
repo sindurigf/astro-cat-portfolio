@@ -1255,7 +1255,8 @@ Enforced by `tests/footer.spec.ts`.
   they stand still. Hidden without JavaScript
   (`tests/let-it-fall.spec.ts`).
 - the motto, `site.motto` (a `div` with its `lang`, not a heading), as display
-  type on a gold band, the mascot (the box cat, `alt=""`) standing on its last letter
+  type on a gold band that fills the window's width and ends the page, the motto
+  on the page column, the mascot (the box cat, `alt=""`) standing on its last letter
 
 ### Text size
 

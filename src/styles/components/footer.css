@@ -195,8 +195,11 @@
   .footer-name {
     position: relative;
     container-type: inline-size;
-    padding: --spacing(4) --spacing(6) --spacing(3);
+    padding: --spacing(4) --spacing(6) 0;
     background-color: var(--color-block-gold);
+    /* Paints the fill to both window edges; the motto keeps the column, and an outset never scrolls the page. */
+    border-image: linear-gradient(var(--color-block-gold) 0 0) fill 0 / 0 / 0
+      100vw;
     color: var(--color-gold-text);
   }
 
@@ -208,6 +211,7 @@
     position: relative;
     display: inline-block;
     width: min-content;
+    margin-bottom: var(--footer-name-descent);
     font-size: var(--text-footer-name-fluid);
     line-height: var(--text-footer-name--line-height);
 
@@ -239,25 +243,25 @@
       var(--float-x),
       calc(var(--float-y) + env(safe-area-inset-top, 0px))
     );
+    /* `scale` applies outside `transform`, so a press squashes around where the button now is. */
+    --press-origin: calc(50% + var(--float-x))
+      calc(100% + var(--float-y) + env(safe-area-inset-top, 0px));
   }
 
   /*
    * Where src/scripts/let-it-fall.ts lands a block in the heap; its animations
-    /* `scale` applies outside `transform`, so a press squashes around where the button now is. */
-    --press-origin: calc(50% + var(--float-x))
-      calc(100% + var(--float-y) + env(safe-area-inset-top, 0px));
    * play the drop and climb. `transform` stacks on a block's own `translate` and
    * `rotate`. Its own ground travels with it, so its text keeps its contrast.
    */
   [data-fell] {
     transform: translate(var(--fall-x), var(--fall-y)) rotate(var(--fall-turn));
     background-color: var(--fall-ground);
+    /* A squash would scale the fall's own offset and move the block out from under the pointer. */
+    --press-squash: none;
   }
 
   /* A footer row falls as its link alone, a --spacing-target tall, so the heap fits the screen. */
   :is(.footer-pages, .footer-policies) li[data-fall-block] {
-    /* A squash would scale the fall's own offset and move the block out from under the pointer. */
-    --press-squash: none;
     width: fit-content;
 
     & > a {
