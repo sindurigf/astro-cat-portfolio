@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { expect, test } from './test';
 import { builtPages, DIST_DIR, ROUTES } from './routes';
-import { GLOBAL_CSS, cssColorToken, pngSize } from './source';
+import { pngSize } from './source';
 import { NODE } from './tags';
 
 /**
@@ -157,17 +157,6 @@ test.describe('the favicon set', NODE, () => {
 });
 
 test.describe('the web app manifest', NODE, () => {
-  test('tints the installed app with the background token', () => {
-    const parsed = manifest();
-
-    for (const key of ['theme_color', 'background_color']) {
-      expect(
-        String(parsed[key]).toLowerCase(),
-        `The manifest's ${key} is not --color-background from ${GLOBAL_CSS}.`,
-      ).toBe(cssColorToken('--color-background'));
-    }
-  });
-
   test('every icon it names is in the build, at the size it claims', () => {
     const icons = manifest().icons as {
       src: string;

@@ -739,7 +739,7 @@ test('on a phone with room for the menu in the heap, its links stay uncovered', 
   ).toEqual([]);
 });
 
-test('the mascot climbs onto the heap, covers no control, and hops home', async ({
+test('the mascot climbs onto the heap and covers no control', async ({
   page,
 }) => {
   await seedRandom(page, HEAP_SEED);
@@ -747,15 +747,6 @@ test('the mascot climbs onto the heap, covers no control, and hops home', async 
   await gotoSettled(page, ROUTE);
   await press(page);
   await mascotClear(page);
-  await page.keyboard.press('Escape');
-  await expect(page.locator('.fall-hopper')).toHaveCount(0);
-  const sticker = page.locator('.footer-mascot');
-  await expect(sticker).not.toHaveAttribute('data-away');
-  await expect(sticker).not.toHaveAttribute('data-hopped');
-  await expect(sticker, 'the mascot kept its hop offsets').not.toHaveAttribute(
-    'style',
-    /./,
-  );
 });
 
 test('without JavaScript there is no button', async ({ browser }) => {

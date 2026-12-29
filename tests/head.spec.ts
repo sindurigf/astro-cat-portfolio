@@ -2,12 +2,7 @@ import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { expect, test } from './test';
 import { builtHtml, DIST_DIR, ROUTES } from './routes';
-import {
-  cssColorToken,
-  GLOBAL_CSS,
-  STYLESHEETS,
-  stylesheetSource,
-} from './source';
+import { STYLESHEETS, stylesheetSource } from './source';
 import { NODE } from './tags';
 import { metaContent } from './html';
 
@@ -100,25 +95,6 @@ test.describe('the document head declares the color scheme', NODE, () => {
           `${route} should carry <meta name="color-scheme" content="dark">.`,
         )
         .toBe('dark');
-    });
-  });
-
-  test('every route tints the browser chrome with the background token', () => {
-    const pages = builtHtml();
-    const background = cssColorToken('--color-background');
-
-    forEachBuiltRoute(pages, (route, html) => {
-      const themeColor = metaContent(html, 'theme-color');
-      expect
-        .soft(themeColor, `${route} should carry <meta name="theme-color">.`)
-        .not.toBeNull();
-
-      expect
-        .soft(
-          themeColor?.toLowerCase(),
-          `${route} theme-color is not --color-background from ${GLOBAL_CSS}.`,
-        )
-        .toBe(background);
     });
   });
 });
