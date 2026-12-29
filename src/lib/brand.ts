@@ -23,10 +23,14 @@ const hexOf = (token: string): string =>
 
 /** Light mode maps a token to another color token; tokens it leaves alone keep their hex. */
 const lightOf = (() => {
-  const source = readFileSync(LIGHT_CSS, 'utf8');
+  /* The page's own rule; the later ones are for one block. */
+  const page =
+    /:root\.light body,[^{]*\{([^}]*)\}/.exec(
+      readFileSync(LIGHT_CSS, 'utf8'),
+    )?.[1] ?? fail(`${LIGHT_CSS} has no ":root.light body" rule`);
   const swaps = new Map(
     [
-      ...source.matchAll(/--color-([a-z-]+):\s*var\(--color-([a-z-]+)\)\s*;/g),
+      ...page.matchAll(/--color-([a-z-]+):\s*var\(--color-([a-z-]+)\)\s*;/g),
     ].map(([, token, light]) => [token, light]),
   );
   if (swaps.size === 0) fail(`${LIGHT_CSS} swaps no color token`);
