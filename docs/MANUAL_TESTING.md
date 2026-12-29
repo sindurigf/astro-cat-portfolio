@@ -681,8 +681,7 @@ Heard: `________________________`
 #### 6.12.4 The contact error summary
 
 Setup: a rate-limited submit: `npm run preview` after the local D1 setup
-([DEVELOPMENT.md](DEVELOPMENT.md#setup)), or a preview deploy, submitting until
-the limit trips.
+([DEVELOPMENT.md](DEVELOPMENT.md#setup)), submitting until the limit trips.
 
 - [ ] The summary is announced on arrival without a key press. → SC 3.3.1
 - [ ] "Your Message Was Not Sent" comes before the reason. → SC 3.3.1
