@@ -41,14 +41,15 @@
     .card,
     .card-block > *,
     .gold-column,
-    .btn-primary,
     .btn-secondary,
     .section-brick,
-    .press-brick,
+    .nav-sticker-large,
     .post-contents,
     .hero + *,
-    a.chip
-  ) {
+    a.chip:not(.surface-gold *:hover)
+  ),
+  :is(:root:not(.light), .mode-dark)
+    :is(.btn-primary, .nav-cta):not(.mode-light *) {
     background-clip: padding-box;
   }
 

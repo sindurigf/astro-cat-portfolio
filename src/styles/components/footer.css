@@ -243,6 +243,9 @@
 
   /*
    * Where src/scripts/let-it-fall.ts lands a block in the heap; its animations
+    /* `scale` applies outside `transform`, so a press squashes around where the button now is. */
+    --press-origin: calc(50% + var(--float-x))
+      calc(100% + var(--float-y) + env(safe-area-inset-top, 0px));
    * play the drop and climb. `transform` stacks on a block's own `translate` and
    * `rotate`. Its own ground travels with it, so its text keeps its contrast.
    */
@@ -253,6 +256,8 @@
 
   /* A footer row falls as its link alone, a --spacing-target tall, so the heap fits the screen. */
   :is(.footer-pages, .footer-policies) li[data-fall-block] {
+    /* A squash would scale the fall's own offset and move the block out from under the pointer. */
+    --press-squash: none;
     width: fit-content;
 
     & > a {
