@@ -24,12 +24,12 @@ repository to Workers Builds, or run `npm run deploy` yourself.
 3. Log in with `npx cf auth login`, or set `CLOUDFLARE_API_TOKEN` and
    `CLOUDFLARE_ACCOUNT_ID`. The account never goes in a file.
 
-| Workers Builds setting               | Value                    |
-| ------------------------------------ | ------------------------ |
-| Build command                        | `npm run build`          |
-| Deploy command                       | `npm run deploy`         |
-| Non-production branch deploy command | `npm run deploy:preview` |
-| Root directory                       | `/`                      |
+| Workers Builds setting | Value                    |
+| ---------------------- | ------------------------ |
+| Build command          | `npm run build`          |
+| Deploy command         | `npm run deploy`         |
+| Preview command        | `npm run deploy:preview` |
+| Root directory         | `/`                      |
 
 A dashboard command applies to every branch. Naming a script lets each branch
 bring its own command.
@@ -49,9 +49,22 @@ npm run build && npm run deploy -- --dry-run
 - Preview deployments run on workers.dev, outside the zone, so zone features
   (e.g. JavaScript Detections) only show on production.
 - `previewUrls` is set in `cloudflare.config.ts`. A deploy resets the dashboard
-  toggle, or [stops](#when-a-deploy-stops). Previews are public to anyone with
-  the URL and use production bindings: a message sent from one lands in the
-  production D1 and inbox.
+  toggle, or [stops](#when-a-deploy-stops).
+
+### Previews
+
+- `npm run deploy:preview` builds again and uploads a
+  [Worker Preview](https://developers.cloudflare.com/workers/previews/) named
+  after the branch. Production does not change.
+- `CLOUDFLARE_PREVIEW_BUILD=true` marks that build as a preview. Cloudflare does
+  not document it: it is what `cf` sets for its own build, which skips
+  `prebuild` and `--force`. `cf previews deploy --prebuilt` refuses a build
+  without the mark.
+- A preview is public to anyone with the URL and gets no database, mail, rate
+  limit or secret, so its contact form cannot store or send a message.
+- Keep it that way: `tests/preview-settings.spec.ts` checks
+  `cloudflare.config.ts`, and nothing checks Settings, Previews Base in the
+  dashboard.
 
 ### When a deploy stops
 
@@ -59,7 +72,7 @@ npm run build && npm run deploy -- --dry-run
   change as made in the dashboard, and asks before undoing anything. For a last
   change made through the API it always asks.
 - Workers Builds has no terminal to ask in, so the build fails before the
-  upload and the old version stays live. Preview uploads stop the same way.
+  upload and the old version stays live.
 - A database declared by `name` always counts as a difference, so a dashboard
   change stops the next build even when every setting matches the file.
 - To continue, copy the change into `cloudflare.config.ts`, then run

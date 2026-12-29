@@ -10,6 +10,10 @@ const DEMO_MODE = 'demo';
 /* `migrate:local` in package.json must match. cf rejects the all-zero UUID. */
 export const LOCAL_DATABASE_ID = '00000000-0000-4000-8000-000000000000';
 
+// Must match the dashboard's Worker name, or Workers Builds refuses to deploy.
+// TODO(fork): Your Worker's name in Cloudflare.
+const PRODUCTION_NAME = 'example-site';
+
 const shared = {
   compatibilityDate: '2026-09-11',
 
@@ -67,7 +71,7 @@ const demoHostname = (): string => {
   return new URL(siteUrl).hostname;
 };
 
-export default defineConfig(({ mode }) => {
+export default defineConfig(({ mode, isPreview }) => {
   // No bindings: CONTACT_FORM=none needs no database, mailer or rate limit.
   if (mode === DEMO_MODE) {
     return {
@@ -75,10 +79,13 @@ export default defineConfig(({ mode }) => {
         ...shared,
         // TODO(fork): Your demo Worker's name, or remove the demo block.
         name: 'astro-cat-portfolio-demo',
-        domains: [demoHostname()],
+        ...(isPreview ? {} : { domains: [demoHostname()] }),
       },
     };
   }
+
+  // Previews are public: nothing here may reach live messages or mail.
+  if (isPreview) return { worker: { ...shared, name: PRODUCTION_NAME } };
 
   const isProduction = mode === PRODUCTION_MODE;
 
@@ -86,9 +93,7 @@ export default defineConfig(({ mode }) => {
     worker: {
       ...shared,
 
-      // Must match the dashboard's Worker name, or Workers Builds refuses to deploy.
-      // TODO(fork): Your Worker's name in Cloudflare.
-      name: 'example-site',
+      name: PRODUCTION_NAME,
 
       // The full list: a deploy drops dashboard-only domains, or stops.
       // TODO(fork): Your domain.
