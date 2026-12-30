@@ -9,6 +9,8 @@ interface Props {
   id?: string;
   lead?: string;
   panel?: boolean;
+  /* A panel whose heading stands left of its text from `lg`. */
+  split?: boolean;
   headless?: boolean;
   /* In a gold section, `text-text` and `text-gold` fail SC 1.4.3; tests/gold-surface.spec.ts catches them. */
   surface?: 'page' | 'gold';
@@ -22,6 +24,7 @@ const {
   id,
   lead,
   panel = false,
+  split = false,
   headless = false,
   surface = 'page',
   brick = false,
@@ -43,7 +46,7 @@ const headingId = id ? `${id}-heading` : undefined;
     {headless ? (
       <slot />
     ) : panel ? (
-      <div class="card card-ground">
+      <div class:list={['card card-ground', split && 'card-split']}>
         <h2 id={headingId} class:list={['text-h2', titleTone]}>
           <slot name="title">{title}</slot>
         </h2>

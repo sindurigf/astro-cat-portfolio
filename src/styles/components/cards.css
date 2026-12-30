@@ -109,6 +109,16 @@
     background-color: var(--color-background);
   }
 
+  /* Heading in the left quarter, text in the rest: the 3/9 split of the Credits guides. */
+  .card-split {
+    @variant lg {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+      column-gap: var(--spacing-grid);
+      align-items: baseline;
+    }
+  }
+
   /* A gold card or column keeps its own colors and takes the outer edge. */
   :is(.card, .gold-column).surface-gold:not(.surface-gold *) {
     border-width: var(--block-edge);
@@ -319,5 +329,14 @@
 
   .contact-brick:hover * {
     color: inherit;
+  }
+}
+
+/* Over the margins the split's text carries for the stacked layout. */
+@layer utilities {
+  .card-split > :last-child {
+    @variant lg {
+      margin-top: 0;
+    }
   }
 }
