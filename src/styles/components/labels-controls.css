@@ -4,7 +4,7 @@
     display: none;
   }
 
-  /* Plain declarations, not @apply: the shared rule keeps /brand under its style budget. */
+  /* Plain declarations, not @apply: the shared rule saves CSS bytes. */
   :is(.label, .meta) {
     font-size: var(--text-label);
     line-height: var(--text-label--line-height);
@@ -38,17 +38,17 @@
   }
 
   /*
-   * The SC 2.2.2 pause control, a --spacing-target square. `bg-surface` so
-   * its fill differs from the ground (tests/gold-surface.spec.ts). Each call
-   * site adds a positioning class.
+   * The SC 2.2.2 pause control, a --spacing-target square in the other mode's
+   * colors, so it stands out from what moves near it. Each call site adds a
+   * positioning class.
    */
   .motion-toggle {
-    @apply absolute grid size-target place-items-center border-4 border-border
-      bg-surface text-gold;
+    @apply absolute grid size-target place-items-center border-4
+      border-background bg-block-light text-background;
   }
 
   .motion-toggle:hover {
-    @apply bg-block-gold text-gold-text;
+    @apply border-fill-edge bg-block-gold text-gold-text;
   }
 
   /*

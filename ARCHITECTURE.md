@@ -123,7 +123,7 @@ Dark is the default. Colors and rules:
 [STYLEGUIDE Light mode](docs/STYLEGUIDE.md#light-mode).
 
 - `data-theme="light"` and the `light` class on `<html>`; light-mode CSS keys
-  on `:root.light`, shorter than the attribute for the CSS budget.
+  on `:root.light`, shorter than the attribute to save CSS bytes.
   `src/styles/light-mode.css`, imported last, overrides a subset of tokens on
   `<body>` while it is set. No `dark:` variants.
 - `/brand`'s `.mode-dark` samples take the dark values back in `brand.css`,
@@ -330,9 +330,9 @@ Commits, copy rules and process: [AGENTS.md](AGENTS.md).
   a 301 from a `_redirects` line per page (`scripts/slash-redirects.mjs`).
 - Index access is checked (`noUncheckedIndexedAccess`). Handle a value that
   can be missing; where the code guarantees one, `itemAt` and `defined`
-  (`src/lib/defined.ts`) throw by name, and bundles near their script budget
-  guard inline. No `!` on an index. Tests read regex groups with `captures`
-  (`tests/captures.ts`).
+  (`src/lib/defined.ts`) throw by name, and page scripts may guard
+  inline to save bytes. No `!` on an index. Tests read regex groups with
+  `captures` (`tests/captures.ts`).
 
 ### Text size
 
@@ -347,10 +347,24 @@ footer links take `wrap-anywhere`; a
 page-wide rule was rejected because it reflows shrink-to-fit text at 100%. The
 control: [STYLEGUIDE.md](docs/STYLEGUIDE.md#text-size).
 
+### Page weight
+
+`tests/page-weight.spec.ts` holds every page to two limits, in both modes, on a
+phone's cold load:
+
+- 230 KiB (235,520 bytes) for the whole page.
+- 60 KiB (61,440 bytes) for its scripts.
+- Neither is ever raised. A page over one is trimmed, or loads the feature
+  [on demand](#scripts-loaded-on-demand).
+- Bytes count as the live site sends them: text gzipped, pages outside
+  `COMPRESSED_PAGE_PATHS` as they are, and response headers included.
+- Styles, images and fonts have no limit of their own; the total holds them.
+- Files fetched after a scroll or a press are not counted.
+
 ### Scripts loaded on demand
 
 `src/scripts/on-demand.ts` loads a feature's code on its first use, so
-it stays out of the per-page script budgets (`tests/performance.spec.ts`).
+it stays out of the page's [weight](#page-weight).
 
 - A feature is a `?worker&url` file. `Footer.astro` renders the registry on
   every page.
@@ -807,7 +821,8 @@ evidence.
   cannot stop a flood spread over many addresses, but the worst case is a
   temporary 503 when D1's writes run out; nothing stored is lost or exposed.
 - **Run Lighthouse on pull requests:** timing scores vary on shared runners.
-  `tests/performance.spec.ts` gates script and CSS bytes and layout shift, the
+  `tests/page-weight.spec.ts` gates [page weight](#page-weight),
+  `tests/performance.spec.ts` layout shift, the
   image and head specs gate formats, priority and font preload; Lighthouse runs
   weekly and by hand after a deploy ([DEPLOYMENT.md](docs/DEPLOYMENT.md)).
 - **Add ESLint, or `checkJs` for the `.mjs` scripts:** the strictest tsconfig,

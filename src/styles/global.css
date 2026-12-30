@@ -525,6 +525,9 @@
   --press-edge: 4px;
   /* A lift or release slides at an even speed in this time; a press lands at once. */
   --press-travel: 80ms;
+  /* A pressed control's width and height; released, it springs past full size and settles in this time. */
+  --press-squash: 1.05 0.74;
+  --press-spring: 350ms linear(0, 0.8, 1.4, 1.6, 1.4, 1, 0.8, 1.1, 1);
   /* Layout lands on fractions of a pixel, scrolling on whole ones. */
   --scroll-rounding: 1px;
 
@@ -589,6 +592,7 @@
   --size-footer-mascot: clamp(72px, 9vw, 120px);
   /* How far the mascot drops below the type's top: the cap gap. */
   --footer-mascot-sink: 0.04em;
+  --footer-name-descent: 0.22em;
   /* Let It Fall: how long a block takes to drop into the pile or climb back, with an overshoot that lands it. */
   --fall-time: 900ms;
   --ease-fall: cubic-bezier(0.3, 2.2, 0.5, 1);

@@ -612,7 +612,7 @@ with a comment beside it.
 - A tilted box with a drawn edge clips its fill to the padding box when the
   edge and fill differ, or the fill shows outside the softened edge as a
   fringe; when they match, the fill runs under the edge, or the ground shows
-  between them as a seam (`tests/tilt.spec.ts`, every route, both modes).
+  between them as a seam.
 
 | Utility                     | Casts it                                                                                                                                                                                                      |
 | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -663,7 +663,7 @@ file per area.
 | `.abbr-trigger`, `.abbr-tip`            | An abbreviation's first use (`src/components/Abbr.astro`): dotted underline; the expansion is a popover in a `surface` box flush below it; inline in brackets where popovers are missing. Punctuation right after it goes in `after`, so a line never starts with it                         |
 | `.page-gutter`, `max-w-page`, `.band`   | [Gutter and column](#gutter-and-column)                                                                                                                                                                                                                                                      |
 | `.skip-link`                            | Skip link, visible on focus                                                                                                                                                                                                                                                                  |
-| `.motion-toggle`                        | 44px SC 2.2.2 pause control; position from a second class                                                                                                                                                                                                                                    |
+| `.motion-toggle`                        | 44px SC 2.2.2 pause control: `block-light` fill, `background` glyph and edge; position from a second class                                                                                                                                                                                   |
 | `.theme-switch`, `.theme-menu`          | 44px gold brick showing the theme in use (moon, sun), named "Theme" (from `md` until the edge tab, "Theme and Text Size"); opens a popover `surface` box, 6px `border` edge, red throw, a "Theme" fieldset of System, Light and Dark radios in 44px rows, `text` accent                      |
 | `.prose`                                | Rendered Markdown (no typography plugin)                                                                                                                                                                                                                                                     |
 | `.aspect-frame`                         | Every photo: [Photo frames](#photo-frames-and-the-failed-photo-state)                                                                                                                                                                                                                        |
@@ -687,10 +687,11 @@ file per area.
   The header's joined bricks and a chip row's chips share their row's throw
   and hold still. No move under reduced motion. `tests/press.spec.ts` presses
   each.
-- Travel: the press lands at once; the lift and the release slide at an even
-  speed in `--press-travel` (80ms). The shadow has the same layers in
-  every state, so
-  it slides instead of fading (`buttons-nav.css`).
+- Travel: the press lands at once, squashed to `--press-squash` from its bottom
+  edge; the lift and the release slide at an even speed in `--press-travel`
+  (80ms), while the shape springs past full size and settles in
+  `--press-spring` (350ms). The logo tile keeps its shape. The shadow has the same
+  layers in every state, so it slides instead of fading (`buttons-nav.css`).
 - Unavailable: `aria-disabled="true"`, never `disabled`. Dashed `border`
   (the dash says unavailable, the gold keeps the shape), `bg-background`,
   `subtle` label, no shadow; still focusable. An `aria-disabled`
@@ -1023,6 +1024,7 @@ None. Gold buttons lift and press like every control
 - Beside the first name at every size (`.hero-motion-toggle`): right edge on
   the window's, `--spacing(4)` above its top rule. The window can be too low to
   hold it clear of the name.
+- It takes the other mode's colors, light in dark mode and dark in light mode.
 - It sits on the page, not the gold, so its focus ring is the page's `cyan`.
 - A first name long enough to reach it would sit under it:
   `tests/hero-fit.spec.ts` measures the letters against its box.
@@ -1253,7 +1255,8 @@ Enforced by `tests/footer.spec.ts`.
   they stand still. Hidden without JavaScript
   (`tests/let-it-fall.spec.ts`).
 - the motto, `site.motto` (a `div` with its `lang`, not a heading), as display
-  type on a gold band, the mascot (the box cat, `alt=""`) standing on its last letter
+  type on a gold band that fills the window's width and ends the page, the motto
+  on the page column, the mascot (the box cat, `alt=""`) standing on its last letter
 
 ### Text size
 
@@ -1399,14 +1402,14 @@ Enforced by `tests/nav-current.spec.ts`, `tests/mobile-menu.spec.ts`,
   ring is inside the brick: `currentColor` on a link brick, the label color on
   a solid brick, the hover label's ink on a hovered brick.
 - The bar takes `.gold-column`'s margins, so it starts and ends where the gold
-  hero does at every width (`tests/header-fit.spec.ts`).
+  hero does at every width.
 - The menu follows the same rule on the page ground: `fill-edge` edges, each brick
   its own 6px throw, the current page gold.
 
 ### By height
 
 - Sticky, 104px (`--spacing-header`), under the report band: the 80px bar and
-  12px above and below; `tests/header-fit.spec.ts` holds both.
+  12px above and below; `tests/header-fit.spec.ts` holds the 104px.
 - Once the page scrolls past it, the header goes slim
   (`src/scripts/header-compact.ts`): 80px (`--spacing-header-compact`), a 68px
   bar, the logo tile at three quarters, bricks still 44px with their throw. A
@@ -1455,8 +1458,8 @@ Enforced by `tests/nav-current.spec.ts`, `tests/mobile-menu.spec.ts`,
 - Anything moving automatically for over five seconds needs a pause control
   (SC 2.2.2): the homepage hero field and each About cat.
 - Nothing flashes more than three times per second (SC 2.3.1).
-- Controls lift off their shadow under a hovering pointer and press into it at
-  once ([Control states](#control-states)); no movement under reduced motion.
+- Controls lift off their shadow under a hovering pointer, press into it squashed
+  and spring back ([Control states](#control-states)); no movement under reduced motion.
 - No marquee.
 - Pattern (`src/components/ui/HeroField.vue`, its logic in
   `src/composables/use-hero-field.ts`): start the animation on mount,

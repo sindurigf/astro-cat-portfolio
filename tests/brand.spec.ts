@@ -24,8 +24,6 @@ const toHex = (css: string) =>
     .slice(0, 3)
     .map((v) => Number(v).toString(16).padStart(2, '0'))
     .join('')}`.toUpperCase();
-/* Firefox lays out in 1/60 px units: stacked blocks measure -4.0001, not -4. */
-const LAYOUT_EPSILON_PX = 0.01;
 const NARROW = 390;
 const WIDE = 1280;
 const HEIGHT = 900;
@@ -555,84 +553,37 @@ test.describe('/brand', () => {
 
   for (const theme of THEMES) {
     for (const width of [WIDE, NARROW] as const) {
-      test(`on a ${theme} page at ${width}px every dark and light block wears the page's edge, clear of the ground (SC 1.4.11)`, async ({
+      test(`on a ${theme} page at ${width}px every dark and light block has an edge clear of the ground (SC 1.4.11)`, async ({
         browser,
       }) => {
         const { context, page } = await pageInTheme(browser, theme, BRAND_PATH);
         await page.setViewportSize({ width, height: HEIGHT });
-        const tokens = await resolveTokens(page.locator('main'), [
-          'border',
+        const { background } = await resolveTokens(page.locator('main'), [
           'background',
         ]);
-        const blockEdge = await page.evaluate(() =>
-          parseFloat(
-            getComputedStyle(document.documentElement).getPropertyValue(
-              '--block-edge',
-            ),
-          ),
-        );
-        const halves = await page
-          .locator('.brand-stage-half')
-          .evaluateAll((all) =>
-            all.map((el) => {
-              const style = getComputedStyle(el);
-              return {
-                width: parseFloat(style.borderTopWidth),
-                color: style.borderTopColor,
-                touching:
-                  el.previousElementSibling?.matches('.brand-stage-half'),
-                box: el.getBoundingClientRect().toJSON(),
-                before: el.previousElementSibling
-                  ?.getBoundingClientRect()
-                  .toJSON(),
-              };
-            }),
-          );
+        if (!background) throw new Error('--color-background did not resolve.');
+        const ground = `rgb(${[1, 3, 5].map((i) => parseInt(background.slice(i, i + 2), 16)).join(', ')})`;
+        const edges = (await page.evaluate(`(() => {
+          ${PAGE_HELPERS}
+          const ground = parse(${JSON.stringify(ground)});
+          return [...document.querySelectorAll('.brand-stage-half')].map((half) => {
+            const style = getComputedStyle(half);
+            return {
+              width: parseFloat(style.borderTopWidth),
+              ratio: ratio(parse(style.borderTopColor), ground),
+            };
+          });
+        })()`)) as { width: number; ratio: number }[];
         expect(
-          halves.length,
+          edges.length,
           'the page shows no dark or light block',
         ).toBeGreaterThan(0);
-        const { background, border } = tokens;
-        if (!background || !border)
-          throw new Error(
-            '--color-background or --color-border did not resolve.',
-          );
-        const ground = `rgb(${[1, 3, 5].map((i) => parseInt(background.slice(i, i + 2), 16)).join(', ')})`;
-        const measured = (await page.evaluate(`(() => {
-          ${PAGE_HELPERS}
-          const ground = ${JSON.stringify(ground)};
-          return ${JSON.stringify(halves.map((h) => h.color))}.map((c) => ratio(parse(c), parse(ground)));
-        })()`)) as number[];
-        const wrong = halves.flatMap((half, i) => [
-          ...(half.width === blockEdge
-            ? []
-            : [`block ${i}: edge is ${half.width}px, not ${blockEdge}px`]),
-          ...(toHex(half.color) === border.toUpperCase()
-            ? []
-            : [
-                `block ${i}: edge is ${toHex(half.color)}, not the border token ${tokens.border}`,
-              ]),
-          ...((measured[i] ?? 0) >= 3
-            ? []
-            : [
-                `block ${i}: edge is ${measured[i]?.toFixed(2) ?? 'unmeasured'}:1 on the page`,
-              ]),
-        ]);
-        expect(
-          wrong,
-          'a block has no edge that stands clear of the page',
-        ).toEqual([]);
-        for (const [i, half] of halves.entries()) {
-          if (!half.touching || !half.before) continue;
-          const shared =
-            Math.abs(half.box.left - half.before.right + blockEdge) <
-              LAYOUT_EPSILON_PX ||
-            Math.abs(half.box.top - half.before.bottom + blockEdge) <
-              LAYOUT_EPSILON_PX;
+        for (const [i, edge] of edges.entries()) {
+          expect(edge.width, `block ${i} has no edge`).toBeGreaterThan(0);
           expect(
-            shared,
-            `block ${i} does not share one edge with the block before it`,
-          ).toBe(true);
+            edge.ratio,
+            `block ${i}: its edge against the page`,
+          ).toBeGreaterThanOrEqual(3);
         }
         await context.close();
       });

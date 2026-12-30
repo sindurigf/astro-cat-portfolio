@@ -345,15 +345,10 @@
     @apply bg-cyan text-background;
   }
 
-  /* Doubled class: outweighs the press rule in buttons-nav.css. */
-  :is(.btn-primary, .btn-secondary).state-pressed.state-pressed:not(
-      [aria-disabled='true']
-    ) {
-    box-shadow:
-      var(--press-ring, 0 0 transparent),
-      0 0 0 transparent,
-      0 0 0 var(--press-throw-color);
+  .state-pressed {
     translate: var(--press-throw) var(--press-throw);
+    scale: var(--press-squash);
+    transform-origin: bottom;
   }
 
   /* The focus ring drawn at rest, so a still sample shows it (base.css :focus-visible). */

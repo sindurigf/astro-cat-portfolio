@@ -32,7 +32,7 @@
    * A tilted box softens its border's edges. A fill under a border of another
    * color shows outside it as a fringe, so it stops at the padding box; a fill
    * clipped under a border of its own color leaves a seam of ground between
-   * them, so a matching pair keeps the fill under the border. tests/tilt.spec.ts.
+   * them, so a matching pair keeps the fill under the border.
    * An upright page-colored edge shows the same fringe at fractional zoom.
    */
   :is(
@@ -41,23 +41,25 @@
     .card,
     .card-block > *,
     .gold-column,
-    .btn-primary,
     .btn-secondary,
     .section-brick,
-    .press-brick,
+    .nav-sticker-large,
     .post-contents,
     .hero + *,
-    a.chip
-  ) {
+    a.chip:not(.surface-gold *:hover)
+  ),
+  :is(:root:not(.light), .mode-dark)
+    :is(.btn-primary, .nav-cta):not(.mode-light *) {
     background-clip: padding-box;
   }
 
-  /* On the hero the pause glyph takes the page's text color, and the block's ink on its gold hover fill. */
+  /* The gold surface recolors every edge inside it, and the hero its gold text. */
   .v-column .hero-window .motion-toggle:not(:hover) {
-    color: var(--color-text);
+    border-color: var(--color-background);
   }
 
   .v-column .hero-window .motion-toggle:hover {
+    border-color: var(--color-fill-edge);
     color: var(--color-block-ink);
   }
 

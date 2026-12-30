@@ -95,7 +95,7 @@
     :is(.surface-gold, .card:where(:not(.card-ground))) .btn-gold-secondary
   ) {
     @apply inline-block border-4 border-gold-text px-8 py-4 text-button
-      font-bold uppercase tracking-label no-underline;
+      font-bold uppercase tracking-label no-underline text-balance;
   }
 
   :is(.surface-gold, .card) .btn-gold-primary {

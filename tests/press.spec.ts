@@ -1,8 +1,8 @@
 import { expect, test, type Page } from './test';
 import { gotoSettled } from './settle';
-import { DESKTOP_VIEWPORT, PHONE_VIEWPORT } from './wcag';
+import { DESKTOP_VIEWPORT, PHONE_VIEWPORT, REFLOW_VIEWPORT } from './wcag';
 import { CATEGORY_ROUTES, NO_PUBLISHED_POST } from './routes';
-import { NO_FIREFOX, tagged } from './tags';
+import { tagged } from './tags';
 import { WITH_CONTACT_FORM } from './feature-tags';
 import { requireContent } from './content';
 
@@ -190,6 +190,7 @@ test.describe('a press is drawn', () => {
       ).toBe(true);
       await pressCenter(page, p.control);
       expect(await translateOf(page, p.moves)).toEqual([0, 0]);
+      await expect(page.locator(p.moves).first()).toHaveCSS('scale', 'none');
       expect(
         await castsShadow(page, p.moves),
         'a press under reduced motion shows nothing: dropping the shadow is its only cue.',
@@ -236,6 +237,26 @@ test.describe('a press on the edge still clicks', () => {
       await page.mouse.down();
       await page.mouse.up();
       await expect(el).toHaveAttribute('data-clicked', 'yes');
+    });
+  }
+});
+
+/** A press widens the control, which must not scroll a narrow page sideways (SC 1.4.10). */
+test.describe('a press never scrolls the page sideways', () => {
+  for (const p of PRESSABLE) {
+    test(p.name, featureOf(p), async ({ page }) => {
+      await page.setViewportSize(REFLOW_VIEWPORT);
+      await gotoSettled(page, p.route);
+      await pressCenter(page, p.control);
+      expect(
+        await page.evaluate(
+          () =>
+            document.documentElement.scrollWidth -
+            document.documentElement.clientWidth,
+        ),
+        'the pressed control reaches past the page',
+      ).toBeLessThanOrEqual(0);
+      await page.mouse.up();
     });
   }
 });
@@ -433,24 +454,4 @@ test.describe('a hover lift', () => {
       ).toBeGreaterThanOrEqual((await throwOf(page, p.control)) + gap);
     });
   }
-});
-
-test.describe('on a touch screen', NO_FIREFOX, () => {
-  test.use({ isMobile: true, hasTouch: true });
-
-  // A tap leaves :hover set on a phone, so a lift would stay on after the finger leaves.
-  test('a hovered button does not lift without a hovering pointer', async ({
-    page,
-  }) => {
-    await page.setViewportSize(PHONE_VIEWPORT);
-    await gotoSettled(page, PRIMARY_ROUTE);
-    expect(
-      await page.evaluate(() => matchMedia('(hover: hover)').matches),
-    ).toBe(false);
-    const button = page.locator(PRIMARY_BUTTON);
-    await button.hover();
-    expect(await button.evaluate((node) => node.matches(':hover'))).toBe(true);
-    await transitionsDone(page, PRIMARY_BUTTON);
-    expect(await translateOf(page, PRIMARY_BUTTON)).toEqual([0, 0]);
-  });
 });

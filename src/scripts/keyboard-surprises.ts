@@ -1,7 +1,7 @@
 /*
  * Keyboard Surprises: typing "kitty" loads src/scripts/keyboard-surprises-run.ts and
  * sends its cats. The switch in each theme menu turns it off (SC 2.1.4).
- * Kept small: every page's script budget carries it (tests/performance.spec.ts).
+ * Kept small: every page's script limit carries it (tests/page-weight.spec.ts).
  */
 import {
   SURPRISE_WORD,

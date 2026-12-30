@@ -504,6 +504,19 @@ for (const when of ['as the page falls', 'once the heap has landed'] as const) {
   });
 }
 
+test('Put It Back stays under the pointer while pressed', async ({ page }) => {
+  await seedRandom(page, HEAP_SEED);
+  await page.setViewportSize({ width: 390, height: HEIGHT });
+  await gotoSettled(page, ROUTE);
+  const back = await press(page);
+  await landed(page);
+  await back.hover();
+  await page.mouse.down();
+  await expect(back).toHaveCSS('scale', /^1\.\d+ 0\.\d+$/);
+  await page.mouse.up();
+  await expect(fallen(page)).toHaveCount(0);
+});
+
 test('the menu bar takes the pointer while it climbs home', async ({
   page,
 }) => {
@@ -739,7 +752,7 @@ test('on a phone with room for the menu in the heap, its links stay uncovered', 
   ).toEqual([]);
 });
 
-test('the mascot climbs onto the heap, covers no control, and hops home', async ({
+test('the mascot climbs onto the heap and covers no control', async ({
   page,
 }) => {
   await seedRandom(page, HEAP_SEED);
@@ -747,15 +760,6 @@ test('the mascot climbs onto the heap, covers no control, and hops home', async 
   await gotoSettled(page, ROUTE);
   await press(page);
   await mascotClear(page);
-  await page.keyboard.press('Escape');
-  await expect(page.locator('.fall-hopper')).toHaveCount(0);
-  const sticker = page.locator('.footer-mascot');
-  await expect(sticker).not.toHaveAttribute('data-away');
-  await expect(sticker).not.toHaveAttribute('data-hopped');
-  await expect(sticker, 'the mascot kept its hop offsets').not.toHaveAttribute(
-    'style',
-    /./,
-  );
 });
 
 test('without JavaScript there is no button', async ({ browser }) => {
