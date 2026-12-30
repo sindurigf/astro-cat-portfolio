@@ -12,15 +12,17 @@ import { DESKTOP_VIEWPORT, PHONE_VIEWPORT } from './wcag';
  */
 const SIDES = ['Top', 'Right', 'Bottom', 'Left'] as const;
 
+const FRAMES_PHOTO = `const page = parse(getComputedStyle(document.body).backgroundColor);
+    const framesPhoto = (element, edge) =>
+      element.querySelector(':scope > img, :scope > picture') !== null &&
+      ratio(edge, page) === 1;`;
+
 const lostEdges = (page: Page): Promise<string[]> =>
   page.evaluate(`(() => {
     ${PAGE_HELPERS}
     const NON_TEXT = ${NON_TEXT};
     const SIDES = ${JSON.stringify(SIDES)};
-    const page = parse(getComputedStyle(document.body).backgroundColor);
-    const framesPhoto = (element, edge) =>
-      element.querySelector(':scope > img, :scope > picture') !== null &&
-      ratio(edge, page) === 1;
+    ${FRAMES_PHOTO}
     const out = [];
     for (const element of document.querySelectorAll('body *')) {
       const style = getComputedStyle(element);
@@ -57,6 +59,7 @@ const edgesHiddenInFill = (page: Page): Promise<string[]> =>
     ${PAGE_HELPERS}
     const NON_TEXT = ${NON_TEXT};
     const SIDES = ${JSON.stringify(SIDES)};
+    ${FRAMES_PHOTO}
     const out = [];
     for (const element of document.querySelectorAll('body *')) {
       const style = getComputedStyle(element);
@@ -72,6 +75,7 @@ const edgesHiddenInFill = (page: Page): Promise<string[]> =>
         if (parseFloat(style['border' + side + 'Width']) <= 0) return false;
         const edge = parse(style['border' + side + 'Color']);
         if (!edge || edge.a === 0) return false;
+        if (framesPhoto(element, edge)) return false;
         const painted = over(edge, fill);
         return painted.r === fill.r && painted.g === fill.g && painted.b === fill.b;
       });

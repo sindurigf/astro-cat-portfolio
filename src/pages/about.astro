@@ -43,7 +43,7 @@ const SIZES = {
   halfCard: `(min-width: 64rem) min(calc(50vw - 108px - ${PHOTO_BORDERS}), calc(34.5rem + 4px - ${PHOTO_BORDERS})), (min-width: 40rem) calc(100vw - 8.5rem - ${PHOTO_BORDERS}), calc(100vw - 5.5rem - ${PHOTO_BORDERS})`,
   /* A half with no gap beside it. */
   single:
-    '(min-width: 40rem) min(calc(50vw - 5.25rem), 36.25rem), calc(100vw - 6.5rem)',
+    '(min-width: 40rem) min(calc(50vw - 4.25rem), 37.25rem), calc(100vw - 5.5rem)',
 } as const;
 
 const PHOTOGRAPHER: Photographer = 'License and Credit';
@@ -129,8 +129,8 @@ const catInfo: CatInfo[] = await Promise.all(
 const panoramaSize = await photoSize(panorama);
 
 /*
- * A `.photo-pair` row from 40rem: the two photos share `min(100vw - 11.5rem,
- * 71.5rem)` in proportion to their ratios, as flex shrinks them to one height.
+ * A `.photo-pair` row from 40rem: the two photos share `min(100vw - 10rem,
+ * 73rem)` in proportion to their ratios, as flex shrinks them to one height.
  */
 const pairSizes = async ([left, right]: readonly [
   ImageMetadata,
@@ -144,7 +144,7 @@ const pairSizes = async ([left, right]: readonly [
   const total = ratios[0] + ratios[1];
   const sizesFor = (ratio: number) => {
     const share = (ratio / total).toFixed(4);
-    return `(min-width: 40rem) min(calc((100vw - 11.5rem) * ${share}), calc(71.5rem * ${share})), calc(100vw - 6.5rem)`;
+    return `(min-width: 40rem) min(calc((100vw - 10rem) * ${share}), calc(73rem * ${share})), calc(100vw - 5.5rem)`;
   };
   return [sizesFor(ratios[0]), sizesFor(ratios[1])];
 };
