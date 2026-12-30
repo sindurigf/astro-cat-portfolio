@@ -303,9 +303,11 @@ test.describe('the contact endpoint', WITH_CONTACT_FORM, () => {
       expect(response.headers()['location']).toBeUndefined();
       expectSiteHeaders(response, 'cross-origin refusal');
       expect(
-        await localD1(`SELECT id FROM messages WHERE body = '${marker}'`),
+        JSON.parse(
+          await localD1(`SELECT id FROM messages WHERE body = '${marker}'`),
+        ),
         'a refused post was stored',
-      ).not.toContain('"id"');
+      ).toEqual([]);
     });
   }
 
