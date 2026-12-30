@@ -1,7 +1,7 @@
 @layer components {
   /*
-   * Footer layout; Footer.astro has the content. Below `md` stacked and
-   * centered; from `md` three columns; from `lg` 56px tiles and a 32px inset.
+   * Footer layout; Footer.astro has the content. Below `md` stacked, the lists
+   * on the left and the rest centered; from `md` three columns; from `lg` 56px tiles and a 32px inset.
    */
 
   .footer-inner {
@@ -11,7 +11,7 @@
   .footer-top {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    justify-items: center;
+    justify-items: start;
   }
 
   /* Phone: one full-width row per link, as tall as the target minimum. */
@@ -38,26 +38,19 @@
   }
 
   /*
-   * Phone: rows of four and three, the second offset by half a tile and gap.
-   * Offset the row, not its first tile. Padding keeps tilt and shadow
-   * unclipped.
+   * Phone: rows of four and three on the links' left edge. Padding keeps tilt
+   * and shadow unclipped.
    */
   .footer-stickers {
     display: grid;
     grid-template-columns: repeat(4, var(--size-sticker));
     gap: --spacing(6);
-    padding: --spacing(2) --spacing(2) --spacing(4);
+    padding: --spacing(2) 0 --spacing(4);
 
     @variant stickers-wrap {
       width: 100%;
       grid-template-columns: repeat(auto-fill, var(--size-sticker));
-      justify-content: center;
     }
-  }
-
-  .footer-stickers li:nth-child(n + 5) {
-    position: relative;
-    left: --spacing(8);
   }
 
   /*
@@ -201,6 +194,7 @@
     border-image: linear-gradient(var(--color-block-gold) 0 0) fill 0 / 0 / 0
       100vw;
     color: var(--color-gold-text);
+    text-align: center;
   }
 
   /*
@@ -404,6 +398,10 @@
     .footer-name-text {
       width: fit-content;
       font-size: var(--text-footer-name-fluid-md);
+    }
+
+    .footer-name {
+      text-align: left;
     }
   }
 
