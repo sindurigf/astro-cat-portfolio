@@ -48,7 +48,7 @@ const declaredAssets = (): string[][] => {
 
   expect(
     groups.length,
-    'dist/index.html references nothing under /_astro/.',
+    'the built index.html references nothing under /_astro/.',
   ).toBeGreaterThan(0);
 
   return [...new Map(groups.map((group) => [group.join(' '), group])).values()];
@@ -106,7 +106,7 @@ const expectEveryGroupServed = (
   );
   expect(
     declared.filter((group) => !group.some((path) => served.has(path))),
-    'the homepage did not load every /_astro/ asset dist/index.html declares.',
+    'the homepage did not load every /_astro/ asset the built index.html declares.',
   ).toEqual([]);
 };
 

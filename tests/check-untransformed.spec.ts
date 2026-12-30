@@ -1,3 +1,4 @@
+import { CLIENT_DIR } from '../scripts/build-output.mjs';
 import { expect, test } from './test';
 import { builtFixture, runCheck, type Files } from './check-fixture';
 import { SERVED_AS_IS } from '../scripts/check-allow-lists.mjs';
@@ -11,14 +12,14 @@ const servedAsIs = (): Files =>
   Object.fromEntries(
     [...(SERVED_AS_IS as Map<string, string>).keys()].flatMap((name) => [
       [`src/assets/${name}`, `original ${name}`],
-      [`dist/client/_astro/${name}`, `original ${name}`],
+      [`${CLIENT_DIR}/_astro/${name}`, `original ${name}`],
     ]),
   );
 
 const tree = (extra: Files = {}): Files => ({
   ...servedAsIs(),
   [`src/assets/${SHIPPED}`]: 'original photo',
-  'dist/client/_astro/photo.hash.webp': 'transformed photo',
+  [`${CLIENT_DIR}/_astro/photo.hash.webp`]: 'transformed photo',
   ...extra,
 });
 
@@ -30,7 +31,7 @@ test.describe('check:untransformed', NODE, () => {
 
   test('fails a build that ships a source image byte for byte and names it', () => {
     const root = builtFixture(
-      tree({ [`dist/client/_astro/${SHIPPED}`]: 'original photo' }),
+      tree({ [`${CLIENT_DIR}/_astro/${SHIPPED}`]: 'original photo' }),
     );
     const { status, output } = runCheck(SCRIPT, root);
     expect(status, output).not.toBe(0);

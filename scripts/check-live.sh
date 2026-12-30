@@ -1,6 +1,6 @@
 #!/bin/sh
 # Checks the deployed site against this repository, since dashboard settings
-# change what ships without changing dist/. Fails per response on:
+# change what ships without changing the build. Fails per response on:
 #   1. a header public/_headers sets or detaches (`! Name`) that differs live
 #   2. `cdn-cgi` anywhere in the body, escaped or not
 #   3. `__cf_email__` or `email-protection` in the body
@@ -13,7 +13,7 @@
 #   8. /sitemap.xml not 301 to /sitemap-index.xml, or /about not 301 to /about/
 #   9. a public/_headers pattern no request below exercises
 #  10. an unsent contact email over an hour old (production D1; needs
-#      `npx wrangler login`, or CLOUDFLARE_API_TOKEN with CLOUDFLARE_ACCOUNT_ID;
+#      `npx cf auth login`, or CLOUDFLARE_API_TOKEN with CLOUDFLARE_ACCOUNT_ID;
 #      else exits 2; CHECK_LIVE_SKIP_D1=1 skips it and says so)
 #  11. the default og:image refused to a request referred by another site
 #  12. a missing file under /_astro/ that browsers may store
@@ -573,15 +573,23 @@ RESEND_AFTER_MS=3600000
 if [ "${CHECK_LIVE_SKIP_D1:-}" = 1 ]; then
   printf 'skip  %s\n' "D1: CHECK_LIVE_SKIP_D1=1, unsent notifications were not counted"
 else
-  D1_DATABASE=MESSAGES_DB
+  D1_DATABASE=$(node --input-type=module -e \
+    "const { default: settings } = await import('./cloudflare.config.ts'); console.log(settings({ mode: 'production', isPreview: false }).worker.env.MESSAGES_DB.name)") ||
+    die "could not read MESSAGES_DB from cloudflare.config.ts"
+  # cf takes a database ID only; `--name` also finds names that merely contain it.
+  databases_json=$(node_modules/.bin/cf d1 list --name "$D1_DATABASE" 2>"$TMP/cf.err") ||
+    die "could not list D1, so unsent notifications were not counted: $(tail -n 3 "$TMP/cf.err")"
+  database_id=$(printf '%s' "$databases_json" |
+    node -e 'let s="";process.stdin.on("data",(c)=>(s+=c)).on("end",()=>{const d=JSON.parse(s).find(({name})=>name===process.argv[1]);if(!d?.uuid)process.exit(1);console.log(d.uuid)})' "$D1_DATABASE") ||
+    die "the account has no D1 database named $D1_DATABASE"
   unsent_before=$(($(date +%s) * 1000 - RESEND_AFTER_MS))
-  unsent_json=$(npx --no-install wrangler d1 execute "$D1_DATABASE" --remote --json \
-    --command "SELECT COUNT(*) AS unsent FROM messages WHERE notified_at IS NULL AND created_at < $unsent_before" \
-    2>"$TMP/wrangler.err") ||
-    die "could not read D1, so unsent notifications were not counted: $(tail -n 3 "$TMP/wrangler.err")"
+  unsent_json=$(node_modules/.bin/cf d1 raw "$database_id" \
+    --sql "SELECT COUNT(*) FROM messages WHERE notified_at IS NULL AND created_at < $unsent_before" \
+    2>"$TMP/cf.err") ||
+    die "could not read D1, so unsent notifications were not counted: $(tail -n 3 "$TMP/cf.err")"
   unsent=$(printf '%s' "$unsent_json" |
-    node -e 'let s="";process.stdin.on("data",(c)=>(s+=c)).on("end",()=>{const n=JSON.parse(s)?.[0]?.results?.[0]?.unsent;if(!Number.isInteger(n))process.exit(1);console.log(n)})') ||
-    die "wrangler answered without a count of unsent notifications"
+    node -e 'let s="";process.stdin.on("data",(c)=>(s+=c)).on("end",()=>{const n=JSON.parse(s)?.[0]?.results?.rows?.[0]?.[0];if(!Number.isInteger(n))process.exit(1);console.log(n)})') ||
+    die "cf answered without a count of unsent notifications"
   if [ "$unsent" -gt 0 ]; then
     fail "D1 $D1_DATABASE" "$unsent message(s) stored over an hour ago have not been emailed; read them in D1"
   else

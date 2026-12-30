@@ -6,7 +6,7 @@ import { DIST_DIR } from './routes';
 import { parseHeadersFile, startServer, type Rule } from './policy-server';
 
 /**
- * public/_headers served over dist/ by tests/policy-server.ts (the static server
+ * public/_headers served over the build by tests/policy-server.ts (the static server
  * sends none); scripts/check-live.sh checks Cloudflare. Cloudflare comma-joins a
  * header that two matching rules set, which corrupts it.
  */
@@ -21,7 +21,7 @@ export interface PolicyServer {
   readonly origin: string;
 }
 
-/** Parses the built _headers and serves dist/ with it for the calling describe block. */
+/** Parses the built _headers and serves the build with it for the calling describe block. */
 export const usePolicyServer = (): (() => PolicyServer) => {
   let current: PolicyServer | undefined;
   let close: (() => Promise<void>) | undefined;

@@ -93,7 +93,7 @@ export default defineConfig({
 
   server: { port: LOCAL_SERVER_PORT },
 
-  /* On-demand routes must also be in wrangler.jsonc `run_worker_first`. */
+  /* On-demand routes must also be in cloudflare.config.ts `runWorkerFirst`. */
   output: 'static',
 
   /* The default warning lets a post named like a category vanish silently. */
@@ -168,12 +168,6 @@ export default defineConfig({
 
   vite: {
     environments: {
-      /*
-       * @astrojs/cloudflare 14.3.3 sets a `process` shim banner for the server in
-       * astro:build:setup, and it leaks into every browser chunk (51 bytes each):
-       * https://github.com/withastro/astro/blob/%40astrojs/cloudflare%4014.3.3/packages/integrations/cloudflare/src/index.ts#L668
-       */
-      client: { build: { rolldownOptions: { output: { banner: '' } } } },
       /* The on-demand bundle; src/lib/person-image.ts reads it. */
       ssr: { define: { __PRERENDERED__: 'false' } },
     },

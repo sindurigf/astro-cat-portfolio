@@ -14,7 +14,7 @@ import { wallClasses } from '../lib/wall';
 const PUBLIC_DIR = 'public';
 const BYTES_PER_KB = 1024;
 
-/* From cwd, not import.meta.url: this runs bundled in dist/.prerender/chunks/. */
+/* From cwd, not import.meta.url: this runs from a bundled chunk in the build output. */
 const cvKb = (path: string): number =>
   Math.round(
     statSync(join(process.cwd(), PUBLIC_DIR, path)).size / BYTES_PER_KB,

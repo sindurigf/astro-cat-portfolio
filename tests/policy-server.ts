@@ -1,5 +1,5 @@
 /*
- * A static server for `dist/` that sends the headers `public/_headers` declares.
+ * A static server for the build that sends the headers `public/_headers` declares.
  * The main suite runs without them; scripts/preview-static.mjs says why.
  */
 import { existsSync, readFileSync, statSync } from 'node:fs';

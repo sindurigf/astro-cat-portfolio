@@ -446,7 +446,7 @@ test.describe('security headers as declared and served', NODE, () => {
 
       expect(
         listed,
-        `${name} in public/_headers does not match the ${bodies.size} inline block(s) in dist/; use:\n  ${expected.join(' ')}`,
+        `${name} in public/_headers does not match the ${bodies.size} inline block(s) in the build; use:\n  ${expected.join(' ')}`,
       ).toEqual(expected);
     };
 

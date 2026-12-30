@@ -71,7 +71,7 @@ it is done.
      canonicals, the sitemap and the feeds point there. Set `site.url`, or
      `SITE_URL` for one build, to clear it.
    - Cloudflare: the Worker, domain, database, sender and rate limit in
-     `wrangler.jsonc`, then
+     `cloudflare.config.ts`, then
      [Before the first deploy](docs/DEPLOYMENT.md#before-the-first-deploy).
      For no contact form, set `form: 'none'` under `contact`
      ([contact options](docs/DEPLOYMENT.md#contact-options)).

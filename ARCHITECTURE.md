@@ -65,7 +65,7 @@ validated on import, so a bad value fails the build and the tests.
 | `analytics`                  | `false` loads no tracker; `true` turns on Plausible ([Plausible](docs/DEPLOYMENT.md#plausible))                                       |
 | `bingSiteVerification`       | `null` adds no tag; a [Bing](docs/DEPLOYMENT.md#bing-webmaster-tools) code adds one to `/`                                            |
 | `contact.form`               | `cloudflare-d1` (the form) or `none` (email only)                                                                                     |
-| `contact.notificationSender` | Must equal `allowed_sender_addresses` in `wrangler.jsonc`                                                                             |
+| `contact.notificationSender` | Must equal `allowedSenderAddresses` in `cloudflare.config.ts`                                                                         |
 | `accessibility.responseDays` | The reply aim on `/accessibility`, in whole days                                                                                      |
 
 - Libraries re-export these as constants (`src/lib/site.ts`, `profiles.ts`,
@@ -391,7 +391,7 @@ Rejected:
 - Main-bundle `import()`: Vite adds its preload helper to the page bundle.
 - `script.src`: blocked by the Trusted Types CSP.
 - `build.modulePreload: false`: changes the preloads of every page.
-- Nested `?worker&url` in a worker-built file: emits into `dist/server` (404).
+- Nested `?worker&url` in a worker-built file: emits into the Worker's bundle (404).
 - Exporting a function from a feature: the IIFE worker build drops exports.
 
 ### Tests
@@ -407,10 +407,10 @@ Rejected:
   `webServer` builds, so a literal subset of `ROUTES` is unavoidable; a second
   test derives the real list from the build and fails when the literal falls
   behind. `FRAME_ROUTES` in `tests/failed-images.spec.ts` is the pattern.
-- **CI caches optimized images, not `dist/`.** Each shard's `webServer` runs
+- **CI caches optimized images, not the build.** Each shard's `webServer` runs
   `npm run build`; image generation is nearly all of it. The checks job saves
   `node_modules/.astro/assets` and the shards restore it, so the shards still
-  start together. A shared `dist/` artifact would need a build job in front of
+  start together. A shared build artifact would need a build job in front of
   them.
 - **The apt package cache is a trust boundary.** Only pushes to main (shard 1)
   write it. An exact hit (same Playwright version and runner image) installs
@@ -478,7 +478,7 @@ A public claim that depends on a dashboard or plan setting (retention, region,
 mail forward) gets an entry in `src/lib/platform-facts.ts` with the page to
 check and the date checked. `tests/platform-facts.spec.ts` fails when one
 lapses. A fact that cannot drift gets a comment instead (D1's EU jurisdiction
-in `wrangler.jsonc`).
+in `cloudflare.config.ts`).
 
 ## Assets
 
@@ -576,7 +576,7 @@ in `wrangler.jsonc`).
 - **Video** goes in `public/videos/` (none published). Encode AV1 WebM, H.264
   MP4 fallback, WebP poster, WebVTT captions; max 25 MiB a file.
   - Workers static assets answer `Range` with a full `200`; Safari and iOS need
-    `206`. So `/videos/*` is in `run_worker_first` and
+    `206`. So `/videos/*` is in `runWorkerFirst` and
     `src/lib/video-range.ts` serves one `bytes` range, `416` past the end,
     honors `If-Range`, else the whole file.
   - Sizes come from `__VIDEO_SIZES__` at build (the ASSETS binding streams
@@ -627,17 +627,17 @@ in `public/`.
 ## Security headers
 
 - `public/_headers` sets headers for static assets only; the build copies it to
-  `dist/client/`. This section explains each header. Dashboard overrides:
+  the served files. This section explains each header. Dashboard overrides:
   [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md#cloudflare-settings).
 - Worker responses do not get `_headers`; `src/worker.ts` adds its `/*` rule to
   each one, redirects and 403s included. Routes set only their Cache-Control.
-- An on-demand route must be in `assets.run_worker_first`. Otherwise a
+- An on-demand route must be in `assets.runWorkerFirst`. Otherwise a
   navigation request (`Sec-Fetch-Mode: navigate`) to it is answered by the
   asset layer, and a POST gets 405. `tests/contact.spec.ts` sends that header.
-- `/videos/*` is in `run_worker_first` for byte ranges
+- `/videos/*` is in `runWorkerFirst` for byte ranges
   ([Photos and video](#photos-and-video)); `COMPRESSED_PAGE_PATHS` for gzip
   ([Rules and caching](#rules-and-caching)).
-- `/_image` is in `run_worker_first`: on-demand pages (the contact error pages)
+- `/_image` is in `runWorkerFirst`: on-demand pages (the contact error pages)
   point images at the adapter's passthrough endpoint, which serves the original
   from `/_astro/`. Without it the asset layer answers with `404.html`.
 
@@ -662,7 +662,7 @@ in `public/`.
   since no pattern separates page paths from assets. `npm run check:live`
   fails if the script returns or an asset or those pages arrive unencoded.
 - The Worker gzips the homepage and the largest pages (`COMPRESSED_PAGE_PATHS` in
-  `src/lib/html-compression.ts`, each also in `run_worker_first`), with
+  `src/lib/html-compression.ts`, each also in `runWorkerFirst`), with
   `encodeBody: "manual"` and a weak ETag (RFC 9110 8.8.3). Each view of them
   is a billed Worker request: on the Free plan 10 ms CPU and 100,000 requests
   a day, past which those paths answer 429 instead of falling back to assets.
@@ -743,7 +743,7 @@ An Astro upgrade can change a hash; the island then silently fails to hydrate
   refilled, and 413 without it.
 - The email goes only while the last hour holds at most `HOURLY_NOTIFY_LIMIT`
   messages (`src/lib/contact-submission.ts`); an unsent one stays unmarked.
-- The cron in `wrangler.jsonc` runs `scheduled` in `src/worker.ts`: the
+- The cron in `cloudflare.config.ts` runs `scheduled` in `src/worker.ts`: the
   retention sweep (`RETENTION_DAYS`), then the resend of unmarked messages. A
   failed sweep does not stop the resend.
 
@@ -754,7 +754,7 @@ An Astro upgrade can change a hash; the island then silently fails to hydrate
 - Hidden with the `hidden` attribute ([rejected](#rejected-findings)). It
   catches naive fillers only; the no-JS form and static `/contact/` rule out
   timing checks and tokens.
-- Volume is bounded by the `CONTACT_RATE_LIMIT` binding (`wrangler.jsonc`) per
+- Volume is bounded by the `CONTACT_RATE_LIMIT` binding (`cloudflare.config.ts`) per
   IPv4 address or IPv6 /64, keyed on a SHA-256 that rotates daily
   (`src/lib/rate-limit-key.ts`); fail-open paths are logged.
 
@@ -800,7 +800,7 @@ evidence.
 - **Make `/contact`'s "Or Find Me Here" and "Write to Me About" `h2`:** they
   are parts of the "Write to Me" section, other ways to write and what to
   write about, so `h3` is the true outline.
-- **Replace `contact-env.ts`'s binding types with `wrangler types`:** its
+- **Replace `contact-env.ts`'s binding types with `cf workers types`:** its
   runtime types redeclare DOM globals (`Element`, `append`), breaking the
   client scripts sharing this program. Env-only output needs
   `@cloudflare/workers-types`. The hand-written types stay narrow, so tests

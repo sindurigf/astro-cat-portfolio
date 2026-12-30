@@ -22,7 +22,7 @@ const withSiteHeaders = (response: Response): Response => {
 };
 
 /*
- * Named by `main` in wrangler.jsonc. /videos/* is sliced for byte ranges and
+ * Named by `entrypoint` in cloudflare.config.ts. /videos/* is sliced for byte ranges and
  * COMPRESSED_PAGE_PATHS are gzipped; the cron trigger runs the retention sweep
  * /privacy promises, then the resend of failed notifications.
  */

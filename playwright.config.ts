@@ -122,7 +122,7 @@ export default defineConfig({
     url: BASE_URL,
     env: { PORT: String(PORT) },
 
-    /* Reuse would skip `npm run build` and test a stale dist/. */
+    /* Reuse would skip `npm run build` and test a stale build. */
     reuseExistingServer: false,
 
     timeout: BUILD_AND_SERVE_TIMEOUT_MS,

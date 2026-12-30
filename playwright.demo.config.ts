@@ -10,7 +10,7 @@ import {
 /*
  * DEMO_SPECS against a build with the demo's variables, served by the Worker
  * (`astro preview`) so both public/_headers and Worker responses are checked.
- * Shares dist/ and the Worker port with test:worker: run one at a time.
+ * Shares the build folder and the Worker port with test:worker: run one at a time.
  */
 
 const PORT = TEST_WORKER_PORT;
@@ -21,7 +21,6 @@ assertPortFree(PORT, 'TEST_WORKER_PORT');
 export const DEMO_SPECS = ['demo-env.spec.ts'] as const;
 
 export const DEMO_ENV = {
-  CLOUDFLARE_ENV: 'demo',
   SITE_URL: 'https://demo.example.com',
   CONTACT_FORM: 'none',
   NOINDEX: '1',
@@ -62,8 +61,7 @@ export default defineConfig({
   ],
 
   webServer: {
-    /* The build writes env.demo out flat, so the preview must not ask wrangler for it again. */
-    command: `npm run build && env -u CLOUDFLARE_ENV npm run preview -- --port ${PORT} --ignore-lock`,
+    command: `npm run build:demo && npm run preview -- --port ${PORT} --ignore-lock`,
     url: BASE_URL,
     /* ASTRO_PREVIEW_BACKGROUND: playwright.worker.config.ts. */
     env: { ...DEMO_ENV, ASTRO_PREVIEW_BACKGROUND: '1' },

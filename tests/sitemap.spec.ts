@@ -19,7 +19,7 @@ import { NODE } from './tags';
 
 /**
  * robots.txt, the sitemap, and the three places that name the sitemap file.
- * Reads dist/, not a browser; the origin is `site` in astro.config.mjs.
+ * Reads the build, not a browser; the origin is `site` in astro.config.mjs.
  */
 
 const ROBOTS_FILE = join(DIST_DIR, 'robots.txt');

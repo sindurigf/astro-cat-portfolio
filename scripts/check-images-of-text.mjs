@@ -5,12 +5,13 @@
 import { fileURLToPath } from 'node:url';
 import { readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
+import { CLIENT_DIR } from './build-output.mjs';
 import { assertBuildCurrent } from './build-fingerprint.mjs';
 import { filesUnder } from './files-under.mjs';
 
 const ROOT =
   process.env.CHECK_ROOT ?? fileURLToPath(new URL('..', import.meta.url));
-const DIST = join(ROOT, 'dist/client');
+const DIST = join(ROOT, CLIENT_DIR);
 const SVG_ROOTS = ['src/assets', 'public'].map((dir) => join(ROOT, dir));
 const SOURCE_EXTENSIONS = ['.ts', '.js', '.mjs', '.astro'];
 

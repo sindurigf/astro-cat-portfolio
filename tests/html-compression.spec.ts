@@ -2,9 +2,12 @@ import { readFileSync } from 'node:fs';
 import { get, type IncomingHttpHeaders } from 'node:http';
 import { join } from 'node:path';
 import { gunzipSync } from 'node:zlib';
-import { createTestHarness, type TestHarness } from 'wrangler';
+import { createTestServer, type TestServer } from '@cloudflare/test-server';
+import { bindings } from 'cf/config';
+import { NOTIFY_TO } from '../playwright.worker.config';
+import { CLIENT_DIR } from '../scripts/build-output.mjs';
 import { expect, test } from './test';
-import { wranglerConfig } from './source';
+import { workerSettings } from './source';
 import {
   acceptsGzip,
   COMPRESSED_PAGE_PATHS,
@@ -119,13 +122,11 @@ test.describe('compressed page routing', () => {
     expect(at('/career/')).toBe(false);
   });
 
-  test('wrangler.jsonc runs the Worker first for every compressed page', () => {
-    const config = wranglerConfig<{
-      assets?: { run_worker_first?: string[] };
-    }>();
+  test('cloudflare.config.ts runs the Worker first for every compressed page', () => {
+    const { runWorkerFirst } = workerSettings().assets;
     for (const path of COMPRESSED_PAGE_PATHS) {
       expect(
-        config.assets?.run_worker_first ?? [],
+        runWorkerFirst,
         `${path} is served by the asset layer, uncompressed.`,
       ).toContain(path);
     }
@@ -137,27 +138,15 @@ test.describe('compressed page routing', () => {
  * preview proxy both decode gzip, which would hide the encoding under test.
  */
 test.describe('the built Worker gzips the compressed pages', () => {
-  const SERVER_DIR = 'dist/server';
-  let server: TestHarness;
+  let server: TestServer;
   let origin: URL;
 
   test.beforeAll(async () => {
-    const built = JSON.parse(
-      readFileSync(join(SERVER_DIR, 'wrangler.json'), 'utf8'),
-    );
-    server = createTestHarness({
-      root: SERVER_DIR,
+    server = createTestServer({
       workers: [
         {
-          config: {
-            name: built.name,
-            main: built.main,
-            compatibility_date: built.compatibility_date,
-            compatibility_flags: built.compatibility_flags,
-            rules: built.rules,
-            no_bundle: built.no_bundle,
-            assets: built.assets,
-          },
+          projectDir: '.',
+          envOverrides: { CONTACT_NOTIFY_TO: bindings.text(NOTIFY_TO) },
         },
       ],
     });
@@ -188,7 +177,7 @@ test.describe('the built Worker gzips the compressed pages', () => {
 
   for (const path of COMPRESSED_PAGE_PATHS) {
     test(`${path} is gzip of the built page, with the site headers`, async () => {
-      const page = readFileSync(join('dist/client', path, 'index.html'));
+      const page = readFileSync(join(CLIENT_DIR, path, 'index.html'));
       const response = await raw(path, { 'Accept-Encoding': 'gzip, br' });
 
       expect(response.status).toBe(200);

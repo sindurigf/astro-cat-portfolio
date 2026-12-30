@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { CLIENT_DIR } from '../scripts/build-output.mjs';
 import { expect, test } from './test';
 import { builtFixture, runCheck } from './check-fixture';
 import { NODE } from './tags';
@@ -23,7 +24,7 @@ const headers = (scriptHashes: string[]): string =>
 
 const built = (headerText: string): string =>
   builtFixture({
-    'dist/client/index.html': `<!doctype html><html><head><style>${INLINE_STYLE}</style><script>${INLINE_SCRIPT}</script></head><body></body></html>`,
+    [`${CLIENT_DIR}/index.html`]: `<!doctype html><html><head><style>${INLINE_STYLE}</style><script>${INLINE_SCRIPT}</script></head><body></body></html>`,
     [HEADERS]: headerText,
   });
 
