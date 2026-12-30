@@ -7,15 +7,22 @@ import { DESKTOP_VIEWPORT, PHONE_VIEWPORT } from './wcag';
 /*
  * A drawn edge must read against the ground it sits on (SC 1.4.11), unless
  * its own fill already does. A transparent edge is a choice, not a lost one, and
- * so is a page-colored one on a block whose throw reads.
+ * so is a page-colored one on a block whose throw reads or around a photo:
+ * the photo is content and its frame marks nothing.
  */
 const SIDES = ['Top', 'Right', 'Bottom', 'Left'] as const;
+
+const FRAMES_PHOTO = `const page = parse(getComputedStyle(document.body).backgroundColor);
+    const framesPhoto = (element, edge) =>
+      element.querySelector(':scope > img, :scope > picture') !== null &&
+      ratio(edge, page) === 1;`;
 
 const lostEdges = (page: Page): Promise<string[]> =>
   page.evaluate(`(() => {
     ${PAGE_HELPERS}
     const NON_TEXT = ${NON_TEXT};
     const SIDES = ${JSON.stringify(SIDES)};
+    ${FRAMES_PHOTO}
     const out = [];
     for (const element of document.querySelectorAll('body *')) {
       const style = getComputedStyle(element);
@@ -31,6 +38,7 @@ const lostEdges = (page: Page): Promise<string[]> =>
         if (parseFloat(style['border' + side + 'Width']) <= 0) return false;
         const edge = parse(style['border' + side + 'Color']);
         if (!edge || edge.a === 0) return false;
+        if (framesPhoto(element, edge)) return false;
         const drawn = ratio(over(edge, ground), ground);
         if (drawn === 1 && throwRatio(element, ground) >= NON_TEXT) return false;
         return drawn < NON_TEXT;
@@ -51,6 +59,7 @@ const edgesHiddenInFill = (page: Page): Promise<string[]> =>
     ${PAGE_HELPERS}
     const NON_TEXT = ${NON_TEXT};
     const SIDES = ${JSON.stringify(SIDES)};
+    ${FRAMES_PHOTO}
     const out = [];
     for (const element of document.querySelectorAll('body *')) {
       const style = getComputedStyle(element);
@@ -66,6 +75,7 @@ const edgesHiddenInFill = (page: Page): Promise<string[]> =>
         if (parseFloat(style['border' + side + 'Width']) <= 0) return false;
         const edge = parse(style['border' + side + 'Color']);
         if (!edge || edge.a === 0) return false;
+        if (framesPhoto(element, edge)) return false;
         const painted = over(edge, fill);
         return painted.r === fill.r && painted.g === fill.g && painted.b === fill.b;
       });

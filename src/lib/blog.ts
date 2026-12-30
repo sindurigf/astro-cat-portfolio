@@ -23,6 +23,16 @@ export const sortByNewest = (posts: readonly BlogPost[]): BlogPost[] =>
 export const getSortedPosts = async (): Promise<BlogPost[]> =>
   publishedPosts(sortByNewest(await getCollection('blog')));
 
+/** The next older post, the newest after the oldest; none when this is the only one. */
+export const followingPost = (
+  posts: readonly BlogPost[],
+  id: string,
+): BlogPost | undefined => {
+  const at = posts.findIndex((post) => post.id === id);
+  const next = posts[(at + 1) % posts.length];
+  return next?.id === id ? undefined : next;
+};
+
 export const getFeaturedPosts = async (limit: number): Promise<BlogPost[]> =>
   (await getSortedPosts()).filter((post) => post.data.featured).slice(0, limit);
 

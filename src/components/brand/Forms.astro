@@ -12,7 +12,7 @@ const META = 'text-body text-subtle';
     rule="Each field has a visible label and says when it is required. The submit button is never disabled."
   >
     {/* method="dialog" outside a dialog submits nothing, with or without JavaScript. */}
-    <form method="dialog" novalidate class="card">
+    <form method="dialog" novalidate class="card card-ground">
       <div class="field">
         <label class="field-label" for="example-name">
           Name <span class="field-required">(required)</span>
@@ -25,7 +25,7 @@ const META = 'text-body text-subtle';
           required
         />
       </div>
-      <button class="btn-gold-primary mt-8" type="submit">
+      <button class="btn-primary mt-8" type="submit">
         Send Message
       </button>
       <p class:list={[META, 'mt-3']}>This example sends nothing.</p>
@@ -81,8 +81,8 @@ const META = 'text-body text-subtle';
             Sending: the button keeps focus, says Sending and ignores a second
             press; a status line says what is happening.
           </p>
-          <div class="card">
-            <button class="btn-gold-primary" type="button" aria-disabled="true">
+          <div class="card card-ground">
+            <button class="btn-primary" type="button" aria-disabled="true">
               Sending
             </button>
             <p class="mt-3 text-body text-text">Sending your message.</p>

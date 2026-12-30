@@ -11,8 +11,8 @@ import { HERO_PHOTO_SIZES, WIDTHS } from '../lib/image-densities';
  */
 interface Props {
   title: string;
-  /* Size only; the element stays h1. For data titles such as tags. */
-  titleSize?: 'h1' | 'h2';
+  /* Size only; the element stays h1. `listing` is for data titles such as tags: h2 on phones. */
+  titleSize?: 'h1' | 'h2' | 'listing';
   slab?: 'full' | 'compact' | 'thin' | 'none';
   /* Without an image, the roundel sits on the slab's bottom edge instead. */
   image?: ImageMetadata;
@@ -44,7 +44,11 @@ const reading = measure === 'reading' && !image;
 const gold = slab !== 'none';
 const hasIntro = Astro.slots.has('default');
 
-const TITLE_CLASS = { h1: 'text-h1', h2: 'text-h2' } as const;
+const TITLE_CLASS = {
+  h1: 'text-h1',
+  h2: 'text-h2',
+  listing: 'text-h2 sm:text-h1',
+} as const;
 const fullTitle =
   reading && titleSize === 'h1' ? 'text-reading-h1' : TITLE_CLASS[titleSize];
 /* The plain tier keeps the full scale, or the first `text-h2` below outranks it. */
@@ -144,7 +148,7 @@ const titleClass =
 
       {image && (
         <figure class="hero-photo mt-12 max-w-sm lg:col-span-5 lg:col-start-8 lg:mt-0 lg:max-w-none lg:self-end">
-          <div class="aspect-frame aspect-portrait border-4 border-gold-text shadow-hard-red-4">
+          <div class="aspect-frame aspect-portrait border-4 border-outer-edge shadow-hard-outer-4">
             <Picture
               {...PHOTO_FORMATS}
               src={image}

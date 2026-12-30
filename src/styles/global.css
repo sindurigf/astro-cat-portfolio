@@ -439,6 +439,7 @@
   /* Table rules only (`hairline` utilities). */
   --hairline: 1px;
   --shadow-hard-red-4: 4px 4px 0 var(--color-red);
+  --shadow-hard-outer-4: 4px 4px 0 var(--color-outer-edge);
   --shadow-brick: var(--brick-throw) var(--brick-throw) 0 var(--color-red);
   --shadow-hard-red-object: var(--hard-throw) var(--hard-throw) 0
     var(--color-red);

@@ -30,6 +30,9 @@ interface Swatch {
 const SWATCH: Record<string, Swatch> = {
   background: { paint: 'fill', cls: 'bg-background' },
   surface: { paint: 'fill', cls: 'bg-surface' },
+  'block-gold': { paint: 'fill', cls: 'bg-block-gold' },
+  'block-light': { paint: 'fill', cls: 'bg-block-light' },
+  'block-ink': { paint: 'fill', cls: 'bg-block-ink' },
   border: { paint: 'fill', cls: 'bg-border' },
   'fill-edge': { paint: 'fill', cls: 'bg-fill-edge' },
   'code-edge': { paint: 'fill', cls: 'bg-code-edge' },
@@ -181,6 +184,17 @@ export const roles: Role[] = [
     {
       fg: 'text',
       bg: 'background',
+      kind: 'text',
+    },
+  ),
+  role(
+    'role-blocks',
+    'page openings, cards and closing blocks.',
+    `The gold block is gold ${hexOf('block-gold', 'dark')} in dark mode and blue ${hexOf('block-gold', 'light')} in light mode; the light block is ivory ${hexOf('block-light', 'dark')} in dark mode and near-black ${hexOf('block-light', 'light')} in light mode.`,
+    ['block-gold', 'block-light', 'block-ink'],
+    {
+      fg: 'block-ink',
+      bg: 'block-gold',
       kind: 'text',
     },
   ),

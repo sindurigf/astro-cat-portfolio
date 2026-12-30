@@ -41,9 +41,9 @@ const master = {
 const NATURAL_HEIGHT = 320;
 
 /* Gutter, panel and strip borders and padding; tests/image-size.spec.ts fails on drift. */
-const STRIP_INSET = '7rem';
+const STRIP_INSET = '5.5rem';
 /* From `sm` (40rem) the section and card padding grow. */
-const STRIP_INSET_SM = '10rem';
+const STRIP_INSET_SM = '8.5rem';
 
 const naturalWidth = Math.round(
   NATURAL_HEIGHT * (master.width / master.height),
@@ -80,7 +80,8 @@ const fluidWidths = [
 const hasCaption = Astro.slots.has('default');
 ---
 
-<figure class="min-w-0 bg-background p-2">
+{/* A strip tile keeps room for its focus ring, which the strip would clip. */}
+<figure class:list={['min-w-0', size === 'natural' && 'p-2']}>
   {/* `.aspect-frame` is relative, so the sr-only span cannot escape a scrolled strip. */}
   <a href={full.src} class="aspect-frame block" data-photo={group}>
     {size === 'natural' ? (
@@ -126,7 +127,7 @@ const hasCaption = Astro.slots.has('default');
   </a>
   {/* The photo sets the tile's width; the caption wraps to it. */}
   {hasCaption && (
-    <figcaption class="mt-3 w-0 min-w-full bg-background py-card-tight text-body text-text text-pretty">
+    <figcaption class="mt-3 w-0 min-w-full py-card-tight text-body text-text text-pretty">
       <slot />
     </figcaption>
   )}

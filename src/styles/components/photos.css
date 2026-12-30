@@ -125,7 +125,7 @@
    * ratio-sized widths (PhotoTile.astro) make flex shrink them to one height.
    */
   .photo-pair {
-    @apply flex flex-col gap-4 sm:flex-row sm:items-start;
+    @apply flex flex-col gap-6 sm:flex-row sm:items-start;
   }
 
   .photo-pair > * {
@@ -142,10 +142,18 @@
 
     container-type: inline-size;
 
+    /* Its own edge and a tile's padding hang outside, so the photos start under the label. */
+    margin-inline: calc(-1 * (var(--block-edge) + --spacing(2)));
+
     /* Room for the 8px focus ring (4px outline, 4px offset) at either edge. */
     scroll-padding-inline: --spacing(2);
 
     scrollbar-color: var(--color-border) transparent;
+  }
+
+  /* Mandatory snapping would pull a photo reached by Tab back under the edge, cutting its ring. Not `:focus-visible`: a click would snap the strip under the pointer. */
+  .photo-strip:focus-within {
+    scroll-snap-type: none;
   }
 
   .photo-strip > * {

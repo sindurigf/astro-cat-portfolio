@@ -245,6 +245,8 @@ test.describe('light mode throws and marker squares stand out from the page (SC 
         for (const el of document.querySelectorAll('body *')) {
           const box = el.getBoundingClientRect();
           if (box.width === 0) continue;
+          // A photo frame's page-colored throw blends in on purpose: decoration, SC 1.4.11 exempt.
+          if (el.matches('.shadow-hard-outer-4')) continue;
           const found = hardThrows(el);
           if (found.length === 0) continue;
           const ground = compositeBackground(el.parentElement, box);

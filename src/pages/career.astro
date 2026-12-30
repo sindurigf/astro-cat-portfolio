@@ -106,14 +106,21 @@ const OPEN_SOURCE = [
       'Director of the Library of Ohara, who let me read there as a child.',
   },
 ] as const;
-/* Joined pairs: each pair is its own wall, its second brick climbing from `sm` (the Step). */
-const PAIR_SIZE = 2;
-const OPEN_SOURCE_PAIRS = Array.from(
-  { length: Math.ceil(OPEN_SOURCE.length / PAIR_SIZE) },
-  (_, index) => OPEN_SOURCE.slice(index * PAIR_SIZE, (index + 1) * PAIR_SIZE),
+const BRICKS_PER_ROW = 2;
+/* One wall, two bricks a row from `sm`. */
+const OPEN_SOURCE_WALL = wallClasses(
+  {
+    sm: Array.from(
+      { length: Math.ceil(OPEN_SOURCE.length / BRICKS_PER_ROW) },
+      (_, row) =>
+        [...OPEN_SOURCE.keys()].slice(
+          row * BRICKS_PER_ROW,
+          (row + 1) * BRICKS_PER_ROW,
+        ),
+    ),
+  },
+  OPEN_SOURCE.length,
 );
-const pairWall = (count: number) =>
-  wallClasses({ sm: [[...Array(count).keys()]] }, count);
 const closeRow = await closeRowLinks({
   href: '/about/',
   label: 'Read About Me',
@@ -154,22 +161,16 @@ const closeRow = await closeRowLinks({
     </p>
   </PageHero>
 
-  <Section title="Summary" panel>
-    <div class="lg:grid lg:grid-cols-12 lg:gap-grid">
-      <div class="lg:col-span-7">
-        <p class="lead mt-0 mb-paragraph max-w-none lg:mb-0">
-          I am the archaeologist of the Straw Hat Pirates. I read the
-          Poneglyphs, stones carved in a script that few people alive can read,
-          and I study the Void Century, the hundred years the World Government
-          forbids anyone to research.
-        </p>
-      </div>
-      <div class="lg:col-span-5">
-        <p class="max-w-measure text-body text-text text-pretty">
-          I started young: I passed the archaeology exam at eight, on Ohara.
-        </p>
-      </div>
-    </div>
+  <Section title="Summary" panel split>
+    <p class="lead mt-0 mb-paragraph">
+      I am the archaeologist of the Straw Hat Pirates. I read the Poneglyphs,
+      stones carved in a script that few people alive can read, and I study the
+      Void Century, the hundred years the World Government forbids anyone to
+      research.
+    </p>
+    <p class="max-w-measure text-body text-text text-pretty">
+      I started young: I passed the archaeology exam at eight, on Ohara.
+    </p>
   </Section>
 
   <Section title="Work Experience" brick>
@@ -254,27 +255,22 @@ const closeRow = await closeRowLinks({
   </Section>
 
   <Section title="Open Source" surface="gold" class="gold-column">
-    <div class="grid gap-grid lg:grid-cols-12 lg:items-start">
-      <p class="lead mt-0 lg:col-span-5">
+    <div class="grid gap-grid">
+      <p class="lead mt-0 max-w-4xl">
         The scholars of Ohara studied history together, and lost everything for
         it. I still believe history belongs to everyone.
       </p>
-      <div class="grid gap-grid lg:col-span-7">
-        {OPEN_SOURCE_PAIRS.map((pair) => {
-          const wall = pairWall(pair.length);
-          return (
-            <dl class:list={['card-block grid sm:grid-cols-2', wall.wall]}>
-              {pair.map((item, index) => (
-                <div class:list={['card', wall.bricks[index]]}>
-                  {/* `text-gold` and `text-text` fail SC 1.4.3 on this ground. */}
-                  <dt class="label text-gold-muted">{item.award}</dt>
-                  <dd class="mt-4 text-body text-pretty">{item.detail}</dd>
-                </div>
-              ))}
-            </dl>
-          );
-        })}
-      </div>
+      <dl
+        class:list={['card-block grid sm:grid-cols-2', OPEN_SOURCE_WALL.wall]}
+      >
+        {OPEN_SOURCE.map((item, index) => (
+          <div class:list={['card', OPEN_SOURCE_WALL.bricks[index]]}>
+            {/* `text-gold` and `text-text` fail SC 1.4.3 on this ground. */}
+            <dt class="label text-gold-muted">{item.award}</dt>
+            <dd class="mt-4 text-body text-pretty">{item.detail}</dd>
+          </div>
+        ))}
+      </dl>
     </div>
   </Section>
 

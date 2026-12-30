@@ -60,6 +60,7 @@
       .surface-gold .card-block > *,
       .card-solid,
       .post-contents,
+      .brand-menu-narrow > summary,
       .plain-slab:not(.plain-slab-gold),
       .card-block > :nth-child(even)
     ):not(.mode-dark *, .surface-gold, .card-ground) {
