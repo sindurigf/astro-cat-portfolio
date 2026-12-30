@@ -6,9 +6,10 @@
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import { join, extname, normalize } from 'node:path';
+import { CLIENT_DIR } from './build-output.mjs';
 import { MIME as TYPES } from './mime-types.mjs';
 
-const ROOT = 'dist/client';
+const ROOT = CLIENT_DIR;
 const DEFAULT_PORT = 4321;
 const PORT_MIN = 1;
 const PORT_MAX = 65_535;
@@ -49,7 +50,7 @@ const resolve = async (path, search) => {
   }
   if (index) return { status: 200, type: HTML, file: index };
 
-  /* `not_found_handling: "404-page"` in wrangler.jsonc. */
+  /* `notFoundHandling: '404-page'` in cloudflare.config.ts. */
   return {
     status: 404,
     type: HTML,

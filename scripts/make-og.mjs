@@ -12,6 +12,7 @@
 import { readFileSync, readdirSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 import { chromium } from '@playwright/test';
+import { CLIENT_DIR } from './build-output.mjs';
 import { cssColorToken } from '../src/lib/css-token.ts';
 import {
   MARK_SHADOW_OFFSET as SHADOW_OFFSET,
@@ -32,7 +33,7 @@ import {
 import { SITE_CONFIG } from '../src/site.config.ts';
 
 const SITE_CARD = 'public/images/og-default.png';
-const DIST = 'dist/client';
+const DIST = CLIENT_DIR;
 const FONT =
   'node_modules/@fontsource-variable/lexend/files/lexend-latin-wght-normal.woff2';
 const JPEG_QUALITY = 85;

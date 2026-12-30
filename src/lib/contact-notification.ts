@@ -10,7 +10,7 @@ import { SITE_NAME } from './site';
 import { SITE_CONFIG } from '../site.config';
 
 /*
- * Must match `allowed_sender_addresses` in wrangler.jsonc, which rejects any
+ * Must match `allowedSenderAddresses` in cloudflare.config.ts, which rejects any
  * other sender. tests/contact.spec.ts reads both.
  */
 export const NOTIFICATION_SENDER = {

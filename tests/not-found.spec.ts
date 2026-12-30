@@ -4,20 +4,16 @@ import { expect, test } from './test';
 import { itemAt } from '../src/lib/defined';
 import { DIST_DIR } from './routes';
 import { NODE } from './tags';
-import { wranglerConfig } from './source';
+import { workerSettings } from './source';
 
 /**
  * Workers serves `404.html` with a 404 only when the file exists and
- * `wrangler.jsonc` sets `not_found_handling`. The local server 404s regardless,
+ * `cloudflare.config.ts` sets `notFoundHandling`. The local server 404s regardless,
  * so the body proves the page is wired; `npm run check:live` covers production.
  */
 
 const NOT_FOUND_HEADING = /this page is gone/i;
 const WORKERS_NOT_FOUND_HANDLING = '404-page';
-
-interface WranglerConfig {
-  assets?: { not_found_handling?: string };
-}
 
 /** Random, so no future page can accidentally start answering on this path. */
 const unknownPaths = (): string[] => [
@@ -35,10 +31,10 @@ test.describe('unknown paths return 404', () => {
     ).toBe(true);
   });
 
-  test('wrangler.jsonc tells Workers to serve 404.html', NODE, () => {
+  test('cloudflare.config.ts tells Workers to serve 404.html', NODE, () => {
     expect(
-      wranglerConfig<WranglerConfig>().assets?.not_found_handling,
-      `wrangler.jsonc must set assets.not_found_handling to "${WORKERS_NOT_FOUND_HANDLING}".`,
+      workerSettings().assets.notFoundHandling,
+      `cloudflare.config.ts must set assets.notFoundHandling to "${WORKERS_NOT_FOUND_HANDLING}".`,
     ).toBe(WORKERS_NOT_FOUND_HANDLING);
   });
 
@@ -57,7 +53,7 @@ test.describe('unknown paths return 404', () => {
 
       await expect(
         page.getByRole('heading', { level: 1 }),
-        `the 404 response came from the host's fallback, not dist/404.html.`,
+        `the 404 response came from the host's fallback, not the built 404.html.`,
       ).toHaveText(NOT_FOUND_HEADING);
     });
   }

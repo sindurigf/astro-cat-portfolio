@@ -6,13 +6,14 @@
 import { fileURLToPath } from 'node:url';
 import { readFile } from 'node:fs/promises';
 import { join, relative } from 'node:path';
+import { CLIENT_DIR } from './build-output.mjs';
 import { assertBuildCurrent } from './build-fingerprint.mjs';
 import { filesUnder } from './files-under.mjs';
 import { CLASS_HOOKS as HOOKS } from './check-allow-lists.mjs';
 
 const ROOT =
   process.env.CHECK_ROOT ?? fileURLToPath(new URL('..', import.meta.url));
-const DIST = join(ROOT, 'dist/client');
+const DIST = join(ROOT, CLIENT_DIR);
 const SRC = join(ROOT, 'src');
 const SOURCE_EXTENSIONS = ['.astro', '.vue', '.ts', '.md', '.mjs'];
 

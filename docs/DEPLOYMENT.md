@@ -1,7 +1,7 @@
 # Deployment
 
 The site deploys to Cloudflare Workers with static assets, built from
-[`wrangler.jsonc`](../wrangler.jsonc). Nothing in CI deploys: connect the
+[`cloudflare.config.ts`](../cloudflare.config.ts). Nothing in CI deploys: connect the
 repository to Workers Builds, or run `npm run deploy` yourself.
 
 ## Before the first deploy
@@ -14,14 +14,14 @@ repository to Workers Builds, or run `npm run deploy` yourself.
    On a real `site.url` the build fails and the live check exits 2 while
    `ACCESSIBILITY.md` section 1 still names the template's maintainer in its
    owner or reporting rows.
-2. Replace the placeholders in `wrangler.jsonc`:
+2. Replace the placeholders in `cloudflare.config.ts`:
    - `name`: the Worker's name, which must match the dashboard's.
-   - `routes`: your domain, as a custom domain.
-   - `d1_databases`: `database_name` ([D1](#d1)). There is no
-     `database_id` to fill in.
-   - `send_email`: the sender, equal to `contact.notificationSender`.
-   - `ratelimits`: `namespace_id` ([rate limit](#rate-limit)).
-3. Log in with `npx wrangler login`, or set `CLOUDFLARE_API_TOKEN` and
+   - `domains`: your domain.
+   - `MESSAGES_DB`: the database's `name` ([D1](#d1)). There is no production
+     `id` to fill in; `LOCAL_DATABASE_ID` is for local builds and stays.
+   - `CONTACT_MAILER`: the sender, equal to `contact.notificationSender`.
+   - `CONTACT_RATE_LIMIT`: `namespace` ([rate limit](#rate-limit)).
+3. Log in with `npx cf auth login`, or set `CLOUDFLARE_API_TOKEN` and
    `CLOUDFLARE_ACCOUNT_ID`. The account never goes in a file.
 
 | Workers Builds setting | Value                    |
@@ -40,26 +40,44 @@ To check the configuration without deploying:
 npm run build && npm run deploy -- --dry-run
 ```
 
-- Custom domains belong in `wrangler.jsonc`: a deploy replaces the Worker's
-  routes, removing dashboard-only domains.
+- Custom domains belong in `cloudflare.config.ts`. A deploy removes domains set
+  only in the dashboard, or [stops](#when-a-deploy-stops).
 - Published PDFs are kept out of search: `/*.pdf` in `public/_headers` sends
   `X-Robots-Tag: noindex`, so the page that links a PDF is the search result.
   To have them indexed, delete that rule and the two tests that assert it
   (`tests/headers-rules.spec.ts`, `tests/served-types.spec.ts`).
 - Preview deployments run on workers.dev, outside the zone, so zone features
   (e.g. JavaScript Detections) only show on production.
-- `preview_urls` is set in `wrangler.jsonc`; a dashboard toggle is reset by the
-  next deploy.
+- `previewUrls` is set in `cloudflare.config.ts`. A deploy resets the dashboard
+  toggle, or [stops](#when-a-deploy-stops).
 
 ### Previews
 
-- `npm run deploy:preview` uploads the last build as a
+- `npm run deploy:preview` builds again and uploads a
   [Worker Preview](https://developers.cloudflare.com/workers/previews/) named
   after the branch. Production does not change.
+- `CLOUDFLARE_PREVIEW_BUILD=true` marks that build as a preview. Cloudflare does
+  not document it: it is what `cf` sets for its own build, which skips
+  `prebuild` and `--force`. `cf previews deploy --prebuilt` refuses a build
+  without the mark.
 - A preview is public to anyone with the URL and gets no database, mail, rate
   limit or secret, so its contact form cannot store or send a message.
-- Keep it that way: add none of them to a `previews` block in `wrangler.jsonc`,
-  nor in the dashboard under Settings, Previews Base.
+- Keep it that way: `tests/preview-settings.spec.ts` checks
+  `cloudflare.config.ts`, and nothing checks Settings, Previews Base in the
+  dashboard.
+
+### When a deploy stops
+
+- `cf` compares the file with the live Worker when Cloudflare records the last
+  change as made in the dashboard, and asks before undoing anything. For a last
+  change made through the API it always asks.
+- Workers Builds has no terminal to ask in, so the build fails before the
+  upload and the old version stays live.
+- A database declared by `name` always counts as a difference, so a dashboard
+  change stops the next build even when every setting matches the file.
+- To continue, copy the change into `cloudflare.config.ts`, then run
+  `npm run build && npm run deploy` in a terminal, read the difference and
+  confirm.
 
 ## After a deploy
 
@@ -86,8 +104,8 @@ npm run build && npm run deploy -- --dry-run
 ## Run a demo
 
 A second Worker built from the same source, kept out of search:
-`env.demo` in `wrangler.jsonc`. Its hostname is not in the repository:
-`npm run deploy:demo` attaches the hostname of `SITE_URL`, on every deploy.
+the `demo` mode in `cloudflare.config.ts`. Its domain is not in the repository:
+the build takes it from the hostname of `SITE_URL`.
 
 | Build variable     | Effect                                                                        |
 | ------------------ | ----------------------------------------------------------------------------- |
@@ -102,7 +120,7 @@ build.
 
 | Workers Builds setting | Value                         |
 | ---------------------- | ----------------------------- |
-| Worker name            | `name` in `env.demo`          |
+| Worker name            | `name` in the `demo` mode     |
 | Build command          | `npm run build:demo`          |
 | Deploy command         | `npm run deploy:demo`         |
 | Preview command        | `npm run deploy:demo:preview` |
@@ -113,14 +131,11 @@ export SITE_URL=https://demo.example.com CONTACT_FORM=none NOINDEX=1 \
 npm run build:demo && npm run deploy:demo -- --dry-run
 ```
 
-- `build:demo` sets `CLOUDFLARE_ENV=demo`, which is read at build time. After a
-  plain `npm run build`, `deploy:demo` deploys the production configuration and
-  bindings.
-- `deploy:demo` stops when `SITE_URL` is missing. Workers Builds passes build
-  variables to the deploy command too.
-- `env.demo` has no D1, email or rate limit bindings, so it needs
-  `CONTACT_FORM=none`. Wrangler warns that the bindings are not inherited:
-  intended.
+- `build:demo` builds with `--mode demo`, and stops when `SITE_URL` is missing.
+  A deploy uses the settings of its build: `deploy:demo` refuses a plain
+  `npm run build`.
+- The `demo` mode has no D1, email or rate limit bindings, so it needs
+  `CONTACT_FORM=none`.
 - `SECURITY_CONTACT` takes the place of `person.email` in `security.txt`
   only. Without it, and while `person.email` is on an example host, no
   `security.txt` is built. Its value stays in the build variables, not in the
@@ -144,14 +159,15 @@ npm run build:demo && npm run deploy:demo -- --dry-run
 
 - With `none`, `/contact` shows the email address, `/contact/send/` answers
   404, the daily job does nothing, and `/privacy`, `security.txt` and
-  `llms.txt` stop mentioning the form. Also delete the `d1_databases` and
-  `send_email` blocks from `wrangler.jsonc`, so the deploy needs no database.
+  `llms.txt` stop mentioning the form. Also delete `MESSAGES_DB` and
+  `CONTACT_MAILER` from `cloudflare.config.ts`, so the deploy needs no
+  database.
 - A hosted service changes the CSP's `form-action`:
   [ARCHITECTURE.md](../ARCHITECTURE.md#the-csp).
 
 ## Bindings
 
-The Worker's bindings, declared in [`wrangler.jsonc`](../wrangler.jsonc)
+The Worker's bindings, declared in [`cloudflare.config.ts`](../cloudflare.config.ts)
 except `ASSETS`, which the Astro adapter adds, and the secret
 ([pipeline](../ARCHITECTURE.md#the-contact-endpoint)).
 
@@ -165,27 +181,29 @@ except `ASSETS`, which the Astro adapter adds, and the secret
 
 ## D1
 
-`wrangler.jsonc` names the database but carries no `database_id`. On
-`wrangler deploy`, wrangler looks the database up by `database_name` and, if
-none exists, creates it (automatic resource provisioning, wrangler 4.45.0 and
-later) and writes the id back into `wrangler.jsonc`.
+`cloudflare.config.ts` names the production database but carries no `id`. On a
+deploy, `cf` looks the database up by `name` and, if none exists, creates it
+with the `jurisdiction` in the file.
 
-A database created that way has no jurisdiction, but `/privacy` says messages
-are stored in the EU. So create it yourself first, in the EU, under the name in
-`wrangler.jsonc`; the jurisdiction is fixed at creation:
+`/privacy` says messages are stored in the EU, and the jurisdiction is fixed at
+creation. Create the database yourself first, so you can check it before a
+message is stored:
 
 ```sh
-npx wrangler d1 create <database_name> --jurisdiction eu
+npx cf d1 create --name <name> --jurisdiction eu
 ```
 
-Deploy, then apply the schema. The migration commands resolve the database by
-its name when `database_id` is absent:
+Deploy, then apply the schema. `cf` takes the database's ID, not its name;
+`npx cf d1 list` shows it:
 
 ```sh
 npm run deploy
-npx wrangler d1 migrations apply MESSAGES_DB --remote
+npx cf d1 migrations apply <database-id>
 ```
 
+- **`cf d1` commands act on the live database unless given `--local`.**
+- A deploy stops when the database exists outside the EU. A jurisdiction cannot
+  be changed: create an EU database under a new `name` and copy the messages.
 - Until the migrations run, the deployed form answers 503: the table it writes
   to does not exist yet.
 - Run the migrations command before deploying any commit that adds a file to
@@ -193,15 +211,14 @@ npx wrangler d1 migrations apply MESSAGES_DB --remote
 - A daily cron deletes messages older than the retention `/privacy` states,
   then resends any notification email that failed. `npm run check:live` counts
   messages still waiting.
-- Local builds and `test:worker` use a local D1 and need neither the id nor an
-  account.
+- Local builds and `test:worker` use a local D1 and need no account.
 
 ## Rate limit
 
-`CONTACT_RATE_LIMIT` in `wrangler.jsonc` limits form submissions per sender
+`CONTACT_RATE_LIMIT` in `cloudflare.config.ts` limits form submissions per sender
 (5 per 60 seconds). Details: [ARCHITECTURE.md](../ARCHITECTURE.md#the-contact-forms-honeypot).
 
-- `namespace_id` is a string holding a positive integer that identifies the
+- `namespace` is a string holding a positive integer that identifies the
   namespace within your Cloudflare account. Bindings that share one, across
   Workers too, share their counters.
 - Keep the shipped `1001` unless another binding in the account already uses
@@ -217,8 +234,10 @@ Needs Email Routing on the zone, your inbox verified as a destination, and that
 address as a runtime secret:
 
 ```sh
-npx wrangler secret put CONTACT_NOTIFY_TO
+npx cf workers secrets update CONTACT_NOTIFY_TO --worker <name> --type secret_text
 ```
+
+`cf` asks for the address, which keeps it out of the shell history.
 
 In the dashboard it goes under the Worker's Settings > Variables and Secrets,
 not Build (the runtime never sees Build). Without it, messages are still stored,
@@ -306,7 +325,7 @@ Dashboard settings that change what ships without a file change.
 
 - CI (`.github/workflows/a11y.yml`) needs no secrets and no Cloudflare
   account: it builds, checks and tests locally, with D1 and the rate limiter
-  simulated by wrangler.
+  simulated by Miniflare.
 - CI reports one status, `Required checks`, which passes only when every job
   passes. A branch ruleset requires a status by its job `name`, so requiring
   this one covers every job, the test shards included. Rename it in the

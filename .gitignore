@@ -19,7 +19,8 @@ npm-debug.log*
 .env.*
 !.env.example
 
-# cloudflare: every .dev.vars.<env> holds secrets, as wrangler's own template ignores
+# cloudflare: build output and local state; every .dev.vars.<env> holds secrets
+.cloudflare/
 .wrangler/
 .dev.vars*
 !.dev.vars.example

@@ -18,14 +18,14 @@ import { CONTACT_PATH } from '../src/lib/paths';
 import { retentionCutoff } from '../src/lib/contact-retention';
 import { RESEND_AFTER_MS } from '../src/lib/contact-resend';
 import { NOTIFY_TO } from '../playwright.worker.config';
+import { LOCAL_DATABASE_ID } from '../cloudflare.config';
 import { request as httpRequest } from 'node:http';
 import { headersFor, parseHeadersFile } from './policy-server';
 import type { APIResponse } from '@playwright/test';
 
 import { DAY_MS } from '../src/lib/time';
-import { wranglerConfig } from './source';
-import { getPlatformProxy } from 'wrangler';
-import type { D1Database } from '../src/lib/contact-env';
+import { workerSettings } from './source';
+import { TEST_WORKER_PORT } from './ports';
 import { timedScan } from './axe';
 import { obscuredReport, readObscured } from './obscured';
 import { settleFocusScroll, tabWalk } from './tab-walk';
@@ -42,10 +42,11 @@ import { WITHOUT_CONTACT_FORM, WITH_CONTACT_FORM } from './feature-tags';
 const ENDPOINT = '/contact/send/';
 
 /* The local send_email simulator writes each text body here, one directory per run. */
-const EMAIL_TEXT_ROOT = '.wrangler/tmp/email';
+const EMAIL_TEXT_ROOT = '.cloudflare/tmp/email';
 
-/* Local only: wrangler and astro preview expose the cron handler here. */
-const SCHEDULED_HANDLER = '/cdn-cgi/handler/scheduled';
+/* Local only: https://developers.cloudflare.com/workers/local-development/local-explorer/#api */
+const SCHEDULED_HANDLER = '/cdn-cgi/local/scheduled';
+const LOCAL_D1 = `http://localhost:${TEST_WORKER_PORT}/cdn-cgi/local/explorer/api/d1/database/${LOCAL_DATABASE_ID}/raw`;
 
 const POLL = { intervals: [250], timeout: 5_000 };
 
@@ -64,33 +65,22 @@ const capturedEmailTexts = (): string[] =>
 const emailWith = (token: string): string | undefined =>
   capturedEmailTexts().find((text) => text.includes(token));
 
-/*
- * One wrangler platform proxy per worker, on the persisted state the preview
- * server uses: `wrangler d1 execute` would start a whole CLI process per query.
- */
-let platform:
-  ReturnType<typeof getPlatformProxy<{ MESSAGES_DB: D1Database }>> | undefined;
-
+/** The rows of one statement, run in the preview server's own local D1. */
 const localD1 = async (sql: string): Promise<string> => {
-  platform ??= getPlatformProxy<{ MESSAGES_DB: D1Database }>();
-  const { results } = await (await platform).env.MESSAGES_DB.prepare(sql).all();
-  return JSON.stringify([{ results }]);
+  const response = await fetch(LOCAL_D1, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ sql }),
+  });
+  const answer = await response.text();
+  if (!response.ok) throw new Error(`local D1 refused ${sql}: ${answer}`);
+  const { result } = JSON.parse(answer) as {
+    result: { results: { rows: unknown[][] } }[];
+  };
+  return JSON.stringify(result.flatMap(({ results }) => results.rows));
 };
 
-test.afterAll(async () => {
-  await (await platform)?.dispose();
-});
-
-interface WranglerConfig {
-  send_email?: { name: string; allowed_sender_addresses?: string[] }[];
-  triggers?: { crons?: string[] };
-  ratelimits?: {
-    name: string;
-    simple?: { limit: number; period: number };
-  }[];
-}
-
-/* Well past the wrangler.jsonc limit, so the assertion is not on the boundary. */
+/* Well past the cloudflare.config.ts limit, so the assertion is not on the boundary. */
 const RATE_LIMIT_ATTEMPTS = 12;
 
 /* The limit /privacy and the not-sent message state; "about" because Cloudflare's binding is approximate. */
@@ -215,7 +205,7 @@ const expectSiteHeaders = (response: APIResponse, what: string): void => {
  * Browser headers `request.post` omits. `Origin` and `Sec-Fetch-Site`: Astro's CSRF check
  * reads Fetch Metadata first and the Origin header when it is absent.
  * `Sec-Fetch-Mode: navigate`: Cloudflare answers navigations from the asset layer
- * (405) unless `run_worker_first` is set. `CF-Connecting-IP`: one rate limit per request.
+ * (405) unless `runWorkerFirst` is set. `CF-Connecting-IP`: one rate limit per request.
  */
 let requestCount = 0;
 const sameOrigin = (baseURL: string) => ({
@@ -267,8 +257,8 @@ test.describe('the contact endpoint', WITH_CONTACT_FORM, () => {
     if (stranded) {
       throw new Error(
         `Local D1 still holds ${MESSAGES_ASIDE}, left by an interrupted 503 ` +
-          'test. Restore it with: npx wrangler d1 execute MESSAGES_DB --local ' +
-          `--command "DROP TABLE messages; ALTER TABLE ${MESSAGES_ASIDE} RENAME TO messages"`,
+          'test. Restore it with: npx cf d1 raw ' +
+          `${LOCAL_DATABASE_ID} --local --sql "DROP TABLE IF EXISTS messages; ALTER TABLE ${MESSAGES_ASIDE} RENAME TO messages"`,
       );
     }
     /* A run stores about twenty messages; kept, they trip HOURLY_NOTIFY_LIMIT on a rerun within the hour. */
@@ -313,9 +303,11 @@ test.describe('the contact endpoint', WITH_CONTACT_FORM, () => {
       expect(response.headers()['location']).toBeUndefined();
       expectSiteHeaders(response, 'cross-origin refusal');
       expect(
-        await localD1(`SELECT id FROM messages WHERE body = '${marker}'`),
+        JSON.parse(
+          await localD1(`SELECT id FROM messages WHERE body = '${marker}'`),
+        ),
         'a refused post was stored',
-      ).not.toContain('"id"');
+      ).toEqual([]);
     });
   }
 
@@ -577,7 +569,7 @@ test.describe('the contact endpoint', WITH_CONTACT_FORM, () => {
         'AND notified_at IS NULL',
     );
     expect(
-      JSON.parse(unmarked)[0].results,
+      JSON.parse(unmarked),
       'the notification went out but the row was not marked, so the daily ' +
         'resend would email it a second time.',
     ).toEqual([]);
@@ -675,26 +667,20 @@ test.describe('the contact endpoint', WITH_CONTACT_FORM, () => {
     ).toBe(`Contact form: ${joined}`);
   });
 
-  test('the notification sender is the one wrangler.jsonc allows', () => {
-    const binding = wranglerConfig<WranglerConfig>().send_email?.find(
-      (entry) => entry.name === 'CONTACT_MAILER',
-    );
-
+  test('the notification sender is the one cloudflare.config.ts allows', () => {
     expect(
-      binding?.allowed_sender_addresses,
-      'the send_email binding rejects any sender it does not list.',
+      workerSettings().env.CONTACT_MAILER?.allowedSenderAddresses,
+      'the mailer binding rejects any sender it does not list.',
     ).toEqual([NOTIFICATION_SENDER.email]);
   });
 
   /* `isRateLimited` fails open without the binding, so only this catches its removal. */
-  test('wrangler.jsonc still declares the rate limit /privacy promises', () => {
-    const binding = wranglerConfig<WranglerConfig>().ratelimits?.find(
-      (entry) => entry.name === RATE_LIMIT_BINDING,
-    );
+  test('cloudflare.config.ts still declares the rate limit /privacy promises', () => {
+    const binding = workerSettings().env[RATE_LIMIT_BINDING];
 
     expect(
       binding,
-      `no ${RATE_LIMIT_BINDING} binding in wrangler.jsonc.`,
+      `no ${RATE_LIMIT_BINDING} binding in cloudflare.config.ts.`,
     ).toBeDefined();
     expect(
       binding?.simple,
@@ -705,7 +691,9 @@ test.describe('the contact endpoint', WITH_CONTACT_FORM, () => {
     });
   });
 
-  test('/privacy states the wrangler.jsonc rate limit', async ({ request }) => {
+  test('/privacy states the cloudflare.config.ts rate limit', async ({
+    request,
+  }) => {
     const privacy = await request.get('/privacy/');
 
     expect(privacy.status()).toBe(200);
@@ -864,8 +852,8 @@ test.describe('the contact endpoint', WITH_CONTACT_FORM, () => {
     request,
   }) => {
     expect(
-      wranglerConfig<WranglerConfig>().triggers?.crons?.length,
-      `no cron trigger in wrangler.jsonc for the ${RETENTION_DAYS}-day retention sweep.`,
+      workerSettings().triggers.length,
+      `no cron trigger in cloudflare.config.ts for the ${RETENTION_DAYS}-day retention sweep.`,
     ).toBeGreaterThan(0);
 
     const now = Date.now();

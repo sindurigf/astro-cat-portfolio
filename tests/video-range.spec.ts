@@ -2,7 +2,8 @@ import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { expect, test } from './test';
 import { VIDEO_FIXTURE_NAME } from '../playwright.worker.config';
-import { wranglerConfig } from './source';
+import { SERVER_DIR } from '../scripts/build-output.mjs';
+import { workerSettings } from './source';
 import {
   UNSATISFIABLE,
   WHOLE_FILE,
@@ -191,7 +192,7 @@ test.describe('the Worker serves /videos/* with byte ranges', () => {
 
   test('the build records every video at its size on disk', () => {
     // A stale __VIDEO_SIZES__ entry would cut a ranged video short or 416 it.
-    const entry = readFileSync('dist/server/entry.mjs', 'utf8');
+    const entry = readFileSync(join(SERVER_DIR, 'entry.mjs'), 'utf8');
     const videos: (readonly [name: string, path: string])[] = [
       [VIDEO_FIXTURE_NAME, FIXTURE_PATH],
       ...(existsSync(VIDEO_DIR)
@@ -286,11 +287,8 @@ test.describe('video routing', () => {
     expect(at('/blog/videos/')).toBe(false);
   });
 
-  test('wrangler.jsonc runs the Worker first for the video path', () => {
-    const config = wranglerConfig<{
-      assets?: { run_worker_first?: string[] };
-    }>();
-    expect(config.assets?.run_worker_first ?? []).toContain(
+  test('cloudflare.config.ts runs the Worker first for the video path', () => {
+    expect(workerSettings().assets.runWorkerFirst).toContain(
       `${VIDEO_PATH_PREFIX}*`,
     );
   });

@@ -1,4 +1,5 @@
 import { readdirSync } from 'node:fs';
+import { CLIENT_DIR } from '../scripts/build-output.mjs';
 import { test, expect } from './test';
 import { PUBLISHED_POST_ROUTES } from './routes';
 import { SITE_FEED_PATH } from '../src/lib/paths';
@@ -12,7 +13,6 @@ const RULES_TYPE = 'application/speculationrules+json';
 const [POST] = PUBLISHED_POST_ROUTES;
 
 const PUBLIC_DIR = 'public';
-const CLIENT_DIR = 'dist/client';
 const PAGE = 'index.html';
 const MOVED_PERMANENTLY = 301;
 

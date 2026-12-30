@@ -9,6 +9,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
+import { CLIENT_DIR } from './build-output.mjs';
 import { assertBuildCurrent } from './build-fingerprint.mjs';
 import { hashesFor, inlineBlocks } from './csp-hashes.mjs';
 
@@ -18,7 +19,7 @@ const HEADERS = join(ROOT, 'public/_headers');
 const HASH = /'sha256-[A-Za-z0-9+/=]+'/g;
 
 await assertBuildCurrent('CSP');
-const { scripts, styles } = inlineBlocks(join(ROOT, 'dist/client'));
+const { scripts, styles } = inlineBlocks(join(ROOT, CLIENT_DIR));
 const wanted = {
   'script-src': hashesFor(scripts),
   'style-src': hashesFor(styles),

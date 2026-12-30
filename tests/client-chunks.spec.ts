@@ -31,7 +31,7 @@ test.describe('client chunks', NODE, () => {
       chunks
         .filter(({ source }) => source.startsWith('globalThis.process'))
         .map(({ file }) => file),
-      'chunks open with the server `process` shim: check the client banner override in astro.config.mjs',
+      'chunks open with the server `process` shim: the adapter adds its banner to browser code again',
     ).toEqual([]);
   });
 

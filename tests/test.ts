@@ -4,7 +4,7 @@ import { addCoverageReport } from 'monocart-reporter';
 /*
  * Specs import `test` from here so `npm run test:coverage` (COVERAGE=1) can
  * collect V8 coverage, Chromium only. Otherwise plain `test`: the auto fixture
- * would create a page even for tests that only read dist/.
+ * would create a page even for tests that only read the build.
  */
 export {
   expect,

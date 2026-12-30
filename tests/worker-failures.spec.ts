@@ -1,6 +1,8 @@
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
-import { createTestHarness, type TestHarness } from 'wrangler';
+import { cpSync, readFileSync, writeFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { createTestServer, type TestServer } from '@cloudflare/test-server';
+import { bindings } from 'cf/config';
+import { BUILD_DIR, CLIENT_DIR, WORKER_DIR } from '../scripts/build-output.mjs';
 import { expect, test } from './test';
 import { NOTIFY_TO } from '../playwright.worker.config';
 import { RESEND_AFTER_MS } from '../src/lib/contact-resend';
@@ -14,93 +16,75 @@ import { CONTACT_FORM_ON } from '../src/lib/contact';
  * fail and a binding can be missing; the preview server always has them all.
  */
 
-const SERVER_DIR = 'dist/server';
+const WORKER_CONFIG = join(WORKER_DIR, 'worker.config.json');
 
-interface BuiltConfig {
-  name: string;
-  main: string;
-  compatibility_date: string;
-  compatibility_flags: string[];
-  rules: { type: string; globs: string[] }[];
-  no_bundle: boolean;
-  triggers: { crons: string[] };
-  d1_databases: {
-    binding: string;
-    database_name: string;
-    database_id: string;
-    migrations_dir: string;
-  }[];
-  send_email: { name: string; allowed_sender_addresses?: string[] }[];
+interface WorkerConfig {
+  assets?: unknown;
+  triggers: { schedule: string }[];
+  env: Record<string, unknown>;
 }
 
-const built = (): BuiltConfig =>
-  JSON.parse(readFileSync(join(SERVER_DIR, 'wrangler.json'), 'utf8'));
+const readConfig = (path: string): WorkerConfig =>
+  JSON.parse(readFileSync(path, 'utf8'));
 
-/** The built Worker with no bindings; the adapter's ASSETS comes from `assets`, left out. */
-const bare = (config: BuiltConfig) => ({
-  name: config.name,
-  main: config.main,
-  compatibility_date: config.compatibility_date,
-  compatibility_flags: config.compatibility_flags,
-  rules: config.rules,
-  no_bundle: config.no_bundle,
-});
-
-/* Each harness keeps D1 in memory; a test id keeps it apart from the preview server's. */
-const TEST_DATABASE_ID = 'worker-failures';
-
-const withDatabase = (config: BuiltConfig) =>
-  config.d1_databases.map((database) => ({
-    ...database,
-    database_id: TEST_DATABASE_ID,
-  }));
-
-const withMailer = (config: BuiltConfig) => ({
-  send_email: config.send_email,
-  vars: { CONTACT_NOTIFY_TO: NOTIFY_TO },
-});
+/**
+ * A copy of the build whose Worker lacks `missing`: the test server replaces a
+ * declared binding but cannot remove one. Served files stay behind.
+ */
+const buildWithout = (...missing: string[]): string => {
+  const projectDir = test.info().outputPath('project');
+  cpSync(BUILD_DIR, join(projectDir, BUILD_DIR), {
+    recursive: true,
+    filter: (source) => resolve(source) !== resolve(CLIENT_DIR),
+  });
+  const path = join(projectDir, WORKER_CONFIG);
+  const { assets: _, ...config } = readConfig(path);
+  const env = Object.fromEntries(
+    Object.entries(config.env).filter(([name]) => !missing.includes(name)),
+  );
+  writeFileSync(path, JSON.stringify({ ...config, env }));
+  return projectDir;
+};
 
 const SWEEP_BLOCKED = 'sweep blocked';
 
 /* With `contact.form: 'none'` the cron job returns at once, needing no database. */
 const formOnOrOff = <T>(on: T, off: T): T => (CONTACT_FORM_ON ? on : off);
 
-const harnesses: TestHarness[] = [];
+const servers: TestServer[] = [];
 
-const start = async (config: object): Promise<TestHarness> => {
-  const server = createTestHarness({
-    root: SERVER_DIR,
-    workers: [{ config }],
+const start = async (projectDir: string): Promise<TestServer> => {
+  const server = createTestServer({
+    workers: [
+      {
+        projectDir,
+        envOverrides: { CONTACT_NOTIFY_TO: bindings.text(NOTIFY_TO) },
+      },
+    ],
   });
-  harnesses.push(server);
+  servers.push(server);
   await server.listen();
   return server;
 };
 
 test.afterEach(async () => {
-  await Promise.all(harnesses.splice(0).map((server) => server.close()));
+  await Promise.all(servers.splice(0).map((server) => server.close()));
 });
 
-const runCron = (server: TestHarness, config: BuiltConfig) => {
-  const cron = config.triggers.crons[0];
-  if (!cron) throw new Error('wrangler.jsonc declares no cron trigger.');
+const runCron = (server: TestServer) => {
+  const cron = readConfig(WORKER_CONFIG).triggers[0]?.schedule;
+  if (!cron) throw new Error('cloudflare.config.ts declares no cron trigger.');
   return server.getWorker().scheduled({ cron });
 };
 
-const messages = (server: TestHarness) =>
-  server.getWorker<{ MESSAGES_DB: D1Database }>().getEnv();
-
 test.describe('the scheduled job when the sweep fails', () => {
   test('still resends once, and the run fails', async () => {
-    const config = built();
-    const server = await start({
-      ...bare(config),
-      d1_databases: withDatabase(config),
-      ...withMailer(config),
-    });
+    const server = await start(buildWithout('ASSETS'));
     const worker = server.getWorker();
-    await worker.applyD1Migrations('MESSAGES_DB');
-    const { MESSAGES_DB } = await messages(server);
+    await worker.applyD1Migrations('MESSAGES_DB', {
+      dir: resolve('migrations'),
+    });
+    const { MESSAGES_DB } = await worker.getEnv<{ MESSAGES_DB: D1Database }>();
 
     const now = Date.now();
     const insert = MESSAGES_DB.prepare(
@@ -129,7 +113,7 @@ test.describe('the scheduled job when the sweep fails', () => {
         `BEGIN SELECT RAISE(ABORT, '${SWEEP_BLOCKED}'); END`,
     ).run();
 
-    const { outcome } = await runCron(server, config);
+    const { outcome } = await runCron(server);
 
     expect(
       outcome,
@@ -162,10 +146,9 @@ test.describe('the scheduled job when the sweep fails', () => {
 
 test.describe('a missing binding fails the request or run', () => {
   test('without MESSAGES_DB the cron run fails before any resend, unless the form is off', async () => {
-    const config = built();
-    const server = await start({ ...bare(config), ...withMailer(config) });
+    const server = await start(buildWithout('ASSETS', 'MESSAGES_DB'));
 
-    const { outcome } = await runCron(server, config);
+    const { outcome } = await runCron(server);
 
     expect(
       outcome,
@@ -181,7 +164,7 @@ test.describe('a missing binding fails the request or run', () => {
   });
 
   test('without ASSETS a /videos/ request fails naming the binding', async () => {
-    const server = await start(bare(built()));
+    const server = await start(buildWithout('ASSETS'));
 
     const response = await server.getWorker().fetch('/videos/missing.webm');
 

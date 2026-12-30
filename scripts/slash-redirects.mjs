@@ -1,6 +1,6 @@
 /*
- * Appends `/path /path/ 301` per built page to dist/client/_redirects, which
- * Workers applies before `html_handling` and its 307. No splat: files stay put.
+ * Appends `/path /path/ 301` per built page to the built _redirects, which
+ * Workers applies before `htmlHandling` and its 307. No splat: files stay put.
  */
 import { appendFileSync, globSync, readFileSync } from 'node:fs';
 import { join, sep } from 'node:path';

@@ -7,7 +7,7 @@ import { NODE } from './tags';
 import { metaContent } from './html';
 
 /**
- * `color-scheme` and `theme-color`, which no screenshot sees. dist/ is read in
+ * `color-scheme` and `theme-color`, which no screenshot sees. The build is read in
  * each test body: specs are collected before `webServer` builds.
  */
 
