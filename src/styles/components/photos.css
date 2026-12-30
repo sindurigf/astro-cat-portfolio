@@ -151,6 +151,11 @@
     scrollbar-color: var(--color-border) transparent;
   }
 
+  /* Mandatory snapping would pull a photo reached by Tab back under the edge, cutting its ring. Not `:focus-visible`: a click would snap the strip under the pointer. */
+  .photo-strip:focus-within {
+    scroll-snap-type: none;
+  }
+
   .photo-strip > * {
     @apply shrink-0 snap-start;
   }
