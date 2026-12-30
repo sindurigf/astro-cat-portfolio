@@ -4,11 +4,17 @@ import CodeCopy from '../../components/CodeCopy.astro';
 import PostFolds from '../../components/PostFolds.astro';
 import { hasFoldMarkup } from '../../lib/post-folds';
 import { hasCodeBlock, hasTable } from '../../lib/code-blocks';
+import CloseRow from '../../components/CloseRow.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import { formatPostDate, isoDateTime } from '../../lib/post-date';
 import { isoDate } from '../../lib/time';
 import { postTrail } from '../../lib/breadcrumbs';
-import { markdownSourcePath, tagHref } from '../../lib/paths';
+import {
+  BLOG_PATH,
+  markdownSourcePath,
+  postHref,
+  tagHref,
+} from '../../lib/paths';
 import { Picture } from 'astro:assets';
 import { PHOTO_FORMATS } from '../../lib/photo-formats';
 import { HERO_PHOTO_SIZES, WIDTHS } from '../../lib/image-densities';
@@ -20,7 +26,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 /* After BaseLayout, so global.css declares the layer order first. */
 import '../../styles/components/code-block.css';
 import '../../styles/components/post-folds.css';
-import { tagLabel } from '../../lib/blog';
+import { followingPost, getSortedPosts, tagLabel } from '../../lib/blog';
 import PersonaSources from '../../components/PersonaSources.astro';
 import { PERSONA_SOURCES_ID, SAMPLE_PERSONA } from '../../lib/persona';
 
@@ -78,6 +84,7 @@ const coverCreditHref =
     : undefined;
 const machineDate = isoDate(date);
 const trail = postTrail(category, title);
+const following = followingPost(await getSortedPosts(), post.id);
 
 /* Placeholders get no BlogPosting, plus noindex and no sitemap entry (src/lib/sitemap-filter.ts). */
 const article = placeholder
@@ -133,7 +140,7 @@ const article = placeholder
           </div>
         </div>
         <figure class="hero-photo mt-12 max-w-sm lg:col-span-5 lg:col-start-8 lg:row-start-2 lg:mt-0 lg:max-w-none lg:self-end">
-          <div class="aspect-frame border-4 border-gold-text shadow-hard-red-4">
+          <div class="aspect-frame border-4 border-outer-edge shadow-hard-outer-4">
             <svg
               class="aspect-sizer"
               viewBox={`0 0 ${coverSize.width} ${coverSize.height}`}
@@ -225,6 +232,13 @@ const article = placeholder
       </div>
     </div>
   </article>
+
+  <CloseRow
+    readHref={following ? postHref(following.id) : '/about/'}
+    readLabel={following?.data.title ?? 'Read About Me'}
+    actionHref={BLOG_PATH}
+    actionLabel="All Posts"
+  />
 </BaseLayout>
 
 <script>
