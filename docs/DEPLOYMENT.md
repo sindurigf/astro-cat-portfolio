@@ -118,12 +118,12 @@ the build takes it from the hostname of `SITE_URL`.
 Unset, each leaves `src/site.config.ts` as it is; any other value fails the
 build.
 
-| Workers Builds setting               | Value                         |
-| ------------------------------------ | ----------------------------- |
-| Worker name                          | `name` in the `demo` mode     |
-| Build command                        | `npm run build:demo`          |
-| Deploy command                       | `npm run deploy:demo`         |
-| Non-production branch deploy command | `npm run deploy:demo:preview` |
+| Workers Builds setting | Value                         |
+| ---------------------- | ----------------------------- |
+| Worker name            | `name` in the `demo` mode     |
+| Build command          | `npm run build:demo`          |
+| Deploy command         | `npm run deploy:demo`         |
+| Preview command        | `npm run deploy:demo:preview` |
 
 ```sh
 export SITE_URL=https://demo.example.com CONTACT_FORM=none NOINDEX=1 \
