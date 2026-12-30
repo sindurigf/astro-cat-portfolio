@@ -15,16 +15,16 @@ const META = 'text-body text-subtle';
   <ComponentRow
     id="chips"
     use="a row of links to pages or sections, such as categories."
-    rule="The current one is a flat block with a marker, never color alone."
+    rule={`Joined in a row. The current one is gold ${paintedHex.dark('block-gold')} in dark mode and blue ${paintedHex.light('block-gold')} in light mode, with a marker, never color alone.`}
   >
-    <ul role="list" class="flex flex-wrap gap-6">
+    <ul role="list" class="chip-row">
       <li>
         <a
           href={brandHref('chips-and-labels')}
           class="chip"
           aria-current="page"
         >
-          <span aria-hidden="true" class="block size-2 bg-background" />
+          <span aria-hidden="true" class="block size-2 bg-block-ink" />
           Chips and Labels
         </a>
       </li>

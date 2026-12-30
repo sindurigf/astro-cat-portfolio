@@ -50,6 +50,15 @@
     }
   }
 
+  /* The box of a post's contents list; the sections open under it on the page's ground. */
+  .brand-menu-narrow > summary {
+    @apply mb-8 border-4 border-outer-edge bg-block-light text-block-ink shadow-hard-red-object;
+
+    &:hover {
+      color: var(--color-gold-link);
+    }
+  }
+
   .brand-back {
     @variant lg {
       display: none;

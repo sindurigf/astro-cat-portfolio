@@ -64,6 +64,7 @@ export const BRAND_SECTIONS: readonly BrandSection[] = [
       'Every color token in the design system, the one job it does, and its value in dark and light mode.',
     parts: [
       { id: 'role-grounds', name: 'Grounds' },
+      { id: 'role-blocks', name: 'Blocks' },
       { id: 'role-ink', name: 'Ink' },
       { id: 'role-accent', name: 'Accent' },
       { id: 'role-interaction', name: 'Interaction' },
@@ -109,7 +110,7 @@ export const BRAND_SECTIONS: readonly BrandSection[] = [
     anchor: 'shadows',
     title: 'Borders and Shadows',
     group: 'Foundations',
-    lead: `Borders are gold ${EDGE_HEX.dark} in dark mode and near-black ${EDGE_HEX.light} in light mode. Filled cards have a 4px edge in the page's color. Borders are 6px on panels and fields and 4px on controls and photos. Shadows are solid offset copies of the shape, with no blur. Corners are square.`,
+    lead: `Borders are gold ${EDGE_HEX.dark} in dark mode and near-black ${EDGE_HEX.light} in light mode. Filled cards have a 4px edge in the page's color. Borders are 4px on panels, controls and photos and 6px on form fields. Shadows are solid offset copies of the shape, with no blur. Corners are square.`,
     rule: 'Hard shadows, no blur, square cards.',
     description:
       'Borders, hard shadows and square corners: the width of each edge, every shadow and what casts it.',
@@ -201,7 +202,7 @@ export const BRAND_SECTIONS: readonly BrandSection[] = [
     parts: [
       { id: 'breadcrumb', name: 'Breadcrumb' },
       { id: 'pager', name: 'Pager' },
-      { id: 'contents-list', name: 'On This Page' },
+      { id: 'contents-list', name: 'In This Post' },
       { id: 'close-row', name: 'Close Row' },
       { id: 'footer-links', name: 'Footer Link Group' },
     ],

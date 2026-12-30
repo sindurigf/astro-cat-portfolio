@@ -112,7 +112,7 @@ Rules: [STYLEGUIDE Color tokens](docs/STYLEGUIDE.md#color-tokens).
 - A fill that must stay gold inside a block uses `bg-block-gold`, a fixed token
   that is never remapped.
 - The Step's offsets are `--step-x` and `--step-y` in `global.css`; juts are
-  translates or margins, so no page scrolls sideways (`tests/blocks.spec.ts`).
+  margins, so no page scrolls sideways (`tests/blocks.spec.ts`).
 - `src/lib/wall.ts` turns a wall's rows per breakpoint into `card-rise-*` and
   `card-step-*` classes; each brick casts the throw and the next covers it, so
   it follows the stepped outline.
@@ -239,7 +239,7 @@ Headings, alt text, focus rings and axe are checked on the rendered page by
   Every category is gold: `CATEGORY_LABEL` and `CATEGORY_TILE` there;
   `tests/category-style.spec.ts` holds them to 7:1.
 - Tags are kebab-case URL segments (`/blog/tag/<tag>/`). Proper-noun labels in
-  `TAG_LABELS`. Tag `<h1>` is `text-h2`, since a tag cannot take a soft hyphen.
+  `TAG_LABELS`. Tag `<h1>` is `text-h2`, `text-h1` from 40rem, since a tag cannot take a soft hyphen.
 - A category page is built only once it has a published post. Tag listings
   are `noindex, follow` and excluded from the sitemap by
   `src/lib/sitemap-filter.ts` (`tests/sitemap.spec.ts`).

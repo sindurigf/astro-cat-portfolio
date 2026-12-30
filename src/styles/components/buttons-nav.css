@@ -300,11 +300,11 @@
 
   /* The glyph is the theme in use: a moon while dark, a sun while light. */
   .theme-switch-sun,
-  :root.light .theme-switch-moon {
+  :is(:root.light, .mode-light) .theme-switch-moon:not(.mode-dark *) {
     @apply hidden;
   }
 
-  :root.light .theme-switch-sun {
+  :is(:root.light, .mode-light) .theme-switch-sun:not(.mode-dark *) {
     @apply block;
   }
 

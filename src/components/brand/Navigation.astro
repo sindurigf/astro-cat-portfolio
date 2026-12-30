@@ -16,7 +16,7 @@ const CONTENTS = [
   <ComponentRow
     id="breadcrumb"
     use="where a page sits under its section, above its title."
-    rule="Label type in subtle, slashes hidden from screen readers; on gold it turns gold-muted."
+    rule="Small bold words in subtle, slashes hidden from screen readers; on gold the words turn gold-muted."
   >
     <Breadcrumbs
       label="Example Breadcrumb"
@@ -34,7 +34,7 @@ const CONTENTS = [
   >
     {/* Inert: page 1 is this page, the others return to this row. */}
     <nav aria-label="Example pagination">
-      <ul role="list" class="flex flex-wrap items-center gap-6">
+      <ul role="list" class="chip-row">
         {PAGER_PAGES.map((page) => (
           <li>
             <a
@@ -43,7 +43,7 @@ const CONTENTS = [
               class="chip"
             >
               {page === 1 && (
-                <span aria-hidden="true" class="block size-2 bg-background" />
+                <span aria-hidden="true" class="block size-2 bg-block-ink" />
               )}
               <span class="sr-only">Page&nbsp;</span>
               {page}
@@ -100,17 +100,17 @@ const CONTENTS = [
   <ComponentRow
     id="footer-links"
     use="the site's pages and policies, in the footer."
-    rule={`Label type; pages in text, policies in subtle. Under the pointer: cyan ${paintedHex.dark('cyan')} in dark mode, blue ${paintedHex.light('cyan')} in light mode.`}
+    rule={`Small bold words; pages in text, policies in subtle. Under the pointer: cyan ${paintedHex.dark('cyan')} in dark mode, blue ${paintedHex.light('cyan')} in light mode.`}
   >
     <nav aria-label="Example footer links" class="footer-pages mt-0">
       <ul role="list" class="flex flex-wrap gap-x-6">
         <li>
-          <a href="/about/" class="label text-text hover:text-cyan">
+          <a href="/about/" class="meta text-text hover:text-cyan">
             About
           </a>
         </li>
         <li>
-          <a href="/privacy/" class="label text-subtle hover:text-cyan">
+          <a href="/privacy/" class="meta text-subtle hover:text-cyan">
             Privacy
           </a>
         </li>
