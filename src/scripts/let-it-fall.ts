@@ -76,9 +76,12 @@ const fallTime = (): number => {
   return parseFloat(time) * (time.endsWith('ms') ? 1 : MS_PER_S);
 };
 
-/* A running transition reads as a value short of its end: end it before measuring. */
-const settleNow = (el: Element): void => {
-  for (const animation of el.getAnimations()) {
+/*
+ * A running transition reads as a value short of its end: end it before measuring.
+ * All are listed before any ends, as each listing after an end restyles the page.
+ */
+const settleNow = (...els: Element[]): void => {
+  for (const animation of els.flatMap((el) => el.getAnimations())) {
     if (animation instanceof CSSTransition) animation.finish();
   }
 };
@@ -212,22 +215,25 @@ type Room = { floor: number; ceiling: number; gap: number; tilt: boolean };
 const overlaps = (a: Spot, b: Spot): boolean =>
   a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
 
-/*
- * The lowest bottom edge, at or above the floor, where a box of this span and
- * height fits clear of every spot, resting on the floor or a spot's top. Above
- * the ceiling only when no such place is below it.
- */
-const lowestFit = (
+/* The spots a box of this span would meet on its way down. */
+const columnOf = (
   heap: Spot[],
   left: number,
   right: number,
+  gap: number,
+): Spot[] =>
+  heap.filter((spot) => left < spot.right + gap && spot.left - gap < right);
+
+/*
+ * The lowest bottom edge, at or above the floor, where a box of this height
+ * fits in its column clear of every spot, resting on the floor or a spot's top. Above
+ * the ceiling only when no such place is below it.
+ */
+const lowestFit = (
+  column: Spot[],
   tall: number,
-  room: Room,
+  { floor, ceiling, gap }: Room,
 ): number => {
-  const { floor, ceiling, gap } = room;
-  const column = heap.filter(
-    (spot) => left < spot.right + gap && spot.left - gap < right,
-  );
   const grounds = [
     floor,
     ...column.filter((spot) => !spot.bare).map((spot) => spot.top - gap),
@@ -236,10 +242,13 @@ const lowestFit = (
     .sort((a, b) => b - a);
   const clearAt = (g: number) =>
     !column.some((spot) => g - tall < spot.bottom + gap && spot.top - gap < g);
-  const fits = grounds.filter(clearAt);
   /* Nowhere free: on top of everything in its column. */
   const over = Math.min(floor, ...column.map((spot) => spot.top - gap));
-  return fits.find((g) => g - tall >= ceiling) ?? fits.at(-1) ?? over;
+  return (
+    grounds.find((g) => g - tall >= ceiling && clearAt(g)) ??
+    grounds.findLast(clearAt) ??
+    over
+  );
 };
 
 /* A block's box joined with every visible part it draws past it, as a label set over its card's edge; 1px screen reader labels aside. */
@@ -331,17 +340,30 @@ const stack = (
     let left = Math.min(hi, Math.max(lo, home + spread(WIDE_DRIFT)));
     if (small) {
       let best = -Infinity;
+      /* Slots up to the next edge of a spot share a column, and so its fit. */
+      const edges = heap.flatMap((spot) => [
+        spot.left - room.gap - wide,
+        spot.right + room.gap,
+      ]);
+      let nextEdge = lo;
+      let fit = 0;
       for (let x = lo; x <= hi; x += SLOT_STEP) {
-        const floorAt =
-          lowestFit(heap, x, x + wide, tall, room) +
-          Math.random() * SLOT_JITTER;
+        if (x >= nextEdge) {
+          fit = lowestFit(columnOf(heap, x, x + wide, room.gap), tall, room);
+          nextEdge = Math.min(...edges.filter((edge) => edge >= x));
+        }
+        const floorAt = fit + Math.random() * SLOT_JITTER;
         if (floorAt > best) {
           best = floorAt;
           left = x;
         }
       }
     }
-    const bottom = lowestFit(heap, left, left + wide, tall, room);
+    const bottom = lowestFit(
+      columnOf(heap, left, left + wide, room.gap),
+      tall,
+      room,
+    );
     heap.push({ left, right: left + wide, top: bottom - tall, bottom });
     return {
       el,
@@ -1105,8 +1127,9 @@ const settle = async (
   /* One cut short, as by a hover, has settled just the same. */
   await Promise.allSettled(settling.map((a) => a.finished));
   if (fallen !== pile) return;
-  const climber = hopper;
-  if (motion.matches && climber) {
+  if (motion.matches) {
+    /* Made here, not at the press: it reads the layout the falling blocks have just changed. */
+    const climber = (hopper ??= createHopper(mascot));
     const plan = await planClimb(pile, true);
     if (fallen !== pile) return;
     if (plan && motion.matches) {
@@ -1155,13 +1178,18 @@ const fall = (): void => {
   scrollTo(scrollX, y);
   pin();
   const tallest = innerHeight * TALLEST_SHARE;
-  const candidates = [...document.querySelectorAll<HTMLElement>(BLOCKS)].filter(
-    (el) =>
-      onScreen(el) && free(el) && el.getBoundingClientRect().height <= tallest,
-  );
-  fallen = candidates.filter(
-    (el) => !candidates.some((other) => other !== el && other.contains(el)),
-  );
+  /* In document order, so a block comes before the blocks inside it, which ride along unchecked. */
+  fallen = [];
+  for (const el of document.querySelectorAll<HTMLElement>(BLOCKS)) {
+    if (
+      !fallen.at(-1)?.contains(el) &&
+      onScreen(el) &&
+      el.getBoundingClientRect().height <= tallest &&
+      free(el)
+    ) {
+      fallen.push(el);
+    }
+  }
   if (!fallen.some((el) => header?.contains(el))) unpin();
   if (!fallen.length) {
     document.documentElement.style.removeProperty('overflow-anchor');
@@ -1170,7 +1198,7 @@ const fall = (): void => {
   }
   /* Marked before measuring: a falling footer row shrinks to its link. */
   for (const el of fallen) el.setAttribute('data-fall-block', '');
-  for (const el of fallen) settleNow(el);
+  settleNow(...fallen);
   /* Put It Back rises first, centered at its new label's width: the heap fills the screen below it. */
   button.textContent = LABEL_BACK;
   const staying = [...document.querySelectorAll(TARGETS)]
@@ -1240,7 +1268,6 @@ const fall = (): void => {
     )
     .filter((a): a is Animation => a !== null)
     .map((a) => a.finished);
-  if (motion.matches && mascot) hopper ??= createHopper(mascot);
   void settle(fallen, moves).catch(ignoreCancel);
   width = innerWidth;
   say(FELL);
